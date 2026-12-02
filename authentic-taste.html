@@ -49,6 +49,7 @@ h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cart
 header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+.prod+.prod{margin-top:16px}.zimg{height:auto;filter:drop-shadow(0 0 6px rgba(224,180,74,.35))}
 </style>
 </head>
 <body>
@@ -64,10 +65,16 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p>Deglet Nour with a clear golden colour, a soft texture and a honey-like taste. Harvested ripe, sorted by hand and packed clean.</p>
 <div class="sizes"><span>2 kg</span><span>5 kg</span><span>10 kg</span></div>
 </div>
-</section>
+<div class="prod">
+<svg class="pimg zimg" viewBox="0 0 320 200" role="img" aria-label="Zit El Cheikh, pure Tunisian olive oil"><rect width="320" height="200" rx="10" fill="#0f2a1b"/><g fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M146 22h28v12h-28z"/><path d="M151 34v22M169 34v22"/><path d="M151 56c0 16-22 22-22 46v68a12 12 0 0 0 12 12h38a12 12 0 0 0 12-12v-68c0-24-22-30-22-46"/><path d="M135 122h50v38h-50z" stroke-width="2"/><path d="M62 176c12-30 30-52 58-70"/><path d="M258 176c-12-30-30-52-58-70"/></g><path d="M131 136h58v34a12 12 0 0 1-12 12h-34a12 12 0 0 1-12-12z" fill="#e0b44a" fill-opacity=".28"/><text x="160" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="10" fill="#e0b44a">ZIT EL</text><text x="160" y="150" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="10" fill="#e0b44a">CHEIKH</text><g fill="#e0b44a"><ellipse cx="75" cy="151" rx="10" ry="3.4" transform="rotate(-95 75 151)"/><ellipse cx="97" cy="145" rx="10" ry="3.4" transform="rotate(-5 97 145)"/><ellipse cx="99" cy="123" rx="10" ry="3.4" transform="rotate(-95 99 123)"/><ellipse cx="121" cy="119" rx="9" ry="3.2" transform="rotate(-5 121 119)"/><ellipse cx="245" cy="151" rx="10" ry="3.4" transform="rotate(95 245 151)"/><ellipse cx="223" cy="145" rx="10" ry="3.4" transform="rotate(5 223 145)"/><ellipse cx="221" cy="123" rx="10" ry="3.4" transform="rotate(95 221 123)"/><ellipse cx="199" cy="119" rx="9" ry="3.2" transform="rotate(5 199 119)"/><ellipse cx="90" cy="160" rx="4.5" ry="6"/><ellipse cx="111" cy="134" rx="4.5" ry="6"/><ellipse cx="230" cy="160" rx="4.5" ry="6"/><ellipse cx="209" cy="134" rx="4.5" ry="6"/><path d="M160 64c4 6 6 10 6 13a6 6 0 0 1-12 0c0-3 2-7 6-13z" fill-opacity=".85"/></g></svg>
+<h2>Zit El Cheikh</h2>
+<p>Pure Tunisian olive oil from the olive trees of Matmata, in the south of Tunisia.</p>
+<div class="sizes"><span>1 L</span><span>1.5 L</span><span>5 L</span><span>10 L</span></div>
+</div></section>
 <section id="origin">
 <h2>Origin</h2>
 <p>Our dates grow in the oases of Nouail, in the Kebili governorate. The Nefzaoua region produces around 60% of Tunisia's dates. Many of our palms are more than forty years old.</p>
+<p>Our olive oil, Zit El Cheikh, comes from the olive trees of Matmata, in the south of Tunisia.</p>
 </section>
 <section id="order">
 <h2>Order</h2>
@@ -75,7 +82,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
 <div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
 <div><label for="a">Address</label><input id="a" required autocomplete="street-address"></div>
-<div><label for="s">Size</label><select id="s"><option data-pid="deglet-2kg">Deglet El Cheikh 2 kg</option><option data-pid="deglet-5kg">Deglet El Cheikh 5 kg</option><option data-pid="deglet-10kg">Deglet El Cheikh 10 kg</option></select></div>
+<div><label for="s">Size</label><select id="s"><option data-pid="deglet-2kg">Deglet El Cheikh 2 kg</option><option data-pid="deglet-5kg">Deglet El Cheikh 5 kg</option><option data-pid="deglet-10kg">Deglet El Cheikh 10 kg</option><option data-pid="zit-1l">Zit El Cheikh 1 L</option><option data-pid="zit-1-5l">Zit El Cheikh 1.5 L</option><option data-pid="zit-5l">Zit El Cheikh 5 L</option><option data-pid="zit-10l">Zit El Cheikh 10 L</option></select></div>
 <div><label for="q">Quantity</label><input id="q" type="number" min="1" value="1" required></div>
 <button type="submit">Send my order</button>
 <p id="msg" role="status"></p>
