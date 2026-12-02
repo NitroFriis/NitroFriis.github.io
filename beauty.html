@@ -53,6 +53,33 @@ main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
 .btn:focus-visible,.iglink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .iglink{display:block;text-align:center;margin-top:12px;color:var(--gold);font-weight:600;text-decoration:none}
 .pfilter{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 0 4px;background:var(--bg);scrollbar-width:none}.pfilter::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;font:600 .9rem "Source Sans 3",system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.chip span{color:var(--mute);font-weight:400;margin-left:2px}.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0c2218}.chip[aria-pressed="true"] span{color:#0c2218}.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.pgroup[hidden]{display:none}
+.pcard{cursor:pointer;transition:transform .15s,border-color .15s}.pcard:hover{transform:translateY(-2px);border-color:var(--gold)}.pcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dlg{width:min(94vw,520px);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);overflow:auto}
+.dlg::backdrop{background:rgba(0,0,0,.72)}
+#pvimg{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.dlgb{padding:16px 18px 20px}
+#pvname{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;line-height:1.15;color:var(--gold);margin:0 0 6px}
+#pvdesc{margin:0 0 14px;color:var(--mute)}
+.dlgx{position:absolute;top:10px;right:10px;width:42px;height:42px;padding:0;border-radius:50%;background:rgba(12,34,24,.88);color:var(--gold);border:1px solid var(--gold);font-size:1.6rem;line-height:1;z-index:2}
+.qty{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.qty button{width:40px;height:40px;padding:0;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:1.25rem;line-height:1}
+.qty output{min-width:2ch;text-align:center;font-weight:600}
+.addbtn{width:100%}
+.dmsg{min-height:1.4em;margin:10px 0 0;color:var(--mute);text-align:center}
+.linkbtn{background:none;color:var(--gold);padding:8px;font-weight:600;text-decoration:underline}
+.cartfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border-radius:999px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.cartfab[hidden]{display:none}
+.cartfab b{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--bg);color:var(--gold)}
+#cartt{margin:4px 52px 14px 0}
+.cartl{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+.cartl li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.cartl img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:8px}
+.cartl .n{font-weight:600;line-height:1.25;margin-bottom:6px}
+.cartl .qty{margin:0}.cartl .qty button{width:34px;height:34px}
+.cartl .rm{background:none;color:var(--mute);padding:6px;font-size:.88rem;font-weight:400;text-decoration:underline}
+#carttext{width:100%;min-height:9em;font:inherit;font-size:.92rem;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px}
+#cartclear{display:block;margin:6px auto 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -158,11 +185,88 @@ main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
 </section>
 <section id="order">
 <h2>Order</h2>
-<p>Send us a message on Instagram with the product you want and your city. We deliver across Tunisia.</p>
+<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart and tap <strong>Order on Instagram</strong>: your list is copied, just paste it in our chat with your city. We deliver across Tunisia.</p>
 <a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Order on Instagram</a>
 <a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
 </section>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
+<button type="button" class="cartfab" id="cartfab" hidden>🛍 Cart <b id="cartn">0</b></button>
+<dialog id="pview" class="dlg" aria-labelledby="pvname">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<img id="pvimg" alt="" width="640" height="640">
+<div class="dlgb">
+<h3 id="pvname"></h3>
+<p id="pvdesc"></p>
+<div class="qty"><button type="button" id="pvminus" aria-label="One less">−</button><output id="pvq" aria-live="polite">1</output><button type="button" id="pvplus" aria-label="One more">+</button></div>
+<button type="button" id="pvadd" class="addbtn">Add to cart</button>
+<p id="pvmsg" class="dmsg" role="status"></p>
+</div>
+</dialog>
+<dialog id="cart" class="dlg" aria-labelledby="cartt">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<div class="dlgb">
+<h2 id="cartt">Your cart</h2>
+<ul id="cartl" class="cartl"></ul>
+<p id="cartempty" class="soon">Your cart is empty. Tap a product to add it.</p>
+<button type="button" id="cartorder" class="addbtn">Order on Instagram</button>
+<p id="cartmsg" class="dmsg" role="status"></p>
+<textarea id="carttext" readonly hidden aria-label="Your order message"></textarea>
+<button type="button" id="cartclear" class="linkbtn">Clear cart</button>
+</div>
+</dialog>
+<script>(function(){
+var KEY="gwb-cart",IG="https://ig.me/m/glo_wlinebeauty",info={},cart={},cur=null,q=1;
+function $(i){return document.getElementById(i)}
+try{cart=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+document.querySelectorAll(".pcard").forEach(function(c){
+ var img=c.querySelector("img"),id=img.getAttribute("src").replace(/^.*\/|\.jpg$/g,"");
+ info[id]={n:c.querySelector("h3").textContent,d:c.querySelector("p").textContent,s:img.getAttribute("src")};
+ c.dataset.id=id;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",info[id].n+", view and add to cart");
+});
+Object.keys(cart).forEach(function(k){if(!info[k]||!(cart[k]>0))delete cart[k]});
+var pv=$("pview"),cd=$("cart");
+function count(){var n=0;for(var k in cart)n+=cart[k];return n}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}render()}
+function render(){
+ var n=count(),ul=$("cartl");
+ $("cartn").textContent=n;$("cartfab").hidden=n===0;$("cartfab").setAttribute("aria-label","Open cart, "+n+" items");
+ ul.innerHTML="";
+ Object.keys(cart).forEach(function(k){
+  var p=info[k],li=document.createElement("li");
+  li.innerHTML='<img alt="" width="60" height="60"><div><div class="n"></div><div class="qty"><button type="button" data-a="-">−</button><output></output><button type="button" data-a="+">+</button></div></div><button type="button" class="rm" data-a="x">Remove</button>';
+  li.dataset.id=k;li.querySelector("img").src=p.s;li.querySelector(".n").textContent=p.n;li.querySelector("output").textContent=cart[k];
+  li.querySelector('[data-a="-"]').setAttribute("aria-label","One less "+p.n);li.querySelector('[data-a="+"]').setAttribute("aria-label","One more "+p.n);li.querySelector(".rm").setAttribute("aria-label","Remove "+p.n);
+  ul.appendChild(li);
+ });
+ $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
+}
+function show(id){cur=id;q=1;var p=info[id];$("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=p.d;$("pvq").textContent=q;$("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";pv.showModal();pv.scrollTop=0}
+var prod=document.getElementById("products");
+prod.addEventListener("click",function(e){var c=e.target.closest(".pcard");if(c)show(c.dataset.id)});
+prod.addEventListener("keydown",function(e){var c=e.target.closest(".pcard");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(c.dataset.id)}});
+$("pvminus").onclick=function(){if(q>1)$("pvq").textContent=--q};
+$("pvplus").onclick=function(){$("pvq").textContent=++q};
+$("pvadd").onclick=function(){cart[cur]=(cart[cur]||0)+q;save();$("pvadd").textContent="Add more";$("pvmsg").innerHTML='Added to your cart ✓ <button type="button" class="linkbtn" id="pvgo">View cart ('+count()+')</button>'};
+pv.addEventListener("click",function(e){if(e.target.id==="pvgo"){pv.close();openCart()}});
+function openCart(){$("cartmsg").textContent="";$("carttext").hidden=true;render();cd.showModal()}
+$("cartfab").onclick=openCart;
+$("cartl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.closest("li").dataset.id,a=b.dataset.a;
+ if(a==="+")cart[k]++;else if(a==="-"){if(--cart[k]<1)delete cart[k]}else delete cart[k];save()});
+$("cartclear").onclick=function(){cart={};save();$("cartmsg").textContent="Your cart is now empty."};
+$("cartorder").onclick=function(){
+ var t="Hello Glo Wline Beauty, I would like to order:\n";
+ Object.keys(cart).forEach(function(k){t+="- "+cart[k]+" x "+info[k].n+"\n"});
+ t+="\nMy city: ";
+ var ta=$("carttext"),ok=false;ta.value=t;ta.hidden=false;ta.select();
+ try{ok=document.execCommand("copy")}catch(e){}
+ if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}
+ window.open(IG,"_blank","noopener");
+ $("cartmsg").textContent="Your order is copied. Paste it in our Instagram chat, add your city and send.";
+};
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
+[pv,cd].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
+render();
+})();</script>
 </body>
 </html>
