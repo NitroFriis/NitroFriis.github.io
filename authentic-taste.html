@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Authentic Taste · BEN JEMAA GROUPE</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 :root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -68,10 +67,9 @@ main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
 <div><label for="a">Address</label><input id="a" required autocomplete="street-address"></div>
 <div><label for="s">Size</label><select id="s"><option data-pid="deglet-2kg">Deglet El Cheikh 2 kg</option><option data-pid="deglet-5kg">Deglet El Cheikh 5 kg</option><option data-pid="deglet-10kg">Deglet El Cheikh 10 kg</option></select></div>
 <div><label for="q">Quantity</label><input id="q" type="number" min="1" value="1" required></div>
-<button type="button" id="pay">Pay with Pi</button>
 <button type="submit">Send my order</button>
 <p id="msg" role="status"></p>
-<p id="pmsg" role="status"></p>
+<p class="soon">Pay with Pi is coming soon.</p>
 </form>
 </section>
 <footer>BEN JEMAA GROUPE</footer>
@@ -86,33 +84,6 @@ var t="BEN JEMAA GROUPE order%0A"+encodeURIComponent(
 document.getElementById("s").value+" x"+document.getElementById("q").value+"\nName: "+document.getElementById("n").value+"\nPhone: "+document.getElementById("p").value+"\nAddress: "+document.getElementById("a").value);
 window.open("https://wa.me/"+WA+"?text="+t,"_blank");
 m.textContent="Thank you. Your order is ready to send.";
-});
-</script>
-<script>
-var API="https://benjemaa-pay.kratosfiras.workers.dev";
-var prices=null;
-fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){prices=j}).catch(function(){});
-function post(path,data){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
-document.getElementById("pay").addEventListener("click",async function(){
-var m=document.getElementById("pmsg");
-var sel=document.getElementById("s");
-var pid=sel.options[sel.selectedIndex].getAttribute("data-pid");
-var qty=parseInt(document.getElementById("q").value,10)||1;
-if(!window.Pi){m.textContent="Open this app in Pi Browser to pay with Pi.";return}
-if(!prices||prices[pid]===undefined){m.textContent="Pi payment opens soon.";return}
-var amount=Math.round(prices[pid]*qty*1e7)/1e7;
-try{
-await Pi.init({version:"2.0"});
-await Pi.authenticate(["username","payments"],function(p){
-if(p&&p.transaction&&p.transaction.txid){post("/complete",{paymentId:p.identifier,txid:p.transaction.txid})}
-});
-Pi.createPayment({amount:amount,memo:"BEN JEMAA GROUPE "+sel.value+" x"+qty,metadata:{productId:pid,qty:qty}},{
-onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(r){return r.json().then(function(j){if(!r.ok){m.textContent="Server error: "+JSON.stringify(j).slice(0,220)}})}).catch(function(){m.textContent="Could not reach the payment server."})},
-onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(){m.textContent="Payment received. Thank you!"})},
-onCancel:function(){m.textContent="Payment cancelled."},
-onError:function(){m.textContent="Payment error. Please try again."}
-});
-}catch(e){m.textContent="Could not start the payment."}
 });
 </script>
 </body>
