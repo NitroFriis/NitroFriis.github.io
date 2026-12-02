@@ -36,6 +36,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;margin:0 0 4px;color:var(--gold)}
 .card p{margin:0;color:var(--mute)}
 a.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card.has-logo{display:flex;align-items:center;gap:14px}
+.card.has-logo .bjd-logo{flex:0 0 64px;width:64px;height:64px}
 footer{text-align:center;color:var(--mute);font-size:.9rem;padding-top:24px;border-top:1px solid var(--line)}
 
 .back{display:inline-block;margin:18px 0 0;color:var(--gold);font-weight:600;text-decoration:none}
@@ -77,7 +79,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding-top:24px;bord
 <section id="divisions">
 <h2>Our divisions</h2>
 <div class="grid">
-<a class="card" href="design.html"><h3>Ben Jemaa Design</h3><p>Architecture and decor.</p></a>
+<a class="card has-logo" href="design.html"><svg class="bjd-logo" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M56 146V92a44 44 0 0 1 88 0v54" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round"/><path d="M66 146V94a34 34 0 0 1 68 0v52" fill="none" stroke="#e0b44a" stroke-opacity=".5" stroke-width="1.5"/><path d="M100 40l7 8-7 8-7-8z" fill="#e0b44a"/><path d="M42 146h116" stroke="#e0b44a" stroke-width="3" stroke-linecap="round"/><text x="100" y="125" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">BJD</text><text x="100" y="170" text-anchor="middle" font-family="Source Sans 3,system-ui,sans-serif" font-weight="600" font-size="12" letter-spacing="5" fill="#f3ecd0">DESIGN</text></svg><div><h3>Ben Jemaa Design</h3><p>Architecture and decor.</p></div></a>
 <a class="card" href="authentic-taste.html"><h3>The Authentic Taste</h3><p>Agriculture and authentic products.</p></a>
 <a class="card" href="explore.html"><h3>Explore with Friis</h3><p>Tourism and services.</p></a>
 <a class="card" href="beauty.html"><h3>Glo Wline Beauty</h3><p>Aesthetic and beauty products.</p></a>
