@@ -45,6 +45,13 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
 .pfilter{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 20px;margin:0 -20px 4px;background:var(--bg);scrollbar-width:none}.pfilter::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;font:600 .9rem "Source Sans 3",system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.chip span{color:var(--mute);font-weight:400;margin-left:2px}.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0c2218}.chip[aria-pressed="true"] span{color:#0c2218}.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.project>.pcat{margin:0 0 4px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}.rail.one figure{flex-basis:100%}#projects{scroll-margin-top:60px}
+.lead{font:700 clamp(1.5rem,5.5vw,2rem)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:12px 0 0}
+.svc{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.svc li{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:.95rem;line-height:1.25;text-align:left}
+.svc svg{flex:0 0 26px;width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(224,180,74,.55))}
+.allin{margin:18px 0 0;font:700 1.35rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.lead,.allin{text-shadow:0 0 1px rgba(255,214,120,.75),0 0 8px rgba(224,180,74,.55),0 0 20px rgba(224,180,74,.25)}
+@media (min-width:700px){.svc{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -54,13 +61,25 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <header>
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="BJD logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M40 98L100 42L160 98" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M62 90L100 56L138 90" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5" stroke-width="1.5"/><path d="M127 67V51h11v26" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M58 96V150M142 96V150" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M95 80a5 5 0 1 0 10 0a5 5 0 1 0-10 0" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M42 150h116" fill="none" stroke="#e0b44a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><text x="100" y="132" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">BJD</text></svg>
 <h1>Ben Jemaa Design</h1>
+<p class="lead">Build whatever you want.</p>
 <p class="tag">Architecture and decor. Interiors designed from start to finish.</p>
+<ul class="svc" aria-label="Our services">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Structural build</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 11h7M11 4v10M15 11h5M11 17v3"/></svg>2D plans</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D design</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Land &amp; site visits</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Electrical work</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M9.3 15a3.8 3.8 0 0 1 5.4 0M12 17.6v.1"/></svg>Smart home</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 18v-5a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v5zM5 18v2M19 18v2"/></svg>Decor</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>Material solutions</li>
+</ul>
+<p class="allin">Every step of your build is here.</p>
 </header>
 <div class="pfilter" role="toolbar" aria-label="Filter projects by category"><button type="button" class="chip" data-cat="all" aria-pressed="true">See all <span>13</span></button><button type="button" class="chip" data-cat="living" aria-pressed="false">Living rooms <span>4</span></button><button type="button" class="chip" data-cat="kitchens" aria-pressed="false">Kitchens <span>1</span></button><button type="button" class="chip" data-cat="bathrooms" aria-pressed="false">Bathrooms <span>5</span></button><button type="button" class="chip" data-cat="bedrooms" aria-pressed="false">Bedrooms <span>1</span></button><button type="button" class="chip" data-cat="dressing" aria-pressed="false">Dressing rooms <span>1</span></button><button type="button" class="chip" data-cat="hammam" aria-pressed="false">Hammam <span>1</span></button></div>
 <div id="projects">
 <section class="project" data-cat="living" aria-labelledby="p1">
 <p class="pcat">Living rooms</p>
-<div class="head"><h2 id="p1">Black &amp; Cream Apartment</h2><span class="count" aria-live="polite">1 / 3</span></div>
+<div class="head"><h2 id="p1">Black &amp; Cream Apartment</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Black &amp; Cream Apartment photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Black &amp; Cream Apartment"><img src="design/apartment/1.jpg?v=2" alt="Living room with open kitchen and black-and-white rug" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Black &amp; Cream Apartment"><img src="design/apartment/2.jpg?v=2" alt="Living room with sofa, artwork and black marble kitchen" loading="lazy"></button></figure>
@@ -70,7 +89,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="living" aria-labelledby="p2">
 <p class="pcat">Living rooms</p>
-<div class="head"><h2 id="p2">Burgundy Accent House</h2><span class="count" aria-live="polite">1 / 3</span></div>
+<div class="head"><h2 id="p2">Burgundy Accent House</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Burgundy Accent House photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Burgundy Accent House"><img src="design/house/1.jpg?v=2" alt="Dining area with oval marble table" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Burgundy Accent House"><img src="design/house/2.jpg?v=2" alt="Living room with marble TV shelf and sofa" loading="lazy"></button></figure>
@@ -80,7 +99,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="living" aria-labelledby="p3">
 <p class="pcat">Living rooms</p>
-<div class="head"><h2 id="p3">Bonsai Garden Villa</h2><span class="count" aria-live="polite">1 / 4</span></div>
+<div class="head"><h2 id="p3">Bonsai Garden Villa</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Bonsai Garden Villa photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Bonsai Garden Villa"><img src="design/villa/1.jpg?v=2" alt="Dining area with marble table and cream chairs" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Bonsai Garden Villa"><img src="design/villa/2.jpg?v=2" alt="Living room with marble TV wall and bonsai under the stairs" loading="lazy"></button></figure>
@@ -91,7 +110,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="living" aria-labelledby="p4">
 <p class="pcat">Living rooms</p>
-<div class="head"><h2 id="p4">Double-Height Villa</h2><span class="count" aria-live="polite">1 / 4</span></div>
+<div class="head"><h2 id="p4">Double-Height Villa</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Double-Height Villa photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Double-Height Villa"><img src="design/double-height-villa/1.jpg?v=2" alt="Dining area and entrance seen from above" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Double-Height Villa"><img src="design/double-height-villa/2.jpg?v=2" alt="Living room with cream sofas and onyx coffee table" loading="lazy"></button></figure>
@@ -102,7 +121,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="kitchens" aria-labelledby="p5">
 <p class="pcat">Kitchens</p>
-<div class="head"><h2 id="p5">Olive Green Kitchen</h2><span class="count" aria-live="polite">1 / 3</span></div>
+<div class="head"><h2 id="p5">Olive Green Kitchen</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Olive Green Kitchen photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Olive Green Kitchen"><img src="design/kitchen/1.jpg?v=2" alt="Kitchen with marble island and green dining chairs" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Olive Green Kitchen"><img src="design/kitchen/2.jpg?v=2" alt="Kitchen with dining table and planted window" loading="lazy"></button></figure>
@@ -112,7 +131,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="bathrooms" aria-labelledby="p6">
 <p class="pcat">Bathrooms</p>
-<div class="head"><h2 id="p6">Green Marble Bathroom</h2><span class="count" aria-live="polite">1 / 2</span></div>
+<div class="head"><h2 id="p6">Green Marble Bathroom</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Green Marble Bathroom photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Green Marble Bathroom"><img src="design/green-marble-bathroom/1.jpg?v=2" alt="Bathroom with green marble vanity and glass shower" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Green Marble Bathroom"><img src="design/green-marble-bathroom/2.jpg?v=2" alt="Bathroom with backlit mirror and lit niches" loading="lazy"></button></figure>
@@ -121,7 +140,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="bathrooms" aria-labelledby="p7">
 <p class="pcat">Bathrooms</p>
-<div class="head"><h2 id="p7">Beige Bathroom</h2><span class="count" aria-live="polite">1 / 2</span></div>
+<div class="head"><h2 id="p7">Beige Bathroom</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Beige Bathroom photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Beige Bathroom"><img src="design/beige-bathroom/1.jpg?v=2" alt="Bathroom with fluted glass shower and lit niches" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Beige Bathroom"><img src="design/beige-bathroom/2.jpg?v=2" alt="Bathroom seen from above with floating vanity" loading="lazy"></button></figure>
@@ -138,7 +157,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="bathrooms" aria-labelledby="p9">
 <p class="pcat">Bathrooms</p>
-<div class="head"><h2 id="p9">Pink Onyx Bathroom</h2><span class="count" aria-live="polite">1 / 2</span></div>
+<div class="head"><h2 id="p9">Pink Onyx Bathroom</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Pink Onyx Bathroom photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Pink Onyx Bathroom"><img src="design/pink-onyx-bathroom/1.jpg?v=2" alt="Bathroom seen from above with gold-framed shower" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Pink Onyx Bathroom"><img src="design/pink-onyx-bathroom/2.jpg?v=2" alt="Bathroom with pink onyx vanity and oval mirror" loading="lazy"></button></figure>
@@ -147,7 +166,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="bathrooms" aria-labelledby="p10">
 <p class="pcat">Bathrooms</p>
-<div class="head"><h2 id="p10">Blue Marble Bathroom</h2><span class="count" aria-live="polite">1 / 2</span></div>
+<div class="head"><h2 id="p10">Blue Marble Bathroom</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Blue Marble Bathroom photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Blue Marble Bathroom"><img src="design/blue-marble-bathroom/1.jpg?v=2" alt="Bathroom with blue marble basin and black fixtures" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Blue Marble Bathroom"><img src="design/blue-marble-bathroom/2.jpg?v=2" alt="Bathroom seen from above with backlit mirror" loading="lazy"></button></figure>
@@ -156,7 +175,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="bedrooms" aria-labelledby="p11">
 <p class="pcat">Bedrooms</p>
-<div class="head"><h2 id="p11">Kids Bedroom</h2><span class="count" aria-live="polite">1 / 2</span></div>
+<div class="head"><h2 id="p11">Kids Bedroom</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Kids Bedroom photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Kids Bedroom"><img src="design/kids-bedroom/1.jpg?v=2" alt="Kids bedroom with desk and TV wall" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Kids Bedroom"><img src="design/kids-bedroom/2.jpg?v=2" alt="Kids bedroom with lit stars and astronaut" loading="lazy"></button></figure>
@@ -165,7 +184,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="dressing" aria-labelledby="p12">
 <p class="pcat">Dressing rooms</p>
-<div class="head"><h2 id="p12">Smoked Glass Dressing Room</h2><span class="count" aria-live="polite">1 / 3</span></div>
+<div class="head"><h2 id="p12">Smoked Glass Dressing Room</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Smoked Glass Dressing Room photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Smoked Glass Dressing Room"><img src="design/dressing-room/1.jpg?v=2" alt="Walk-in dressing room with glass wardrobes" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Smoked Glass Dressing Room"><img src="design/dressing-room/2.jpg?v=2" alt="Dressing room corner with window seat" loading="lazy"></button></figure>
@@ -175,7 +194,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section class="project" data-cat="hammam" aria-labelledby="p13">
 <p class="pcat">Hammam</p>
-<div class="head"><h2 id="p13">Blue &amp; Gold Hammam</h2><span class="count" aria-live="polite">1 / 6</span></div>
+<div class="head"><h2 id="p13">Blue &amp; Gold Hammam</h2></div>
 <div class="rail" tabindex="0" role="region" aria-label="Blue &amp; Gold Hammam photos">
 <figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Blue &amp; Gold Hammam"><img src="design/hammam/1.jpg?v=2" alt="Shower and basin with blue and gold tiles" loading="lazy"></button></figure>
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Blue &amp; Gold Hammam"><img src="design/hammam/2.jpg?v=2" alt="Reception desk with woven screens" loading="lazy"></button></figure>
