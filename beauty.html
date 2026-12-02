@@ -40,6 +40,18 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;padding-top:24px;bord
 .soon{color:var(--mute)}
 .dlogo{display:block;width:min(50%,180px);height:auto;margin:20px auto 8px}
 main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.perks li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pcat{font-family:"Source Sans 3",system-ui,sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.pcard div{padding:10px 12px 14px}
+.pcard h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;line-height:1.15;color:var(--gold);margin:0 0 4px}
+.pcard p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.45}
+.btn{display:block;text-align:center;font-weight:600;padding:14px;border-radius:8px;background:var(--btn);color:var(--btnt);text-decoration:none;margin-top:14px}
+.btn:focus-visible,.iglink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.iglink{display:block;text-align:center;margin-top:12px;color:var(--gold);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -47,7 +59,55 @@ main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
 <a class="back" href="index.html">&larr; BEN JEMAA GROUPE</a>
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="GWB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M100 48C111 60 111 80 100 96C89 80 89 60 100 48Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 96C86 92 72 82 66 66C82 66 95 78 100 96ZM100 96C114 92 128 82 134 66C118 66 105 78 100 96Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">GWB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">Glo Wline Beauty</h1>
-<section><p>Aesthetic and beauty products.</p><p class="soon">More details coming soon.</p></section>
+<p class="tag">Your Glow, Our Line ✨</p>
+<section>
+<h2>Why Glo Wline</h2>
+<ul class="perks">
+<li>100% authentic products from France</li>
+<li>Delivery across Tunisia</li>
+</ul>
+</section>
+<section id="products">
+<h2>Our products</h2>
+<h3 class="pcat">Fragrances</h3>
+<div class="pgrid">
+<article class="pcard"><img src="beauty/givenchy-irresistible-set.jpg" alt="Givenchy Irresistible Set" width="640" height="640" loading="lazy"><div><h3>Givenchy Irresistible Set</h3><p>Irresistible Eau de Parfum with a travel spray, in a gift box. A bright, floral and fruity scent.</p></div></article>
+<article class="pcard"><img src="beauty/givenchy-l-interdit-set.jpg" alt="Givenchy L&#39;Interdit Set" width="640" height="640" loading="lazy"><div><h3>Givenchy L&#39;Interdit Set</h3><p>L&#39;Interdit Eau de Parfum, body milk and travel spray, in a gift box. A white floral scent.</p></div></article>
+<article class="pcard"><img src="beauty/narciso-rodriguez-all-of-me-set.jpg" alt="Narciso Rodriguez All of Me Set" width="640" height="640" loading="lazy"><div><h3>Narciso Rodriguez All of Me Set</h3><p>All of Me Eau de Parfum (30 ml) with a scented body lotion (50 ml).</p></div></article>
+<article class="pcard"><img src="beauty/narciso-rodriguez-for-her-set.jpg" alt="Narciso Rodriguez For Her Set" width="640" height="640" loading="lazy"><div><h3>Narciso Rodriguez For Her Set</h3><p>For Her Eau de Toilette with a scented hand cream, in a gift box.</p></div></article>
+<article class="pcard"><img src="beauty/ysl-libre-eau-de-parfum.jpg" alt="YSL Libre Eau de Parfum" width="640" height="640" loading="lazy"><div><h3>YSL Libre Eau de Parfum</h3><p>Libre Eau de Parfum, 30 ml refillable spray. A floral lavender scent.</p></div></article>
+</div>
+<h3 class="pcat">Makeup</h3>
+<div class="pgrid">
+<article class="pcard"><img src="beauty/nyx-buttermelt-highlighter.jpg" alt="NYX Buttermelt Highlighter" width="640" height="640" loading="lazy"><div><h3>NYX Buttermelt Highlighter</h3><p>Powder highlighter with a soft, buttery texture for a radiant glow on the cheekbones.</p></div></article>
+<article class="pcard"><img src="beauty/huda-beauty-fauxfilter-concealer.jpg" alt="Huda Beauty #FauxFilter Concealer" width="640" height="640" loading="lazy"><div><h3>Huda Beauty #FauxFilter Concealer</h3><p>Luminous matte liquid concealer with medium to full coverage and a soft doe-foot applicator.</p></div></article>
+<article class="pcard"><img src="beauty/huda-beauty-fauxfilter-color-corrector-peach.jpg" alt="Huda Beauty #FauxFilter Color Corrector (Peach)" width="640" height="640" loading="lazy"><div><h3>Huda Beauty #FauxFilter Color Corrector (Peach)</h3><p>Peach liquid corrector that hides dark circles and brightens the under-eye area.</p></div></article>
+<article class="pcard"><img src="beauty/ysl-lash-clash-libre-set.jpg" alt="YSL Lash Clash &amp; Libre Set" width="640" height="640" loading="lazy"><div><h3>YSL Lash Clash &amp; Libre Set</h3><p>Lash Clash volume mascara with a Libre Eau de Parfum travel spray, in a gift box.</p></div></article>
+<article class="pcard"><img src="beauty/lancome-lash-idole-set.jpg" alt="Lanc&#244;me Lash Id&#244;le Set" width="640" height="640" loading="lazy"><div><h3>Lanc&#244;me Lash Id&#244;le Set</h3><p>Lash Id&#244;le mascara, Bi-Facil eye make-up remover (30 ml) and Le Crayon Kh&#244;l black eyeliner.</p></div></article>
+<article class="pcard"><img src="beauty/nyx-fat-oil-lip-drip-kit.jpg" alt="NYX Fat Oil Lip Drip Kit" width="640" height="640" loading="lazy"><div><h3>NYX Fat Oil Lip Drip Kit</h3><p>Four Fat Oil lip oils that add shine and keep lips hydrated for up to 12 hours.</p></div></article>
+<article class="pcard"><img src="beauty/lancome-flutter-extension-mascara.jpg" alt="Lanc&#244;me Flutter Extension Mascara" width="640" height="640" loading="lazy"><div><h3>Lanc&#244;me Flutter Extension Mascara</h3><p>Lengthening mascara for up to 75% visibly longer lashes.</p></div></article>
+<article class="pcard"><img src="beauty/kiko-milano-3d-hydra-lipgloss-trio.jpg" alt="Kiko Milano 3D Hydra Lipgloss Trio" width="640" height="640" loading="lazy"><div><h3>Kiko Milano 3D Hydra Lipgloss Trio</h3><p>Three softening lip glosses with a shiny 3D effect.</p></div></article>
+<article class="pcard"><img src="beauty/ysl-make-me-blush.jpg" alt="YSL Make Me Blush" width="640" height="640" loading="lazy"><div><h3>YSL Make Me Blush</h3><p>Buildable, blurring powder blush in a quilted couture compact.</p></div></article>
+</div>
+<h3 class="pcat">Skin & body care</h3>
+<div class="pgrid">
+<article class="pcard"><img src="beauty/nuxe-rose-a-l-infini-set.jpg" alt="Nuxe Rose &#224; l&#39;Infini Set" width="640" height="640" loading="lazy"><div><h3>Nuxe Rose &#224; l&#39;Infini Set</h3><p>Huile Prodigieuse Florale dry oil for face, body and hair, Very Rose soothing micellar water and a rose lip balm.</p></div></article>
+<article class="pcard"><img src="beauty/sol-de-janeiro-brazilian-crush-jet-set.jpg" alt="Sol de Janeiro Brazilian Crush Jet Set" width="640" height="640" loading="lazy"><div><h3>Sol de Janeiro Brazilian Crush Jet Set</h3><p>Brazilian 4 Play shower cream-gel, Brazilian Bum Bum Cream and Cheirosa 62 perfume mist, in a travel pouch.</p></div></article>
+<article class="pcard"><img src="beauty/sol-de-janeiro-bom-dia-bright-jet-set.jpg" alt="Sol de Janeiro Bom Dia Bright Jet Set" width="640" height="640" loading="lazy"><div><h3>Sol de Janeiro Bom Dia Bright Jet Set</h3><p>Bom Dia Bright body wash and body cream with Cheirosa 40 perfume mist, in a travel pouch.</p></div></article>
+<article class="pcard"><img src="beauty/sol-de-janeiro-delicia-drench-jet-set.jpg" alt="Sol de Janeiro Del&#237;cia Drench Jet Set" width="640" height="640" loading="lazy"><div><h3>Sol de Janeiro Del&#237;cia Drench Jet Set</h3><p>Del&#237;cia Drench shower oil and body butter for dry skin, with Cheirosa 59 perfume mist, in a travel pouch.</p></div></article>
+</div>
+<h3 class="pcat">Hair care</h3>
+<div class="pgrid">
+<article class="pcard"><img src="beauty/kerastase-magic-night-duo.jpg" alt="K&#233;rastase Magic Night Duo" width="640" height="640" loading="lazy"><div><h3>K&#233;rastase Magic Night Duo</h3><p>Genesis anti-hair-fall fortifying serum and Nutritive 8H Magic Night Serum, for stronger, nourished hair.</p></div></article>
+<article class="pcard"><img src="beauty/kerastase-elixir-ultime-night-serum-duo.jpg" alt="K&#233;rastase Elixir Ultime &amp; Night Serum Duo" width="640" height="640" loading="lazy"><div><h3>K&#233;rastase Elixir Ultime &amp; Night Serum Duo</h3><p>Elixir Ultime L&#39;Huile Originale hair oil for shine, with Nutritive 8H Magic Night Serum for overnight care.</p></div></article>
+</div>
+</section>
+<section id="order">
+<h2>Order</h2>
+<p>Send us a message on Instagram with the product you want and your city. We deliver across Tunisia.</p>
+<a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Order on Instagram</a>
+<a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
+</section>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 </body>
