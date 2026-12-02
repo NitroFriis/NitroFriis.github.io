@@ -50,7 +50,9 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
 #products{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}#products .pimg{aspect-ratio:1/1;object-fit:contain;background:#fff}.prod h2{font-size:clamp(1.25rem,4.6vw,2rem)}@media (max-width:520px){.prod{padding:10px}.prod p{font-size:.88rem;line-height:1.45}.sizes{gap:6px}.sizes span{padding:2px 9px;font-size:.85rem}}
+#pay{margin-bottom:10px}#ptot{margin:4px 0 8px}
 </style>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
@@ -84,9 +86,11 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div><label for="a">Address</label><input id="a" required autocomplete="street-address"></div>
 <div><label for="s">Size</label><select id="s"><option data-pid="deglet-2kg">Deglet El Cheikh 2 kg</option><option data-pid="deglet-5kg">Deglet El Cheikh 5 kg</option><option data-pid="deglet-10kg">Deglet El Cheikh 10 kg</option><option data-pid="zit-1l">Zit El Cheikh 1 L</option><option data-pid="zit-1-5l">Zit El Cheikh 1.5 L</option><option data-pid="zit-5l">Zit El Cheikh 5 L</option><option data-pid="zit-10l">Zit El Cheikh 10 L</option></select></div>
 <div><label for="q">Quantity</label><input id="q" type="number" min="1" value="1" required></div>
+<p id="ptot" class="soon"></p>
+<button type="button" id="pay">Pay with Pi</button>
 <button type="submit">Send my order</button>
 <p id="msg" role="status"></p>
-<p class="soon">Pay with Pi is coming soon.</p>
+<p id="pmsg" role="status"></p>
 </form>
 </section>
 <footer>BEN JEMAA GROUPE</footer>
@@ -103,5 +107,37 @@ window.open("https://wa.me/"+WA+"?text="+t,"_blank");
 m.textContent="Thank you. Your order is ready to send.";
 });
 </script>
-</body>
+<script>
+var API="https://benjemaa-pay-main.kratosfiras.workers.dev";
+var prices=null;
+function $(i){return document.getElementById(i)}
+function cur(){var s=$("s");return s.options[s.selectedIndex].getAttribute("data-pid")}
+function qty(){return Math.max(1,parseInt($("q").value,10)||1)}
+function total(){return Math.round(prices[cur()]*qty()*100)/100}
+function show(){$("ptot").textContent=prices&&prices[cur()]!==undefined?"Price: "+total()+" Pi":""}
+fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){prices=j.pi;show()}).catch(function(){});
+$("s").addEventListener("change",function(){$("pmsg").textContent="";show()});
+$("q").addEventListener("input",show);
+function post(path,data){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
+$("pay").addEventListener("click",async function(){
+var m=$("pmsg");
+if(!window.Pi){m.textContent="Open this app in Pi Browser to pay with Pi.";return}
+if(!prices||prices[cur()]===undefined){m.textContent="Pi payment opens soon.";return}
+var n=$("n").value.trim(),p=$("p").value.trim(),a=$("a").value.trim();
+if(!n||!p||!a){m.textContent="Please fill in your name, phone and address first.";return}
+var sel=$("s"),q=qty();
+try{
+await Pi.init({version:"2.0"});
+await Pi.authenticate(["username","payments"],function(ip){
+if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}
+});
+Pi.createPayment({amount:total(),memo:"BEN JEMAA GROUPE "+sel.value+" x"+q,metadata:{productId:cur(),qty:q,name:n,phone:p,address:a}},{
+onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(r){if(!r.ok){return r.json().then(function(j){m.textContent="Payment refused: "+(j.error||r.status)})}}).catch(function(){m.textContent="Could not reach the payment server."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(r){m.textContent=r.ok?"Payment received. Thank you! We will contact you for delivery.":"Payment sent. We are confirming it."})},
+onCancel:function(){m.textContent="Payment cancelled."},
+onError:function(){m.textContent="Payment error. Please try again."}
+});
+}catch(e){m.textContent="Could not start the payment."}
+});
+</script></body>
 </html>
