@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advanced Elevators Services · BEN JEMAA GROUPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 15%,#163b29 0%,var(--bg) 70%);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:0 20px 48px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:2.4rem}h2{font-size:1.8rem;margin-bottom:10px;color:var(--gold)}
+header{text-align:center;padding:24px 0 8px}
+header img{width:min(78%,300px);border-radius:12px;display:block;margin:0 auto 14px;background:var(--card)}
+.tag{color:var(--mute);margin:8px 0 0}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.prod h2{color:var(--gold)}
+.sizes{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.sizes span{border:1px solid var(--gold);border-radius:999px;padding:4px 16px;font-weight:600}
+form{display:grid;gap:12px;margin-top:14px}
+label{font-weight:600;font-size:.95rem}
+input,select{width:100%;font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:600 1rem "Source Sans 3",system-ui,sans-serif;padding:14px;border:0;border-radius:8px;background:var(--btn);color:var(--btnt);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#msg{min-height:1.4em;color:var(--mute);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pimg{width:100%;border-radius:10px;display:block;margin:0 0 14px;background:var(--card)}
+.grid{display:grid;gap:12px;margin-top:14px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;margin:0 0 4px;color:var(--gold)}
+.card p{margin:0;color:var(--mute)}
+a.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{text-align:center;color:var(--mute);font-size:.9rem;padding-top:24px;border-top:1px solid var(--line)}
+
+.back{display:inline-block;margin:18px 0 0;color:var(--gold);font-weight:600;text-decoration:none}
+.soon{color:var(--mute)}
+.dlogo{display:block;width:min(50%,180px);height:auto;margin:20px auto 8px}
+main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
+.back img{display:block;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.4)}.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:50%}
+/* led-white */:root{--ink:#ffffff}
+body{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}
+h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cartl .rm,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer{text-shadow:none}
+/* led-gold */h1,h2,h3,.iglink,.linkbtn,.cartl .x,.back,[style*="color:var(--gold)"]{text-shadow:0 0 1px rgba(255,214,120,.75),0 0 8px rgba(224,180,74,.55),0 0 20px rgba(224,180,74,.25)}
+.dlogo{filter:brightness(1.2) drop-shadow(0 0 2px rgba(255,220,130,.9)) drop-shadow(0 0 7px rgba(224,180,74,.75)) drop-shadow(0 0 18px rgba(224,180,74,.35))}
+header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
+.back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
+/* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* aes */.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.svc h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;margin:0 0 4px;color:var(--gold)}
+.svc p{margin:0;font-size:.92rem;line-height:1.4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+<main>
+<a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
+<svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="AES logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M93 44l-7 8h14zM107 52l7-8h-14z" fill="#e0b44a"/><rect x="80" y="58" width="40" height="46" rx="3" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 62v38" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M91 76l-4 4 4 4M109 76l4 4-4 4" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">AES</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
+<h1 style="margin-top:12px">Advanced Elevators Services</h1>
+<p class="tag">Elevator installation and maintenance.</p>
+<section aria-labelledby="what">
+<h2 id="what">What we do</h2>
+<p>Advanced Elevators Services (AES) takes care of elevators from the first day to every day after. We install all types of elevators and keep them running safely with regular maintenance.</p>
+<div class="svc">
+<div><h3>Installation</h3><p>Complete assembly and installation of all types of elevators.</p></div>
+<div><h3>Maintenance</h3><p>Regular checks and servicing to keep your elevator safe and reliable.</p></div>
+</div>
+</section>
+<footer>BEN JEMAA GROUPE</footer>
+</main>
+<script src="pi-rate.js?v=3" defer></script>
+</body>
+</html>
