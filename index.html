@@ -68,18 +68,6 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
-<div class="who" id="who" hidden>
-  <span class="dot" id="dot"></span>
-  <span id="wtxt"></span>
-  <button type="button" class="logout-btn" id="logoutBtn" title="Logout" aria-label="Logout">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-      <polyline points="16 17 21 12 16 7"></polyline>
-      <line x1="21" y1="12" x2="9" y2="12"></line>
-    </svg>
-  </button>
-  <button type="button" class="login-btn" id="loginBtn" hidden>Sign in</button>
-</div>
 <header>
 <img src="bjg-logo-glow.jpg" alt="BEN JEMAA GROUPE logo">
 <h1 class="sr">BEN JEMAA GROUPE</h1>
@@ -106,33 +94,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script>
-(function(){
-var box=document.getElementById("who"),txt=document.getElementById("wtxt"),dot=document.getElementById("dot");
-var lo=document.getElementById("logoutBtn"),li=document.getElementById("loginBtn");
-var inited=false,busy=false;
-function showIn(n){dot.classList.remove("off");txt.textContent="Welcome"+(n?" @"+n:"");lo.hidden=false;li.hidden=true;box.hidden=false}
-function showOut(){dot.classList.add("off");txt.textContent="Not connected";lo.hidden=true;li.hidden=false;box.hidden=false}
-async function connect(){
-if(!window.Pi||busy)return;
-busy=true;
-try{
-if(!inited){await Pi.init({version:"2.0"});inited=true}
-var a=await Pi.authenticate(["username"],function(){});
-showIn(a&&a.user&&a.user.username?a.user.username:"");
-try{
-var r=await fetch("https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessToken:a.accessToken})});
-if(r.ok){var d=await r.json();window.piSession=d.sessionToken;window.piUser=d.user;if(d.user&&d.user.username)showIn(d.user.username)}
-}catch(e){}
-}catch(e){}
-busy=false;
-}
-lo.addEventListener("click",function(){window.piSession=null;window.piUser=null;showOut()});
-li.addEventListener("click",connect);
-connect();
-})();
-</script>
-<script src="bjg.js?v=1" defer></script>
+<script src="bjg.js?v=2" defer></script>
 <script src="pi-rate.js?v=3" defer></script>
 </body>
 </html>
