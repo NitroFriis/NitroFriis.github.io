@@ -49,6 +49,28 @@ h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cart
 header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* nfp */.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tabs a{flex:1 1 auto;text-align:center;border:1px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:.9rem}
+.bform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;margin-top:12px}.bform>div{display:grid;gap:6px}.bform input,.bform select{background:#0c2218}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2>div{display:grid;gap:6px}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;color:var(--gold);text-align:center;margin:4px 0 0}
+.note{margin:0;font-size:.88rem}.fmsg{margin:8px 0 0;color:var(--gold);min-height:1.2em}button:disabled{opacity:.6}
+.slist{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}.rc h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;margin:0 0 2px;color:var(--gold)}.rc p{margin:0 0 4px}.rc .mut{font-size:.88rem;opacity:.85}.paybtn{width:100%;margin-top:6px;padding:10px}
+.gline{display:flex!important;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}.gline b{color:var(--gold)}.m2{display:grid;gap:4px;width:110px}
+.linkbtn{background:none;color:var(--gold);padding:6px;font-weight:600;text-decoration:underline;white-space:nowrap}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.tot:empty{display:none}.tot span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.tot small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.tot b{font-size:.9rem;color:#fff}.tot .pi{border-color:var(--gold)}
+.wabtn{background:#25d366;color:#06301a}
+.ck{display:flex;align-items:flex-start;gap:8px;font-weight:400;line-height:1.35}.ck input{flex:0 0 auto;width:20px;height:20px;accent-color:var(--gold);margin:1px 0 0}
+.dlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,420px);max-height:90vh;overflow:auto}.dlg::backdrop{background:rgba(0,0,0,.7)}.dlgb{padding:16px 18px 20px;display:grid;gap:10px}.dlgb h2{margin:0 30px 0 0}
+.dlgx{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.88);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1}
+.qr{background:#fff;border-radius:12px;padding:10px;width:min(70%,220px);margin:0 auto}.qr svg{display:block;width:100%;height:auto}
+.wal{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;word-break:break-all;text-align:center;margin:0;opacity:.9}
+/* fdlg */.plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;font-size:1.05rem}
+.plus span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btnt);color:var(--gold);font-size:1.4rem;line-height:1;font-weight:700}
+.dlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(94vw,520px);max-height:92vh;overflow:auto}.dlg::backdrop{background:rgba(0,0,0,.72)}
+.dlgb{padding:16px 16px 20px;display:grid;gap:10px}.dlgb h2{margin:0 40px 0 0}
+.dlgx{position:sticky;float:right;top:8px;margin:8px 8px 0 0;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.92);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1;z-index:2}
+.fdlg .bform{margin-top:0;border:0;padding:0;background:none}
 </style>
 </head>
 <body>
@@ -58,14 +80,192 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="NFPay logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M72 58c4-4 8-4 12-4h44" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M90 56c0 16-2 30-10 40" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M112 56v30c0 8 4 10 10 8" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="27" letter-spacing="1" fill="#e0b44a">NFPay</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">nefzawAPay</h1>
 <p class="tag">Pay with Pi across Nefzaoua</p>
-<section>
-<h2>What it is</h2>
-<p>nefzawAPay is our way of paying with Pi across Nefzaoua, made simple for customers and local business.</p>
-<p>It starts with <a href="authentic-taste.html" style="color:var(--gold);font-weight:600">The Authentic Taste</a>, where Pi payments will open first.</p>
+<section aria-labelledby="what">
+<h2 id="what">What it is</h2>
+<p>nefzawAPay brings Pi payments to everyday life across Nefzaoua: find the shops that accept Pi, convert any price to Pi in one tap, and pay BEN JEMAA GROUPE services in one checkout.</p>
+<nav class="tabs" aria-label="nefzawAPay sections"><a href="#shops">Pi shops</a><a href="#calc">Calculator</a><a href="#group">Group checkout</a><a href="#join">Add your shop</a></nav>
 </section>
-<section>
-<p class="soon">We are growing step by step. More coming soon.</p>
+<section aria-labelledby="shops">
+<h2 id="shops">Shops that accept Pi</h2>
+<div class="bform filt">
+<div><label for="f-cat">Category</label><select id="f-cat"><option value="">All categories</option>
+<option>Food</option>
+<option>Cafe and restaurant</option>
+<option>Clothes and shoes</option>
+<option>Beauty</option>
+<option>Electronics</option>
+<option>Building and tools</option>
+<option>Services</option>
+<option>Tourism</option>
+<option>Other</option>
+</select></div>
+<div><label for="f-area">Area (optional)</label><input id="f-area" maxlength="80" placeholder="City or village"></div>
+<button type="button" id="f-go">Show shops</button>
+</div>
+<p class="fmsg" id="smsg" role="status"></p>
+<ul id="slist" class="slist"></ul>
+<p class="note">Shops register themselves. Before you pay, check with the seller that the shop name and wallet are theirs.</p>
 </section>
+<section aria-labelledby="calc">
+<h2 id="calc">Pi calculator</h2>
+<div class="bform">
+<div class="row2"><div><label for="c-amt">Price</label><input id="c-amt" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0"></div>
+<div><label for="c-cur">Currency</label><select id="c-cur"><option value="tnd">TND</option><option value="usd">USD</option><option value="eur">EUR</option></select></div></div>
+<p class="big" id="c-out" aria-live="polite">= 0 Pi</p>
+<p class="note" id="c-rate"></p>
+</div>
+</section>
+<section aria-labelledby="group">
+<h2 id="group">Group checkout</h2>
+<p>Pay several BEN JEMAA GROUPE services together, in one Pi payment.</p>
+<div class="bform">
+<div class="gline"><div><b>The Authentic Taste</b><p class="note" id="g-tat">Your cart is empty.</p></div><a class="linkbtn" href="authentic-taste.html">Edit cart</a></div>
+<div class="gline"><div><b>Glo Wline Beauty</b><p class="note" id="g-gwb">Your cart is empty.</p></div><a class="linkbtn" href="beauty.html">Edit cart</a></div>
+<div class="gline"><div><b>Ben Jemaa Design</b><p class="note">Complete project file, $30 per m².</p></div>
+<div class="m2"><label for="g-m2">m²</label><input id="g-m2" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="0"></div></div>
+<p class="note" id="g-gwbn" hidden>Glo Wline Beauty prices are confirmed with you, so beauty products are sent with your WhatsApp order and are not in the Pi total yet.</p>
+<p class="note">Explore with Friis and BricoGB join the group checkout once their prices are set.</p>
+<div id="g-tot" class="tot" aria-live="polite"></div>
+<div><label for="g-n">Name</label><input id="g-n" required maxlength="80" autocomplete="name"></div>
+<div><label for="g-p">Phone</label><input id="g-p" type="tel" required maxlength="40" autocomplete="tel"></div>
+<div><label for="g-a">Address</label><input id="g-a" required maxlength="200" autocomplete="street-address"></div>
+<button type="button" id="g-pay">Pay with Pi</button>
+<button type="button" id="g-wa" class="wabtn">Order on WhatsApp</button>
+<p class="fmsg" id="g-msg" role="status"></p>
+</div>
+</section>
+<section aria-labelledby="join">
+<h2 id="join">Add your shop</h2>
+<p>Do you accept Pi? Add your shop so customers can find you and pay you directly, wallet to wallet.</p>
+<button type="button" class="plus" data-open="mform-dlg" aria-haspopup="dialog"><span aria-hidden="true">+</span> Add your shop</button>
+<dialog id="mform-dlg" class="dlg fdlg" aria-labelledby="mform-t">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<div class="dlgb"><h2 id="mform-t">Add your shop</h2>
+<form id="mform" class="bform">
+<div><label for="m-shop">Shop name</label><input id="m-shop" required maxlength="50"></div>
+<div><label for="m-cat">Category</label><select id="m-cat" required><option value="">Choose a category</option>
+<option>Food</option>
+<option>Cafe and restaurant</option>
+<option>Clothes and shoes</option>
+<option>Beauty</option>
+<option>Electronics</option>
+<option>Building and tools</option>
+<option>Services</option>
+<option>Tourism</option>
+<option>Other</option>
+</select></div>
+<div><label for="m-area">Area</label><input id="m-area" required maxlength="80" placeholder="City or village"></div>
+<div><label for="m-about">What you sell (optional)</label><input id="m-about" maxlength="160"></div>
+<div><label for="m-wallet">Your Pi wallet address</label><input id="m-wallet" required maxlength="56" autocapitalize="characters" spellcheck="false" placeholder="G…  (56 characters)"></div>
+<div><label for="m-owner">Your name</label><input id="m-owner" required maxlength="60" autocomplete="name"></div>
+<div><label for="m-phone">Phone number</label><input id="m-phone" type="tel" required maxlength="30" autocomplete="tel"></div>
+<label class="ck"><input type="checkbox" id="m-ok" required> I agree that my shop name, category, area, description and Pi wallet address are shown publicly. My name and phone stay private.</label>
+<button type="submit">Add my shop</button>
+<p class="fmsg" id="mmsg" role="status"></p>
+</form>
+</div></dialog>
+</section>
+<dialog id="pd" class="dlg" aria-labelledby="pd-t">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<div class="dlgb">
+<h2 id="pd-t">Pay</h2>
+<p class="note" id="pd-a"></p>
+<div class="row2"><div><label for="pd-amt">Price</label><input id="pd-amt" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0"></div>
+<div><label for="pd-cur">Currency</label><select id="pd-cur"><option value="tnd">TND</option><option value="usd">USD</option><option value="eur">EUR</option><option value="pi">Pi</option></select></div></div>
+<p class="big" id="pd-out">= 0 Pi</p>
+<div class="qr" id="pd-qr" aria-label="QR code of the shop wallet" role="img"></div>
+<p class="wal" id="pd-w"></p>
+<div class="row2"><button type="button" id="pd-cw">Copy wallet</button><button type="button" id="pd-ca">Copy amount</button></div>
+<p class="note">Open your Pi Wallet, scan this code (or paste the wallet), enter the amount above and send.</p>
+<p class="fmsg" id="pd-msg" role="status"></p>
+</div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>
+(function(){
+var API="https://benjemaa-pay-main.kratosfiras.workers.dev",WA="21628334316";
+var TAT={"deglet-2kg":"Deglet El Cheikh 2 kg","deglet-5kg":"Deglet El Cheikh 5 kg","deglet-10kg":"Deglet El Cheikh 10 kg","zit-1l":"Zit El Cheikh 1 L","zit-1-5l":"Zit El Cheikh 1.5 L","zit-5l":"Zit El Cheikh 5 L","zit-10l":"Zit El Cheikh 10 L"};
+var USD=null,PI=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function r(){return window.piRate||{}}
+function toPi(v,cur){var x=r();if(!(v>0))return 0;if(cur==="pi")return v;if(!x.usd)return null;if(cur==="usd")return v/x.usd;return x[cur]?v/(x.usd*x[cur]):null}
+function fmt(p){return p==null?"…":(Math.ceil(p*100)/100).toFixed(2)}
+/* calculator */
+function calc(){var p=toPi(parseFloat($("c-amt").value),$("c-cur").value);$("c-out").textContent="= "+fmt(p)+" Pi";var x=r();$("c-rate").textContent=x.usd?"1 Pi = $"+x.usd.toFixed(4)+(x.tnd?" = "+(x.usd*x.tnd).toFixed(3)+" TND":"")+(x.eur?" = "+(x.usd*x.eur).toFixed(4)+" €":"")+" (live)":"Loading the live Pi price…"}
+$("c-amt").addEventListener("input",calc);$("c-cur").addEventListener("change",calc);
+/* shops */
+function shopCard(m){return '<li class="rc"><h3>'+esc(m.shop)+'</h3><p class="mut">'+esc(m.cat)+" · "+esc(m.area)+'</p>'+(m.about?'<p>'+esc(m.about)+'</p>':'')+'<button type="button" class="paybtn" data-id="'+esc(m.id)+'">Pay this shop in Pi</button></li>'}
+var SHOPS={};
+function loadShops(){var m=$("smsg");m.textContent="Loading…";
+fetch(API+"/nfp/merchants?cat="+encodeURIComponent($("f-cat").value)+"&area="+encodeURIComponent($("f-area").value.trim())).then(function(x){return x.json()}).then(function(d){
+var l=d.merchants||[];l.forEach(function(s){SHOPS[s.id]=s});m.textContent=l.length?l.length+" shop"+(l.length>1?"s":"")+" found.":"No shops yet. Be the first to add yours below.";$("slist").innerHTML=l.map(shopCard).join("")})
+.catch(function(){m.textContent="Could not load the shops right now."})}
+$("f-go").addEventListener("click",loadShops);
+$("slist").addEventListener("click",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-id");if(id&&SHOPS[id])openPay(SHOPS[id])});
+/* pay dialog */
+var pd=$("pd"),cur=null;
+function pdCalc(){var p=toPi(parseFloat($("pd-amt").value),$("pd-cur").value);$("pd-out").textContent="= "+fmt(p)+" Pi";return p}
+function openPay(s){cur=s;$("pd-t").textContent="Pay "+s.shop;$("pd-a").textContent=s.cat+" · "+s.area;$("pd-w").textContent=s.wallet;$("pd-msg").textContent="";$("pd-amt").value="";pdCalc();
+try{var q=qrcode(0,"M");q.addData(s.wallet);q.make();$("pd-qr").innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){$("pd-qr").textContent=""}
+if(pd.showModal)pd.showModal();else pd.setAttribute("open","")}
+$("pd-amt").addEventListener("input",pdCalc);$("pd-cur").addEventListener("change",pdCalc);
+pd.querySelector("[data-close]").addEventListener("click",function(){pd.close()});
+pd.addEventListener("click",function(e){if(e.target===pd)pd.close()});
+function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("pd-msg").textContent=ok}).catch(function(){$("pd-msg").textContent=t})}
+$("pd-cw").addEventListener("click",function(){if(cur)copy(cur.wallet,"Wallet copied.")});
+$("pd-ca").addEventListener("click",function(){var p=pdCalc();if(p>0)copy(fmt(p),"Amount copied: "+fmt(p)+" Pi.")});
+/* register shop */
+$("mform").addEventListener("submit",function(e){e.preventDefault();var m=$("mmsg"),btn=this.querySelector("button");
+var w=$("m-wallet").value.replace(/\s+/g,"").toUpperCase();
+if(!/^G[A-Z2-7]{55}$/.test(w)){m.textContent="The wallet address must start with G and have 56 characters.";return}
+var b={shop:$("m-shop").value.trim(),cat:$("m-cat").value,area:$("m-area").value.trim(),about:$("m-about").value.trim(),wallet:w,owner:$("m-owner").value.trim(),phone:$("m-phone").value.trim(),consent:$("m-ok").checked};
+m.textContent="Saving…";btn.disabled=true;
+fetch(API+"/nfp/merchant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(x){return x.json().then(function(j){if(!x.ok)throw j;return j})})
+.then(function(d){m.textContent="Your shop is added (#"+d.merchant.id+"). Customers can now find you.";$("mform").reset()})
+.catch(function(err){m.textContent=err&&err.error==="too many"?"Too many requests. Please try again later.":err&&err.error==="bad wallet"?"This wallet address is not valid.":"Could not save right now. Please try again."})
+.then(function(){btn.disabled=false})});
+/* group checkout */
+function tatCart(){var c={};try{c=JSON.parse(localStorage.getItem("tat-cart")||"{}")||{}}catch(e){}var o={};Object.keys(c).forEach(function(k){if(TAT[k]&&c[k]>0)o[k]=c[k]});return o}
+function gwbCart(){var c={},n={};try{c=JSON.parse(localStorage.getItem("gwb-cart")||"{}")||{};n=JSON.parse(localStorage.getItem("gwb-names")||"{}")||{}}catch(e){}var o={};Object.keys(c).forEach(function(k){if(c[k]>0)o[k]={q:c[k],n:n[k]||k.replace(/-/g," ")}});return o}
+function items(){var o=tatCart(),m=parseInt($("g-m2").value,10);if(m>0)o["design-m2"]=Math.min(m,5000);return o}
+function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
+function gRender(){var t=tatCart(),ks=Object.keys(t);
+$("g-tat").textContent=ks.length?ks.map(function(k){return TAT[k]+" × "+t[k]}).join(", "):"Your cart is empty.";var gw=gwbCart(),gk=Object.keys(gw);$("g-gwb").textContent=gk.length?gk.map(function(k){return gw[k].n+(gw[k].q>1?" × "+gw[k].q:"")}).join(", "):"Your cart is empty.";$("g-gwbn").hidden=!gk.length;
+var it=items(),k2=Object.keys(it),x=r(),h="";
+if(k2.length&&USD){var u=k2.reduce(function(s,k){return s+USD[k]*it[k]},0),p=PI?k2.reduce(function(s,k){return s+PI[k]*it[k]},0):null;
+h+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" TND"):"";h+=cell("Dollar","$"+u.toFixed(2));h+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
+$("g-tot").innerHTML=h;calc()}
+$("g-m2").addEventListener("input",gRender);
+function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
+function label(k,q){return k==="design-m2"?"Design project file "+q+" m²":TAT[k]+" × "+q}
+$("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gw=gwbCart(),gk=Object.keys(gw);if(!ks.length&&!gk.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
+var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+ks.map(function(k){return "- "+label(k,it[k])}).concat(gk.map(function(k){return "- Glo Wline Beauty: "+gw[k].n+(gw[k].q>1?" × "+gw[k].q:"")})).join("\n")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
+var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t),w=window.open(url,"_blank");if(!w)location.href=url;$("g-msg").textContent="Your order is ready in WhatsApp. Tap send to confirm it."});
+function post(p,d){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})}
+$("g-pay").addEventListener("click",async function(){var m=$("g-msg"),it=items(),ks=Object.keys(it);
+if(!ks.length){m.textContent="Add something first.";return}
+if(!window.Pi){m.textContent="Open this app in Pi Browser to pay with Pi.";return}
+if(!PI){m.textContent="Pi payment opens soon.";return}
+var d=det();if(!d)return;
+var amount=Math.round(ks.reduce(function(s,k){return s+PI[k]*it[k]},0)*100)/100;
+try{await Pi.init({version:"2.0"});
+await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
+Pi.createPayment({amount:amount,memo:"Group order: "+ks.map(function(k){return label(k,it[k])}).join(", ").slice(0,120),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),name:d.name,phone:d.phone,address:d.address}},{
+onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart")}catch(e){}$("g-m2").value="";gRender();m.textContent="Payment received. Thank you! We will contact you."}else m.textContent="Payment sent. We are confirming it."})},
+onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
+catch(e){m.textContent="Could not start the payment."}});
+fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});
+window.addEventListener("pirate",function(){gRender();if(pd.open)pdCalc()});
+gRender();loadShops();
+})();
+</script>
+<script>
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d.showModal)d.showModal();else d.setAttribute("open","")})});
+document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})});
+</script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="pi-rate.js?v=3" defer></script>

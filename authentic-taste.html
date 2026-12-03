@@ -51,6 +51,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
 #products{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}#products .pimg{aspect-ratio:1/1;object-fit:contain;background:#fff}.prod h2{font-size:clamp(1.25rem,4.6vw,2rem)}@media (max-width:520px){.prod{padding:10px}.prod p{font-size:.88rem;line-height:1.45}.sizes{gap:6px}.sizes span{padding:2px 9px;font-size:.85rem}}
 .prod{display:flex;flex-direction:column}.sizes .sz{background:none;border:1px solid var(--gold);border-radius:999px;padding:4px 16px;font-weight:600;color:var(--ink)}.sizes .sz.on{background:var(--gold);color:var(--btnt)}.pp{margin:12px 0 10px;font-weight:600;color:var(--gold);font-size:.95rem}.prod .add{margin-top:auto;width:100%}@media (max-width:520px){.sizes .sz{padding:2px 9px;font-size:.85rem}.pp{font-size:.82rem}.prod .add{padding:11px 6px;font-size:.92rem}}.opencart{width:100%;margin-top:6px}.cartfab{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:20;display:flex;align-items:center;gap:6px;border-radius:999px;padding:9px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5)}.cartfab b{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--bg);color:var(--gold);text-align:center}.dlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);overflow:auto}.dlg::backdrop{background:rgba(0,0,0,.6)}.dlgb{padding:16px 18px 20px}.dlgx{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.88);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1;z-index:2}.dmsg{min-height:1.4em;margin:0;color:var(--mute);text-align:center}#cart{position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 12px auto auto;margin:0;width:min(92vw,380px);max-height:calc(100vh - 90px)}#cartt{font-size:1.5rem;margin:2px 44px 12px 0}.cartl{list-style:none;padding:0;margin:0 0 14px}.cartl li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.3}.cartl .n{flex:1}.cartl .x{color:var(--gold);font-weight:600;white-space:nowrap}.cartl .rm{flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;background:none;border:1px solid var(--line);color:var(--mute);font-size:1rem;line-height:1}#cart form{margin-top:4px}#cart input{background:var(--bg)}.wabtn{background:#25d366;color:#06301a}.linkbtn{display:block;margin:6px auto 0;background:none;color:var(--gold);padding:8px;font-weight:600;text-decoration:underline}#ptot{margin:0 0 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#ptot:empty{display:none}#ptot span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center}#ptot small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}#ptot b{font-size:.88rem;color:#fff}#ptot .pi{border-color:var(--gold)}
+/* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
@@ -84,7 +86,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div></section>
 <section id="order">
 <h2>Order</h2>
-<p>Choose a size, tap <b>Add to cart</b>, then open your cart to pay with Pi or order on WhatsApp.</p>
+<p>Choose a size, tap <b>Add to cart</b>, then open your cart to order on WhatsApp, or pay with Pi in <a href="nefzawapay.html#group">nefzawAPay</a>.</p>
 <button type="button" class="opencart">Open my cart</button>
 </section>
 <button type="button" class="cartfab" id="cartfab" aria-haspopup="dialog">🛍 Cart <b id="cartn">0</b></button>
@@ -100,7 +102,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
 <div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
 <div><label for="a">Address</label><input id="a" required autocomplete="street-address"></div>
-<button type="button" id="pay">Pay with Pi</button>
+<a id="paylink" class="nfplink" href="nefzawapay.html#group">Pay with Pi in nefzawAPay</a>
 <button type="submit" id="wa" class="wabtn">Order on WhatsApp</button>
 <p id="pmsg" class="dmsg" role="status"></p>
 </form>
@@ -108,6 +110,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div>
 </div>
 </dialog>
+<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script>
@@ -173,23 +176,6 @@ $("f").addEventListener("submit",function(e){
   $("pmsg").textContent="Your order is ready in WhatsApp. Tap send to confirm it.";
 });
 function post(path,data){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
-$("pay").addEventListener("click",async function(){
-  var m=$("pmsg");
-  if(!window.Pi){m.textContent="Open this app in Pi Browser to pay with Pi.";return}
-  var amount=piTotal();if(!amount){m.textContent="Pi payment opens soon.";return}
-  var d=details();if(!d)return;
-  var items=keys().map(function(k){return k+":"+cart[k]}).join(",");
-  try{
-    await Pi.init({version:"2.0"});
-    await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
-    Pi.createPayment({amount:amount,memo:"TAT order: "+keys().map(function(k){return NAMES[k].replace(" El Cheikh","")+" x"+cart[k]}).join(", "),metadata:{items:items,name:d.name,phone:d.phone,address:d.address}},{
-      onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(r){if(!r.ok){return r.json().then(function(j){m.textContent="Payment refused: "+(j.error||r.status)})}}).catch(function(){m.textContent="Could not reach the payment server."})},
-      onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(r){if(r.ok){cart={};save();m.textContent="Payment received. Thank you! We will contact you for delivery."}else m.textContent="Payment sent. We are confirming it."})},
-      onCancel:function(){m.textContent="Payment cancelled."},
-      onError:function(){m.textContent="Payment error. Please try again."}
-    });
-  }catch(e){m.textContent="Could not start the payment."}
-});
 fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){if(j&&j.pi){PI=j.pi;if(j.usd)USD=j.usd}render()}).catch(function(){});
 window.addEventListener("pirate",render);
 render();

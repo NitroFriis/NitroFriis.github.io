@@ -82,6 +82,8 @@ button:disabled{opacity:.6}
 .dlgb{padding:16px 16px 20px;display:grid;gap:10px}.dlgb h2{margin:0 40px 0 0}
 .dlgx{position:sticky;float:right;top:8px;margin:8px 8px 0 0;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.92);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1;z-index:2}
 .fdlg .bform{margin-top:0;border:0;padding:0;background:none}
+/* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 </style>
 </head>
 <body>
@@ -231,6 +233,7 @@ $("b-j").addEventListener("click",function(){browse("jobs")});
 document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d.showModal)d.showModal();else d.setAttribute("open","")})});
 document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 </script>
+<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="pi-rate.js?v=3" defer></script>

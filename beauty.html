@@ -89,6 +89,8 @@ h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cart
 header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 </style>
 </head>
 <body>
@@ -199,6 +201,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Order on Instagram</a>
 <a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
 </section>
+<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <button type="button" class="cartfab" id="cartfab">🛍 Cart <b id="cartn">0</b></button>
@@ -219,6 +222,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <ul id="cartl" class="cartl"></ul>
 <p id="cartempty" class="soon">Your cart is empty. Tap a product to add it.</p>
 <button type="button" id="cartorder" class="addbtn">Order on Instagram</button>
+<a id="cartpi" class="addbtn nfplink" href="nefzawapay.html#group">Checkout in nefzawAPay</a>
 <p id="cartmsg" class="dmsg" role="status"></p>
 <textarea id="carttext" readonly hidden aria-label="Your order message"></textarea>
 <button type="button" id="cartclear" class="linkbtn">Clear cart</button>
@@ -234,9 +238,10 @@ document.querySelectorAll(".pcard").forEach(function(c){
  c.dataset.id=id;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",info[id].n+", view and add to cart");
 });
 Object.keys(cart).forEach(function(k){if(!info[k]||!(cart[k]>0))delete cart[k]});
+save();
 var pv=$("pview"),cd=$("cart");
 function count(){var n=0;for(var k in cart)n+=cart[k];return n}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));var nm={};Object.keys(cart).forEach(function(k){nm[k]=info[k].n});localStorage.setItem("gwb-names",JSON.stringify(nm))}catch(e){}render()}
 function render(){
  var n=count(),ul=$("cartl");
  $("cartn").textContent=n;$("cartfab").setAttribute("aria-label","Open cart, "+n+" items");
@@ -248,7 +253,7 @@ function render(){
   li.querySelector(".rm").setAttribute("aria-label","Remove "+info[k].n);
   ul.appendChild(li);
  });
- $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
+ $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;$("cartpi").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
 }
 function show(id){cur=id;var p=info[id];$("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=p.d;$("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";pv.showModal();pv.scrollTop=0}
 var prod=$("products");
