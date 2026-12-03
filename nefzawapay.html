@@ -318,7 +318,7 @@ if(!PI){m.textContent="Pi payment opens soon.";return}
 var d=det();if(!d)return;
 var dc0=disc(ks.reduce(function(s,k){return s+USD[k]*it[k]},0)),u00=ks.reduce(function(s,k){return s+USD[k]*it[k]},0),amount=Math.ceil(ks.reduce(function(s,k){return s+PI[k]*it[k]},0)*(u00>0?(u00-dc0.off)/u00:1)*100)/100;
 try{await Pi.init({version:"2.0"});
-var au=await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});try{if(au&&au.accessToken){localStorage.setItem("bjg-tok",au.accessToken);localStorage.setItem("bjg-user",au.user&&au.user.username||"")}}catch(e){}
+var au=await Pi.authenticate(["username","payments","wallet_address"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});try{if(au&&au.accessToken){localStorage.setItem("bjg-tok",au.accessToken);localStorage.setItem("bjg-user",au.user&&au.user.username||"")}}catch(e){}
 Pi.createPayment({amount:amount,memo:("Group order: "+allLines().join(", ")).slice(0,140),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address,promo:PROMO.pct?PROMO.code:"",pts:dc0.pts,ref:(function(){try{return localStorage.getItem("bjg-ref")||""}catch(e){return""}})()}},{
 onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
 onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
@@ -335,7 +335,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="bjg.js?v=4" defer></script>
+<script src="bjg.js?v=5" defer></script>
 <script src="pi-rate.js?v=3" defer></script>
 </body>
 </html>

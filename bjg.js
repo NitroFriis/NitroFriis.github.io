@@ -78,7 +78,7 @@ function user(){try{return localStorage.getItem(UK)||""}catch(e){return""}}
 function sdk(){return new Promise(function(ok,no){if(window.Pi)return ok();var s=document.createElement("script");s.src="https://sdk.minepi.com/pi-sdk.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 var inited=false;
 function login(){return sdk().then(function(){if(!inited){inited=true;return Pi.init({version:"2.0"})}}).then(function(){
- return Pi.authenticate(["username","payments"],function(){})}).then(function(a){try{localStorage.setItem(TK,a.accessToken);localStorage.setItem(UK,a.user&&a.user.username||"")}catch(e){}window.dispatchEvent(new Event("bjglogin"));return a})}
+ return Pi.authenticate(["username","payments","wallet_address"],function(){})}).then(function(a){try{localStorage.setItem(TK,a.accessToken);localStorage.setItem(UK,a.user&&a.user.username||"")}catch(e){}window.dispatchEvent(new Event("bjglogin"));return a})}
 function logout(){try{localStorage.removeItem(TK);localStorage.removeItem(UK)}catch(e){}window.dispatchEvent(new Event("bjglogin"))}
 function api(path,opt){opt=opt||{};var h={"Content-Type":"application/json"};if(opt.auth!==false&&tok())h.Authorization="Bearer "+tok();
  return fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){return r.json().then(function(j){if(r.status===401&&opt.auth!==false&&tok())logout();if(!r.ok)throw j;return j})})}
