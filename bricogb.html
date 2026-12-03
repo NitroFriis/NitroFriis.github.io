@@ -49,6 +49,33 @@ h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cart
 header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* bgb */.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--btnt);font-size:1.05rem;text-shadow:none}
+.step p{margin:6px 0 0;font-size:.88rem;line-height:1.35}
+.bform{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.bform>div{display:grid;gap:6px}
+textarea{width:100%;font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0c2218;color:var(--ink);resize:vertical}
+.bform input,.bform select{background:#0c2218}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:.95rem;padding:0 6px}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.ck{display:flex;align-items:flex-start;gap:8px;font-weight:400;line-height:1.35}
+.ck input{flex:0 0 auto;width:20px;height:20px;accent-color:var(--gold);padding:0;margin:1px 0 0}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{margin:0;font-size:.88rem}
+.fmsg{margin:0;color:var(--gold);min-height:1.2em}.fmsg a{color:var(--gold)}
+button:disabled{opacity:.6}
+.two{grid-template-columns:1fr 1fr}
+.res ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.rh{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:1.3rem;margin:18px 0 0}
+.rc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}
+.rc h3{font-size:1.1rem;margin:0 0 4px;color:var(--gold);font-family:"Source Sans 3",system-ui,sans-serif}.rc h3 span{font-size:.8rem;opacity:.75}
+.rc p{margin:0 0 4px}.rc .mut{font-size:.88rem;opacity:.85}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px;margin:12px 0 0}
+.iglink{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0;padding:11px;border-radius:10px;background:var(--btn);color:var(--btnt);font-weight:600;text-decoration:none;text-shadow:none}
+.iglink.wa{background:#25d366;color:#08200f}
+.iglink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -57,12 +84,132 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="BGB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><circle cx="100" cy="72" r="16" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="72" r="5" fill="#e0b44a"/><path d="M118 72h7M112.7 84.7l5 5M100 90v7M87.3 84.7l-5 5M82 72h-7M87.3 59.3l-5-5M100 54v-7M112.7 59.3l5-5" fill="none" stroke="#e0b44a" stroke-width="7"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">BGB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">BricoGB</h1>
-<p class="tag">Maintenance and handyman work across Nefzaoua</p>
-<section>
-<h2>What we do</h2>
-<p>BricoGB takes care of maintenance and DIY work for homes and businesses across Nefzaoua.</p>
-<p class="soon">We are growing step by step. More coming soon.</p>
+<p class="tag">The portal between service workers and clients</p>
+<section aria-labelledby="what">
+<h2 id="what">What is BricoGB?</h2>
+<p>BricoGB connects people who need a service with the workers who can do it. Whatever the job, from a small repair to a full renovation, we help you find the right person near you.</p>
+<div class="steps">
+<div class="step"><b>1</b><p>Workers register and say what they can do and where.</p></div>
+<div class="step"><b>2</b><p>Clients post the service they need.</p></div>
+<div class="step"><b>3</b><p>Each side sees its matches, and we put you in touch.</p></div>
+</div>
 </section>
+<section aria-labelledby="need">
+<h2 id="need">Need a service?</h2>
+<form id="cform" class="bform">
+<div><label for="c-svc">Service</label><select id="c-svc" required><option value="">Choose a service</option>
+<option>Plumbing</option>
+<option>Electricity</option>
+<option>Painting</option>
+<option>Masonry</option>
+<option>Carpentry</option>
+<option>Air conditioning</option>
+<option>Tiling</option>
+<option>Welding</option>
+<option>Cleaning</option>
+<option>Gardening</option>
+<option>Other</option>
+</select></div>
+<div><label for="c-area">Your area</label><input id="c-area" required maxlength="100" placeholder="City or village"></div>
+<div><label for="c-job">What do you need?</label><textarea id="c-job" rows="3" required maxlength="220" placeholder="Describe the job"></textarea></div>
+<div><label for="c-name">Your name</label><input id="c-name" required maxlength="60" autocomplete="name"></div>
+<div><label for="c-phone">Phone number</label><input id="c-phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel"></div>
+<p class="note">Workers see the service, area and description. Your name and phone stay private.</p>
+<button type="submit">Find available workers</button>
+<p class="fmsg" id="cmsg" role="status"></p>
+</form>
+<div id="cres" class="res" aria-live="polite"></div>
+</section>
+<section aria-labelledby="join">
+<h2 id="join">Worker registration</h2>
+<p>Are you a skilled worker? Register and see the jobs available near you.</p>
+<form id="wform" class="bform">
+<div><label for="w-name">Full name</label><input id="w-name" required maxlength="40" autocomplete="name"></div>
+<div><label for="w-phone">Phone number</label><input id="w-phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel"></div>
+<fieldset><legend>What can you do?</legend><div class="cks">
+<label class="ck"><input type="checkbox" name="wsvc" value="Plumbing"> Plumbing</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Electricity"> Electricity</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Painting"> Painting</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Masonry"> Masonry</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Carpentry"> Carpentry</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Air conditioning"> Air conditioning</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Tiling"> Tiling</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Welding"> Welding</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Cleaning"> Cleaning</label>
+<label class="ck"><input type="checkbox" name="wsvc" value="Gardening"> Gardening</label>
+</div>
+<label for="w-other" class="sr">Other services</label><input id="w-other" maxlength="60" placeholder="Other services (optional)"></fieldset>
+<div><label for="w-area">Where are you available?</label><input id="w-area" required maxlength="100" placeholder="Cities or villages you can work in"></div>
+<div><label for="w-exp">Experience (optional)</label><input id="w-exp" maxlength="40" placeholder="For example: 5 years"></div>
+<label class="ck"><input type="checkbox" id="w-ok" required> I agree that my first name, services, area and experience are shown to clients. My phone number stays private.</label>
+<button type="submit">Register and see available jobs</button>
+<p class="fmsg" id="wmsg" role="status"></p>
+</form>
+<div id="wres" class="res" aria-live="polite"></div>
+</section>
+<section aria-labelledby="browse">
+<h2 id="browse">Browse</h2>
+<div class="bform brow">
+<div><label for="b-svc">Service</label><select id="b-svc"><option value="">All services</option>
+<option>Plumbing</option>
+<option>Electricity</option>
+<option>Painting</option>
+<option>Masonry</option>
+<option>Carpentry</option>
+<option>Air conditioning</option>
+<option>Tiling</option>
+<option>Welding</option>
+<option>Cleaning</option>
+<option>Gardening</option>
+<option>Other</option>
+</select></div>
+<div><label for="b-area">Area (optional)</label><input id="b-area" maxlength="100" placeholder="City or village"></div>
+<div class="two"><button type="button" id="b-w">Available workers</button><button type="button" id="b-j">Available jobs</button></div>
+<p class="fmsg" id="bmsg" role="status"></p>
+</div>
+<div id="bres" class="res" aria-live="polite"></div>
+</section>
+<script>
+(function(){
+var API="https://benjemaa-pay-main.kratosfiras.workers.dev",WA="21628334316";
+function $(id){return document.getElementById(id)}
+function v(id){return $(id).value.trim()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function day(d){try{return new Date(d).toLocaleDateString()}catch(e){return ""}}
+function wCard(w,ref){var s=(w.services||[]).filter(function(x){return x!=="Other"});if(w.other)s.push(w.other);
+return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p><a class="iglink wa" target="_blank" rel="noopener" href="'+wa("BricoGB: I would like to contact worker #"+w.id+" ("+w.name+")"+(ref?" for my request #"+ref:"")+".")+'">Contact this worker</a></li>'}
+function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p><a class="iglink wa" target="_blank" rel="noopener" href="'+wa("BricoGB: "+(ref?"worker #"+ref+" ":"")+"I am interested in job #"+j.id+" ("+j.service+", "+j.area+").")+'">I want this job</a></li>'}
+function show(box,d,card,ref,what,area){
+var h="";
+if(d.near&&d.near.length)h+='<h3 class="rh">'+what+' in '+esc(area||"your area")+' ('+d.near.length+')</h3><ul>'+d.near.map(function(x){return card(x,ref)}).join("")+'</ul>';
+if(d.other&&d.other.length)h+='<h3 class="rh">'+(area?what+' in other areas':what)+' ('+d.other.length+')</h3><ul>'+d.other.map(function(x){return card(x,ref)}).join("")+'</ul>';
+if(!h)h='<p class="empty">No '+what.toLowerCase()+' yet. We keep your details and contact you when there is a match.</p>';
+$(box).innerHTML=h}
+function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function fallback(msgId,text){$(msgId).innerHTML='The portal is not reachable right now. <a href="'+wa(text)+'" target="_blank" rel="noopener">Send it on WhatsApp instead</a>.'}
+$("cform").addEventListener("submit",function(e){e.preventDefault();
+var b={service:v("c-svc"),area:v("c-area"),job:v("c-job"),name:v("c-name"),phone:v("c-phone")},m=$("cmsg"),btn=this.querySelector("button");
+m.textContent="Searching…";btn.disabled=true;
+post("/bgb/job",b).then(function(d){m.textContent="Request #"+d.id+" saved.";show("cres",d,wCard,d.id,"Available workers",b.area)})
+.catch(function(err){if(err&&err.error==="too many")m.textContent="Too many requests. Please try again later.";else fallback("cmsg","BricoGB service request\nService: "+b.service+"\nArea: "+b.area+"\nJob: "+b.job+"\nName: "+b.name+"\nPhone: "+b.phone)})
+.then(function(){btn.disabled=false})});
+$("wform").addEventListener("submit",function(e){e.preventDefault();
+var s=[].map.call(document.querySelectorAll('input[name="wsvc"]:checked'),function(i){return i.value}),m=$("wmsg"),btn=this.querySelector("button");
+if(!s.length&&!v("w-other")){m.textContent="Choose at least one service.";return}
+var b={name:v("w-name"),phone:v("w-phone"),services:s,other:v("w-other"),area:v("w-area"),exp:v("w-exp"),consent:$("w-ok").checked};
+m.textContent="Saving…";btn.disabled=true;
+post("/bgb/worker",b).then(function(d){m.textContent="Registered as worker #"+d.id+".";show("wres",d,jCard,d.id,"Available jobs",b.area)})
+.catch(function(err){if(err&&err.error==="too many")m.textContent="Too many requests. Please try again later.";else fallback("wmsg","BricoGB worker registration\nName: "+b.name+"\nPhone: "+b.phone+"\nServices: "+s.concat(b.other?[b.other]:[]).join(", ")+"\nAvailable in: "+b.area+(b.exp?"\nExperience: "+b.exp:""))})
+.then(function(){btn.disabled=false})});
+function browse(kind){var s=v("b-svc"),a=v("b-area"),m=$("bmsg");m.textContent="Loading…";
+fetch(API+"/bgb/"+kind+"?service="+encodeURIComponent(s)+"&area="+encodeURIComponent(a)).then(function(r){return r.json()})
+.then(function(d){m.textContent="";show("bres",d,kind==="workers"?wCard:jCard,"",kind==="workers"?"Available workers":"Available jobs",a)})
+.catch(function(){m.textContent="The portal is not reachable right now. Please try again later."})}
+$("b-w").addEventListener("click",function(){browse("workers")});
+$("b-j").addEventListener("click",function(){browse("jobs")});
+})();
+</script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="pi-rate.js?v=3" defer></script>
