@@ -62,7 +62,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <h1 style="margin-top:12px">The Authentic Taste</h1>
 <section id="origin">
 <h2>Origin</h2>
-<p>All our products come from the south of Tunisia.</p>
+<p><b>Deglet El Cheikh</b>: dates from the oases of the south of Tunisia.</p>
+<p><b>Zit El Cheikh</b>: olive oil from the olive trees of the south of Tunisia.</p>
 </section>
 <section id="products">
 <div class="prod">
@@ -181,7 +182,7 @@ $("pay").addEventListener("click",async function(){
   try{
     await Pi.init({version:"2.0"});
     await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
-    Pi.createPayment({amount:amount,memo:"BEN JEMAA GROUPE - The Authentic Taste ("+count()+" items)",metadata:{items:items,name:d.name,phone:d.phone,address:d.address}},{
+    Pi.createPayment({amount:amount,memo:"TAT order: "+keys().map(function(k){return NAMES[k].replace(" El Cheikh","")+" x"+cart[k]}).join(", "),metadata:{items:items,name:d.name,phone:d.phone,address:d.address}},{
       onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(r){if(!r.ok){return r.json().then(function(j){m.textContent="Payment refused: "+(j.error||r.status)})}}).catch(function(){m.textContent="Could not reach the payment server."})},
       onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(r){if(r.ok){cart={};save();m.textContent="Payment received. Thank you! We will contact you for delivery."}else m.textContent="Payment sent. We are confirming it."})},
       onCancel:function(){m.textContent="Payment cancelled."},
