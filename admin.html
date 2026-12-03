@@ -61,7 +61,7 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 
 <section class="sec" id="s-users"><h2>Pi accounts <span class="c" id="c-users">0</span></h2>
 <p class="sub">Everyone who signed in with Pi: username, wallet connected to the app, points and orders. Wallets show after the user signs in again (Pi asks them to share it).</p>
-<div class="row"><input id="uq" placeholder="Search @username or wallet" aria-label="Search Pi accounts"><button class="ghost" id="imp" hidden>Import old accounts</button></div>
+<input id="uq" placeholder="Search @username or wallet" aria-label="Search Pi accounts">
 <div id="users"></div></section>
 
 <section class="sec" id="s-guests"><h2>Guests <span class="c" id="c-guests">0</span></h2>
@@ -74,6 +74,7 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 <p class="msg" id="pseed" hidden>PI_WALLET_SEED is not set in Cloudflare yet. Add it to the worker first.</p>
 <div class="row"><input id="puser" placeholder="@username" maxlength="40" autocomplete="off"><input id="pamt" type="number" min="0.01" max="1" step="0.01" placeholder="Pi, example 0.1"></div>
 <div class="row" style="margin-top:8px"><input id="pmemo" maxlength="60" placeholder="Reason, example: Refund order #A2B3C4"><button id="psend">Send Pi</button></div>
+<p class="msg" id="pmsg" role="status"></p>
 <div id="payouts"></div></section>
 
 <section class="sec" id="s-bgb"><h2>BricoGB &amp; shops</h2>
@@ -103,6 +104,7 @@ var ST=["ordered","paid","preparing","on the way","delivered","cancelled"],ORD=[
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function msg(t){$("msg").textContent=t}
+function pmsg(t){$("pmsg").textContent=t;msg(t)}
 function dt(s){return esc(String(s||"").slice(0,16).replace("T"," "))}
 function short(w){w=String(w||"");return w.length>14?w.slice(0,6)+"…"+w.slice(-6):w}
 function get(p){return fetch(API+p+(p.indexOf("?")>0?"&":"?")+"key="+encodeURIComponent(KEY)).then(function(r){if(r.status===403)throw{error:"forbidden"};return r.json()})}
@@ -184,18 +186,16 @@ $("orders").addEventListener("click",function(e){if(!e.target.classList.contains
  e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
 $("users").addEventListener("click",function(e){var c=e.target.closest(".cw");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.w).then(function(){msg("Wallet copied.")});return}onActs(e)});
 $("guests").addEventListener("click",onActs);
-$("imp").hidden=location.hostname.indexOf("benjemaa-staging")<0&&location.protocol!=="file:";
-$("imp").onclick=function(){if(!confirm("Copy the Pi accounts from the old KV (benjemaa-orders)? Accounts already here are kept."))return;msg("Importing…");post("/admin/import-old",{}).then(function(j){msg("Imported "+j.added+" accounts"+(j.skipped?" ("+j.skipped+" already here)":"")+(j.names.length?": @"+j.names.join(", @"):""));return loadAccounts()}).catch(function(x){msg("Error: "+(x&&x.error||"could not import"))})};
 document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;
  post("/admin/delete",{k:b.dataset.k}).then(function(){msg("Deleted.");var k=b.dataset.k;BGB.workers=BGB.workers.filter(function(x){return "bgbw:"+x.id!==k});BGB.jobs=BGB.jobs.filter(function(x){return "bgbj:"+x.id!==k});BGB.merchants=BGB.merchants.filter(function(x){return "nfpm:"+x.id!==k});REVS=REVS.filter(function(x){return x.key!==k});drawBgb();drawRevs();dash()}).catch(function(x){msg("Error: "+(x&&x.error||""));b.disabled=false})});
 $("nsend").onclick=function(){var t=$("news").value.trim();if(!t)return;post("/admin/news",{text:t,link:$("nlink").value.trim()}).then(function(){$("news").value="";msg("News sent ✓")}).catch(function(){msg("Could not send.")})};
 $("padd").onclick=function(){post("/admin/promo",{code:$("pcode").value,pct:$("ppct").value,days:$("pdays").value}).then(function(j){msg(j.deleted?"Code deleted.":"Code "+j.promo.code+" saved ✓");promos()}).catch(function(e){msg(e&&e.error==="bad code"?"The code must be 3 to 20 letters or numbers.":"Could not save.")})};
-$("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if(!u||!a)return msg("Write the @username and the amount.");
- if(!confirm("Send "+a+" Pi to "+(u[0]==="@"?u:"@"+u)+"?"))return;$("psend").disabled=true;msg("Sending Pi…");
- post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){msg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){msg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;get("/admin/payouts").then(function(j){drawPayouts(j);dash()})})};
+$("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if(!u||!a)return pmsg("Write the @username and the amount.");
+ if(!confirm("Send "+a+" Pi to "+(u[0]==="@"?u:"@"+u)+"?"))return;$("psend").disabled=true;pmsg("Sending Pi…");
+ post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){pmsg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){pmsg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;get("/admin/payouts").then(function(j){drawPayouts(j);dash()})})};
 $("payouts").addEventListener("click",function(e){var c=e.target.closest(".o");if(!c)return;var again=function(){get("/admin/payouts").then(function(j){drawPayouts(j);dash()})};
- if(e.target.classList.contains("pretry")){msg("Checking…");post("/admin/payout-retry",{}).then(function(){msg("Checked.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(again)}
- if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){msg("Cancelled.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(again)}});
+ if(e.target.classList.contains("pretry")){pmsg("Checking…");post("/admin/payout-retry",{}).then(function(){pmsg("Checked.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}
+ if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){pmsg("Cancelled.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}});
 })();
 </script>
 </body>
