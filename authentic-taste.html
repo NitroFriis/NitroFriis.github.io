@@ -178,7 +178,7 @@ $("pay").addEventListener("click",async function(){
   if(!window.Pi){m.textContent="Open this app in Pi Browser to pay with Pi.";return}
   var amount=piTotal();if(!amount){m.textContent="Pi payment opens soon.";return}
   var d=details();if(!d)return;
-  var items=keys().map(function(k){return[k,cart[k]]});
+  var items=keys().map(function(k){return k+":"+cart[k]}).join(",");
   try{
     await Pi.init({version:"2.0"});
     await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
