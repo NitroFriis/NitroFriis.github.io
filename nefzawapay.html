@@ -126,7 +126,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p>Everything you add to your cart in our divisions comes here, so you can pay it together in one Pi payment.</p>
 <div class="bform">
 <div id="g-list"></div>
-<div id="g-empty" class="gempty"><p>Your cart is empty.</p><p class="note">Add products from our divisions and they will show here:</p><div class="glinks"><a href="authentic-taste.html">The Authentic Taste</a><a href="beauty.html">Glo Wline Beauty</a><a href="design.html">Ben Jemaa Design</a></div></div>
+<div id="g-empty" class="gempty"><p>Your cart is empty.</p><p class="note">Add products from our divisions and they will show here:</p><div class="glinks"><a href="authentic-taste.html">The Authentic Taste</a><a href="beauty.html">Glo Wline Beauty</a><a href="design.html">Ben Jemaa Design</a><a href="bricogb.html">BricoGB</a></div></div>
 <p class="note" id="g-gwbn" hidden>Glo Wline Beauty prices are confirmed with you, so beauty products are sent with your WhatsApp order and are not in the Pi total yet.</p>
 <div id="g-tot" class="tot" aria-live="polite"></div>
 <div id="g-form" class="gform" hidden>
@@ -232,20 +232,23 @@ fetch(API+"/nfp/merchant",{method:"POST",headers:{"Content-Type":"application/js
 .catch(function(err){m.textContent=err&&err.error==="too many"?"Too many requests. Please try again later.":err&&err.error==="bad wallet"?"This wallet address is not valid.":"Could not save right now. Please try again."})
 .then(function(){btn.disabled=false})});
 /* group checkout */
-var DIVS=[{id:"tat",name:"The Authentic Taste",href:"authentic-taste.html",key:"tat-cart",priced:true},{id:"design",name:"Ben Jemaa Design",href:"design.html",key:"design-cart",priced:true},{id:"gwb",name:"Glo Wline Beauty",href:"beauty.html",key:"gwb-cart",priced:false}];
+var DIVS=[{id:"tat",name:"The Authentic Taste",href:"authentic-taste.html",key:"tat-cart",priced:true},{id:"design",name:"Ben Jemaa Design",href:"design.html",key:"design-cart",priced:true},{id:"gwb",name:"Glo Wline Beauty",href:"beauty.html",key:"gwb-cart",priced:false},{id:"bgb",name:"BricoGB",href:"bricogb.html",key:"bgb-cart",priced:true}];
 function ls(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}}
-function divItems(d){var c=ls(d.key),n=d.id==="gwb"?ls("gwb-names"):{},o=[];Object.keys(c).forEach(function(k){var q=c[k];if(!(q>0))return;
+function divItems(d){var c=ls(d.key),n=d.id==="gwb"?ls("gwb-names"):{},o=[];Object.keys(c).forEach(function(k){var q=c[k];if(d.id!=="bgb"&&!(q>0))return;
 if(d.id==="tat"){if(TAT[k])o.push({k:k,q:q,n:TAT[k],u:"× "+q})}
 else if(d.id==="design"){if(k==="design-m2")o.push({k:k,q:Math.min(q,5000),n:"Complete project file",u:q+" m²"})}
+else if(d.id==="bgb"){var b=c[k];if(b&&b.label)o.push({k:"bgb-match",rk:k,q:1,n:"Match fee",u:b.label,ref:k})}
 else o.push({k:k,q:q,n:n[k]||k.replace(/-/g," "),u:"× "+q})});return o}
-function items(){var o={};DIVS.forEach(function(d){if(d.priced)divItems(d).forEach(function(i){o[i.k]=i.q})});return o}
+function items(){var o={};DIVS.forEach(function(d){if(d.priced)divItems(d).forEach(function(i){o[i.k]=(o[i.k]||0)+i.q})});return o}
+function allLines(){var l=[];DIVS.forEach(function(d){divItems(d).forEach(function(i){l.push(d.name+": "+i.n+" "+i.u)})});return l}
+function bgbRefs(){return divItems(DIVS[3]).map(function(i){return i.ref}).join(",")}
 function money(u){var x=r();return (x.tnd?(u*x.tnd).toFixed(3)+" TND · ":"")+"$"+u.toFixed(2)}
 function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
 function gRender(){var h="",any=false,gwb=false;
 DIVS.forEach(function(d){var l=divItems(d);if(!l.length)return;any=true;if(!d.priced)gwb=true;
 h+='<div class="gdiv"><div class="gdh"><b>'+esc(d.name)+'</b><a class="linkbtn" href="'+d.href+'">Edit</a></div><ul class="gitems">';
 l.forEach(function(i){var pr="";if(d.priced&&USD&&USD[i.k]!=null){var u=USD[i.k]*i.q;pr=money(u)+(PI&&PI[i.k]!=null?" · "+(Math.round(PI[i.k]*i.q*100)/100)+" Pi":"")}else if(!d.priced)pr="Price on WhatsApp";
-h+='<li><div><span class="gin">'+esc(i.n)+'</span><span class="giq">'+esc(i.u)+(d.priced&&USD&&USD[i.k]!=null?" · $"+USD[i.k]+(i.k==="design-m2"?" per m²":" each"):"")+'</span>'+(pr?'<span class="gip">'+esc(pr)+'</span>':'')+'</div><button type="button" class="grm" data-div="'+d.id+'" data-k="'+esc(i.k)+'" aria-label="Remove '+esc(i.n)+'">×</button></li>'});
+h+='<li><div><span class="gin">'+esc(i.n)+'</span><span class="giq">'+esc(i.u)+(d.priced&&USD&&USD[i.k]!=null?" · $"+USD[i.k]+(i.k==="design-m2"?" per m²":i.k==="bgb-match"?"":" each"):"")+'</span>'+(pr?'<span class="gip">'+esc(pr)+'</span>':'')+'</div><button type="button" class="grm" data-div="'+d.id+'" data-k="'+esc(i.rk||i.k)+'" aria-label="Remove '+esc(i.n)+'">×</button></li>'});
 h+='</ul></div>'});
 $("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;$("g-gwbn").hidden=!gwb;
 var it=items(),k2=Object.keys(it),x=r(),t="";
@@ -256,8 +259,8 @@ $("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.targe
 window.addEventListener("storage",gRender);
 function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
 function label(k,q){return k==="design-m2"?"Ben Jemaa Design: complete project file "+q+" m²":"The Authentic Taste: "+TAT[k]+" × "+q}
-$("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gl=divItems(DIVS[2]);if(!ks.length&&!gl.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
-var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+ks.map(function(k){return "- "+label(k,it[k])}).concat(gl.map(function(i){return "- Glo Wline Beauty: "+i.n+(i.q>1?" × "+i.q:"")})).join("\n")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
+$("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gl=allLines();if(!gl.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
+var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+gl.map(function(s){return "- "+s}).join("\n")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
 var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t),w=window.open(url,"_blank");if(!w)location.href=url;$("g-msg").textContent="Your order is ready in WhatsApp. Tap send to confirm it."});
 function post(p,d){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})}
 $("g-pay").addEventListener("click",async function(){var m=$("g-msg"),it=items(),ks=Object.keys(it);
@@ -268,9 +271,9 @@ var d=det();if(!d)return;
 var amount=Math.round(ks.reduce(function(s,k){return s+PI[k]*it[k]},0)*100)/100;
 try{await Pi.init({version:"2.0"});
 await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
-Pi.createPayment({amount:amount,memo:"Group order: "+ks.map(function(k){return label(k,it[k])}).join(", ").slice(0,120),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),name:d.name,phone:d.phone,address:d.address}},{
+Pi.createPayment({amount:amount,memo:("Group order: "+allLines().join(", ")).slice(0,140),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address}},{
 onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
-onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you."}else m.textContent="Payment sent. We are confirming it."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you."}else m.textContent="Payment sent. We are confirming it."})},
 onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
 catch(e){m.textContent="Could not start the payment."}});
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});

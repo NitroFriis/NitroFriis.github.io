@@ -84,6 +84,8 @@ button:disabled{opacity:.6}
 .fdlg .bform{margin-top:0;border:0;padding:0;background:none}
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
+/* fee */.feebtn{width:100%;margin-top:6px;padding:10px;font-weight:600}.feemsg{margin:6px 0 0;font-size:.88rem;color:var(--gold)}.feemsg:empty{display:none}.feemsg a{color:var(--gold);font-weight:700}
+.cond{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}.cond a{color:var(--gold);font-weight:600}
 </style>
 </head>
 <body>
@@ -99,8 +101,18 @@ button:disabled{opacity:.6}
 <div class="steps">
 <div class="step"><b>1</b><p>Workers register and say what they can do and where.</p></div>
 <div class="step"><b>2</b><p>Clients post the service they need.</p></div>
-<div class="step"><b>3</b><p>Each side sees its matches, and we put you in touch.</p></div>
+<div class="step"><b>3</b><p>Each side pays a $1 match fee in nefzawAPay, and we put you in touch.</p></div>
 </div>
+</section>
+<section aria-labelledby="cond">
+<h2 id="cond">Conditions</h2>
+<ul class="cond">
+<li>Registering as a worker and posting a request are free.</li>
+<li>For every match between a client and a worker, BEN JEMAA GROUPE takes a fee of <b>$1 from the client</b> and <b>$1 from the worker</b>.</li>
+<li>Both fees are paid in Pi, through <a href="nefzawapay.html">nefzawAPay</a>.</li>
+<li>We share the contacts with both sides once the two fees are paid.</li>
+<li>The price of the job itself is agreed directly between the client and the worker.</li>
+</ul>
 </section>
 <section aria-labelledby="need">
 <h2 id="need">Need a service?</h2>
@@ -196,9 +208,13 @@ function v(id){return $(id).value.trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function day(d){try{return new Date(d).toLocaleDateString()}catch(e){return ""}}
+function feeBtn(key,label,txt){return '<button type="button" class="feebtn" data-key="'+esc(key)+'" data-label="'+esc(label)+'">'+txt+'</button><p class="feemsg" role="status"></p>'}
 function wCard(w,ref){var s=(w.services||[]).filter(function(x){return x!=="Other"});if(w.other)s.push(w.other);
-return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p><a class="iglink wa" target="_blank" rel="noopener" href="'+wa("BricoGB: I would like to contact worker #"+w.id+" ("+w.name+")"+(ref?" for my request #"+ref:"")+".")+'">Contact this worker</a></li>'}
-function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p><a class="iglink wa" target="_blank" rel="noopener" href="'+wa("BricoGB: "+(ref?"worker #"+ref+" ":"")+"I am interested in job #"+j.id+" ("+j.service+", "+j.area+").")+'">I want this job</a></li>'}
+return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p>'+feeBtn((ref||"C")+"-"+w.id,ref?"request #"+ref+" with worker #"+w.id+" (client)":"worker #"+w.id+" (client)","Contact this worker · $1 fee")+'</li>'}
+function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p>'+feeBtn((ref||"K")+"-"+j.id,ref?"worker #"+ref+" for job #"+j.id+" (worker)":"job #"+j.id+" (worker)","I want this job · $1 fee")+'</li>'}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".feebtn");if(!b)return;var c={};try{c=JSON.parse(localStorage.getItem("bgb-cart")||"{}")||{}}catch(x){}
+c[b.dataset.key]={label:b.dataset.label};try{localStorage.setItem("bgb-cart",JSON.stringify(c))}catch(x){}
+b.textContent="Added to your cart ✓";b.disabled=true;b.nextElementSibling.innerHTML='Pay the $1 match fee in <a href="nefzawapay.html#group">nefzawAPay</a>. We share the contacts once both sides have paid.'});
 function show(box,d,card,ref,what,area){
 var h="";
 if(d.near&&d.near.length)h+='<h3 class="rh">'+what+' in '+esc(area||"your area")+' ('+d.near.length+')</h3><ul>'+d.near.map(function(x){return card(x,ref)}).join("")+'</ul>';
