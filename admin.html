@@ -61,7 +61,7 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 
 <section class="sec" id="s-users"><h2>Pi accounts <span class="c" id="c-users">0</span></h2>
 <p class="sub">Everyone who signed in with Pi: username, wallet connected to the app, points and orders. Wallets show after the user signs in again (Pi asks them to share it).</p>
-<input id="uq" placeholder="Search @username or wallet" aria-label="Search Pi accounts">
+<div class="row"><input id="uq" placeholder="Search @username or wallet" aria-label="Search Pi accounts"><button class="ghost" id="imp" hidden>Import old accounts</button></div>
 <div id="users"></div></section>
 
 <section class="sec" id="s-guests"><h2>Guests <span class="c" id="c-guests">0</span></h2>
@@ -184,6 +184,8 @@ $("orders").addEventListener("click",function(e){if(!e.target.classList.contains
  e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
 $("users").addEventListener("click",function(e){var c=e.target.closest(".cw");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.w).then(function(){msg("Wallet copied.")});return}onActs(e)});
 $("guests").addEventListener("click",onActs);
+$("imp").hidden=location.hostname.indexOf("benjemaa-staging")<0&&location.protocol!=="file:";
+$("imp").onclick=function(){if(!confirm("Copy the Pi accounts from the old KV (benjemaa-orders)? Accounts already here are kept."))return;msg("Importing…");post("/admin/import-old",{}).then(function(j){msg("Imported "+j.added+" accounts"+(j.skipped?" ("+j.skipped+" already here)":"")+(j.names.length?": @"+j.names.join(", @"):""));return loadAccounts()}).catch(function(x){msg("Error: "+(x&&x.error||"could not import"))})};
 document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;
  post("/admin/delete",{k:b.dataset.k}).then(function(){msg("Deleted.");var k=b.dataset.k;BGB.workers=BGB.workers.filter(function(x){return "bgbw:"+x.id!==k});BGB.jobs=BGB.jobs.filter(function(x){return "bgbj:"+x.id!==k});BGB.merchants=BGB.merchants.filter(function(x){return "nfpm:"+x.id!==k});REVS=REVS.filter(function(x){return x.key!==k});drawBgb();drawRevs();dash()}).catch(function(x){msg("Error: "+(x&&x.error||""));b.disabled=false})});
 $("nsend").onclick=function(){var t=$("news").value.trim();if(!t)return;post("/admin/news",{text:t,link:$("nlink").value.trim()}).then(function(){$("news").value="";msg("News sent ✓")}).catch(function(){msg("Could not send.")})};
