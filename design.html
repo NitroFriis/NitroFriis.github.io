@@ -53,6 +53,35 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .lead,.allin{text-shadow:0 0 1px rgba(255,214,120,.75),0 0 8px rgba(224,180,74,.55),0 0 20px rgba(224,180,74,.25)}
 @media (min-width:700px){.svc{grid-template-columns:repeat(4,1fr)}}
 .m2{margin:32px auto 8px;max-width:420px;padding:16px 18px;border:1px solid var(--gold);border-radius:14px;background:var(--card);text-align:center;box-shadow:0 0 14px rgba(224,180,74,.2)}.m2 p{margin:0}.m2k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.m2 .m2v{margin-top:4px;font:700 1.5rem/1.2 "Cormorant Garamond",Georgia,serif;color:#fff}.m2v b{font-size:2.3rem;color:var(--gold);text-shadow:0 0 1px rgba(255,214,120,.75),0 0 10px rgba(224,180,74,.55)}.m2 .m2c{margin-top:4px;font-weight:600;font-size:.95rem}.m2 .m2n{margin-top:8px;font-size:.9rem;opacity:.85}
+/* pgrid */#projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:12px}
+#projects .project{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+#projects .project[hidden]{display:none}
+#projects .project:hover{border-color:var(--gold);box-shadow:0 0 12px rgba(224,180,74,.25)}
+#projects .rail{order:1;display:block;margin:0;padding:0;overflow:hidden;position:relative}
+#projects figure{flex:none}#projects figure:not(:first-child){display:none}
+#projects .zoom{border-radius:0;cursor:pointer}#projects .zoom img{aspect-ratio:1/1}
+#projects .head{order:2;margin:0;padding:8px 6px 10px;justify-content:center}
+#projects h2{font-size:.95rem;line-height:1.2;text-align:center;margin:0}
+#projects .pcat,#projects .project>p{display:none}
+.npic{position:absolute;right:6px;top:6px;padding:2px 7px;border-radius:99px;background:rgba(5,14,10,.75);color:var(--gold);font:600 .72rem "Source Sans 3",sans-serif;pointer-events:none}
+@media (min-width:700px){#projects{gap:16px}#projects h2{font-size:1.15rem}}
+.gal{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#06140d;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto}
+.gal.open{display:flex}
+.galtop{display:flex;align-items:center;gap:10px;padding:0 14px 10px}
+.galtop h3{flex:1;margin:0;font:700 1.3rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.galn{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.galx,.galb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;flex:none}
+.galx:focus-visible,.galb:focus-visible{outline:3px solid var(--gold)}
+.galwrap{position:relative;flex:none}
+.galtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.galtrack::-webkit-scrollbar{display:none}
+.galtrack img{flex:0 0 100%;width:100%;max-height:72vh;object-fit:contain;scroll-snap-align:center}
+.galb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(12,34,24,.8)}
+.galb.prev{left:8px}.galb.next{right:8px}.galb[disabled]{opacity:.25;cursor:default}
+.galdots{display:flex;justify-content:center;gap:6px;padding:10px 0 0;flex-wrap:wrap}
+.galdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.galdots i.on{background:var(--gold)}
+.galp{margin:12px auto 0;padding:0 18px;max-width:52ch;text-align:center;color:#fff}
+.galc{margin:6px 0 0;text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -76,7 +105,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </ul>
 <p class="allin">Every step of your build is here.</p>
 </header>
-<div class="pfilter" role="toolbar" aria-label="Filter projects by category"><button type="button" class="chip" data-cat="all" aria-pressed="true">See all <span>13</span></button><button type="button" class="chip" data-cat="living" aria-pressed="false">Living rooms <span>4</span></button><button type="button" class="chip" data-cat="kitchens" aria-pressed="false">Kitchens <span>1</span></button><button type="button" class="chip" data-cat="bathrooms" aria-pressed="false">Bathrooms <span>5</span></button><button type="button" class="chip" data-cat="bedrooms" aria-pressed="false">Bedrooms <span>1</span></button><button type="button" class="chip" data-cat="dressing" aria-pressed="false">Dressing rooms <span>1</span></button><button type="button" class="chip" data-cat="hammam" aria-pressed="false">Hammam <span>1</span></button></div>
+<div class="pfilter" role="toolbar" aria-label="Filter projects by category"><button type="button" class="chip" data-cat="all" aria-pressed="true">See all <span>90</span></button><button type="button" class="chip" data-cat="living" aria-pressed="false">Living rooms <span>27</span></button><button type="button" class="chip" data-cat="kitchens" aria-pressed="false">Kitchens <span>12</span></button><button type="button" class="chip" data-cat="bathrooms" aria-pressed="false">Bathrooms <span>19</span></button><button type="button" class="chip" data-cat="bedrooms" aria-pressed="false">Bedrooms <span>9</span></button><button type="button" class="chip" data-cat="dressing" aria-pressed="false">Dressing rooms <span>5</span></button><button type="button" class="chip" data-cat="hammam" aria-pressed="false">Hammam <span>1</span></button><button type="button" class="chip" data-cat="exteriors" aria-pressed="false">Exteriors <span>7</span></button><button type="button" class="chip" data-cat="offices" aria-pressed="false">Offices <span>3</span></button><button type="button" class="chip" data-cat="shops" aria-pressed="false">Shops <span>5</span></button><button type="button" class="chip" data-cat="clinics" aria-pressed="false">Clinics <span>1</span></button><button type="button" class="chip" data-cat="restaurants" aria-pressed="false">Restaurants <span>1</span></button></div>
 <div id="projects">
 <section class="project" data-cat="living" aria-labelledby="p1">
 <p class="pcat">Living rooms</p>
@@ -120,6 +149,277 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div>
 <p>A double-height living room: white marble floors, an onyx fireplace wall, soft cream sofas and a mezzanine overlooking the space.</p>
 </section>
+<section class="project" data-cat="living" aria-labelledby="p14">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p14">Marble Divider Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Marble Divider Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/1.jpg?v=1" alt="Living room with brown armchairs and bonsai under the stairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/2.jpg?v=1" alt="Lounge with cream sofas seen past the dark column" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/3.jpg?v=1" alt="Marble shelving divider and floating stairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/4.jpg?v=1" alt="Lounge seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/5.jpg?v=1" alt="Living and dining spaces around the marble divider" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/6.jpg?v=1" alt="Dining table in marble with wave chandelier" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/7.jpg?v=1" alt="Cream sofas and marble coffee table seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 8 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/8.jpg?v=1" alt="Hall with marble shelving and round mirror" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 9 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/9.jpg?v=1" alt="Lounge with bonsai garden and marble divider" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 10 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/10.jpg?v=1" alt="Living room with dark TV column and fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 11 of 11: Marble Divider Villa"><img src="design/marble-divider-villa/11.jpg?v=1" alt="Entrance with guest basin and view of the dining room" loading="lazy"></button></figure>
+</div>
+<p>Open living and dining spaces: a marble-clad shelving divider, dark wood columns, a bonsai garden under floating stairs and a wave chandelier.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p15">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p15">Linen &amp; Olive Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Linen &amp; Olive Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/1.jpg?v=1" alt="Bright living room with cream sofas and pool view" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/2.jpg?v=1" alt="Living room with fireplace and stairs behind" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/3.jpg?v=1" alt="Lounge with TV wall seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/4.jpg?v=1" alt="Dining area with olive-green chairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/5.jpg?v=1" alt="Dining table seen from above with bubble chandelier" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/6.jpg?v=1" alt="Entrance hall with olive tree and marble console" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 7: Linen &amp; Olive Villa"><img src="design/linen-olive-villa/7.jpg?v=1" alt="Dining area with bonsai garden under the stairs" loading="lazy"></button></figure>
+</div>
+<p>Linen-textured walls, cream sofas, olive-green dining chairs, a marble fireplace bench and a silver bubble chandelier.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p18">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p18">Green Onyx Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Green Onyx Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/1.jpg?v=1" alt="Living room with gold coffee tables and dining area" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/2.jpg?v=1" alt="Dining and lounge seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/3.jpg?v=1" alt="Cream cabinets with a lit green onyx niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/4.jpg?v=1" alt="Lounge with console table and TV wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/5.jpg?v=1" alt="Kitchen with green onyx island and gold stools" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: Green Onyx Apartment"><img src="design/green-onyx-apartment/6.jpg?v=1" alt="Kitchen and glass partition seen from above" loading="lazy"></button></figure>
+</div>
+<p>Cream panelled walls, gold round tables, a green onyx kitchen island seen through glass partitions and soft beige furniture.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p24">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p24">Round Mirror Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Round Mirror Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Round Mirror Apartment"><img src="design/round-mirror-apartment/1.jpg?v=1" alt="Living room with marble TV wall and corner sofa" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Round Mirror Apartment"><img src="design/round-mirror-apartment/2.jpg?v=1" alt="Marble TV divider between lounge and dining room" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Round Mirror Apartment"><img src="design/round-mirror-apartment/3.jpg?v=1" alt="Dining room with round mirror and lit shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Round Mirror Apartment"><img src="design/round-mirror-apartment/4.jpg?v=1" alt="Dining table with dark chairs and olive trees" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Round Mirror Apartment"><img src="design/round-mirror-apartment/5.jpg?v=1" alt="Open kitchen with woven bar stools" loading="lazy"></button></figure>
+</div>
+<p>White marble TV walls, cream sofas, a round black marble mirror, dark wood dining chairs and an open kitchen with woven stools.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p26">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p26">Arch Majlis</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Arch Majlis photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Arch Majlis"><img src="design/arch-majlis/1.jpg?v=1" alt="Majlis with arched niches and brass lanterns" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Arch Majlis"><img src="design/arch-majlis/2.jpg?v=1" alt="Long cream seating under lit arches" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Arch Majlis"><img src="design/arch-majlis/3.jpg?v=1" alt="Corner seating with gold glass table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Arch Majlis"><img src="design/arch-majlis/4.jpg?v=1" alt="Majlis seen towards the entrance" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Arch Majlis"><img src="design/arch-majlis/5.jpg?v=1" alt="Gold glass table and rug seen from above" loading="lazy"></button></figure>
+</div>
+<p>A traditional majlis: lit arched niches with a lattice pattern, brass lanterns, long cream seating, wooden floors and a gold glass table.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p28">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p28">Walnut Fireplace Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Walnut Fireplace Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Walnut Fireplace Apartment"><img src="design/walnut-fireplace-apartment/1.jpg?v=1" alt="Living room with walnut TV wall and stone fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Walnut Fireplace Apartment"><img src="design/walnut-fireplace-apartment/2.jpg?v=1" alt="Corner sofa facing the fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Walnut Fireplace Apartment"><img src="design/walnut-fireplace-apartment/3.jpg?v=1" alt="TV wall with lit shelves and bust" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Walnut Fireplace Apartment"><img src="design/walnut-fireplace-apartment/4.jpg?v=1" alt="Walnut kitchen with stone island seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Walnut Fireplace Apartment"><img src="design/walnut-fireplace-apartment/5.jpg?v=1" alt="Stone island and dining table seen from above" loading="lazy"></button></figure>
+</div>
+<p>A walnut TV wall over a stone fireplace, panelled white walls, a stone kitchen island with a pop-up hood and woven orange dining chairs.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p34">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p34">Green Marble Living</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Green Marble Living photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Green Marble Living"><img src="design/green-marble-living/1.jpg?v=1" alt="Living room with green marble fireplace wall and dining table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Green Marble Living"><img src="design/green-marble-living/2.jpg?v=1" alt="Double-height lounge with green marble coffee table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Green Marble Living"><img src="design/green-marble-living/3.jpg?v=1" alt="Dining table with floating marble stairs and bonsai behind" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Green Marble Living"><img src="design/green-marble-living/4.jpg?v=1" alt="Lounge and dining area with lit stairs and round mirrors" loading="lazy"></button></figure>
+</div>
+<p>A double-height living room: a green marble fireplace wall, rounded cream sofas, a glass dining table, floating marble stairs over a bonsai garden and views of the pool.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p35">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p35">Dark Oak Penthouse</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Dark Oak Penthouse photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/1.jpg?v=1" alt="Boucle armchairs in front of the oak wall and fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/2.jpg?v=1" alt="Fireplace with marble base, armchair and floor lamps" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/3.jpg?v=1" alt="Marble TV wall with cream sofa and city view" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/4.jpg?v=1" alt="Marble kitchen island beside a dark oak volume" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/5.jpg?v=1" alt="Lounge seen past the oak wardrobe" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: Dark Oak Penthouse"><img src="design/dark-oak-penthouse/6.jpg?v=1" alt="Boucle armchair by the fireplace" loading="lazy"></button></figure>
+</div>
+<p>Dark oak wall panels, a long fireplace on a Calacatta Viola marble base, round boucle armchairs, a marble TV wall and herringbone floors with city views.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p36">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p36">Oak &amp; Calacatta Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Oak &amp; Calacatta Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Oak &amp; Calacatta Apartment"><img src="design/oak-calacatta-apartment/1.jpg?v=1" alt="Living room with TV wall and view into the kitchen" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Oak &amp; Calacatta Apartment"><img src="design/oak-calacatta-apartment/2.jpg?v=1" alt="Moulded TV wall with floating fluted oak unit" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Oak &amp; Calacatta Apartment"><img src="design/oak-calacatta-apartment/3.jpg?v=1" alt="Dining table with gold chairs beside the kitchen" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Oak &amp; Calacatta Apartment"><img src="design/oak-calacatta-apartment/4.jpg?v=1" alt="Kitchen with oak cabinets and Calacatta marble" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Oak &amp; Calacatta Apartment"><img src="design/oak-calacatta-apartment/5.jpg?v=1" alt="Kitchen with marble breakfast bar seen from the dining table" loading="lazy"></button></figure>
+</div>
+<p>Cream wall mouldings, light oak frames and lit shelves, a floating fluted TV unit, Calacatta Gold marble in the kitchen and gold dining chairs.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p37">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p37">Three-Tone Lounge</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Three-Tone Lounge photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Three-Tone Lounge"><img src="design/three-tone-lounge/1.jpg?v=1" alt="Lounge with green velvet bench and cushions" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Three-Tone Lounge"><img src="design/three-tone-lounge/2.jpg?v=1" alt="Lounge in all-white option" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Three-Tone Lounge"><img src="design/three-tone-lounge/3.jpg?v=1" alt="Lounge with red velvet bench and cushions" loading="lazy"></button></figure>
+</div>
+<p>One lounge shown in three colour options: soft curved sofas, a sculpted round table, a bubble chandelier and a velvet bench in green, white or red.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p52">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p52">Grey Modular Lounge</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Grey Modular Lounge photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Grey Modular Lounge"><img src="design/grey-modular-lounge/1.jpg?v=1" alt="Grey corner sofa with pampas and lit niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Grey Modular Lounge"><img src="design/grey-modular-lounge/2.jpg?v=1" alt="Corner sofa with wall light" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Grey Modular Lounge"><img src="design/grey-modular-lounge/3.jpg?v=1" alt="Lounge with abstract artwork and sheer curtains" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Grey Modular Lounge"><img src="design/grey-modular-lounge/4.jpg?v=1" alt="Top view of the modular sofa and coffee tables" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Grey Modular Lounge"><img src="design/grey-modular-lounge/5.jpg?v=1" alt="TV wall with floating black unit" loading="lazy"></button></figure>
+</div>
+<p>A large grey modular sofa around a textured rug, white panelled walls with linear lights, a lit black niche, pampas decor and a floating TV unit.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p60">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p60">Beige &amp; Emerald Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Beige &amp; Emerald Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Beige &amp; Emerald Apartment"><img src="design/beige-emerald-apartment/1.jpg?v=1" alt="Cream armchairs facing the dining table and emerald display wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Beige &amp; Emerald Apartment"><img src="design/beige-emerald-apartment/2.jpg?v=1" alt="Dining table with lit green marble shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Beige &amp; Emerald Apartment"><img src="design/beige-emerald-apartment/3.jpg?v=1" alt="Lounge with TV wall and green marble unit" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Beige &amp; Emerald Apartment"><img src="design/beige-emerald-apartment/4.jpg?v=1" alt="Hallway opening onto the dining room" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Beige &amp; Emerald Apartment"><img src="design/beige-emerald-apartment/5.jpg?v=1" alt="Entrance hall with walnut door and console" loading="lazy"></button></figure>
+</div>
+<p>Textured beige walls, walnut door frames, a long dining table with cream chairs, a lit display wall in emerald green marble and a matching green marble TV unit.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p63">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p63">Floating Stair Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Floating Stair Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Floating Stair Villa"><img src="design/floating-stair-villa/1.jpg?v=1" alt="Lounge with curved sofas and marble TV wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Floating Stair Villa"><img src="design/floating-stair-villa/2.jpg?v=1" alt="Floating marble stairs over an indoor garden" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Floating Stair Villa"><img src="design/floating-stair-villa/3.jpg?v=1" alt="Glass dining table by sheer curtains" loading="lazy"></button></figure>
+</div>
+<p>White marble floors, floating marble stairs over an indoor garden, a marble TV wall with fireplace, curved grey sofas and a glass dining table by tall sheer curtains.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p64">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p64">Gold Marble Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Gold Marble Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Gold Marble Apartment"><img src="design/gold-marble-apartment/1.jpg?v=1" alt="Lounge with gold marble TV wall and shelf divider" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Gold Marble Apartment"><img src="design/gold-marble-apartment/2.jpg?v=1" alt="Backlit gold marble TV wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Gold Marble Apartment"><img src="design/gold-marble-apartment/3.jpg?v=1" alt="Dining room with gold marble wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Gold Marble Apartment"><img src="design/gold-marble-apartment/4.jpg?v=1" alt="Dining table beside the gold marble wall" loading="lazy"></button></figure>
+</div>
+<p>Classic wall mouldings, herringbone oak floors and gold-veined marble on a backlit TV wall, a lit open shelf divider and a dining wall, with a glass dining table and boucle chairs.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p66">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p66">Curved Boucle Living</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Curved Boucle Living photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Curved Boucle Living"><img src="design/curved-boucle-living/1.jpg?v=2" alt="Dining table by the black marble fireplace partition" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Curved Boucle Living"><img src="design/curved-boucle-living/2.jpg?v=2" alt="Curved boucle sofa with sculpted chairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Curved Boucle Living"><img src="design/curved-boucle-living/3.jpg?v=2" alt="Sitting room with green armchairs" loading="lazy"></button></figure>
+</div>
+<p>Cream boucle curved sofas and sculpted chairs, lit wall panels, halo chandeliers, a black marble fireplace partition beside a round dining table and a green armchair sitting room.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p70">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p70">Shell Chair Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Shell Chair Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Shell Chair Villa"><img src="design/shell-chair-villa/1.jpg?v=1" alt="Lounge with cloud sofa and shell armchairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Shell Chair Villa"><img src="design/shell-chair-villa/2.jpg?v=1" alt="Marble TV wall with see-through fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Shell Chair Villa"><img src="design/shell-chair-villa/3.jpg?v=1" alt="Cognac sofa beside the planted stair garden" loading="lazy"></button></figure>
+</div>
+<p>Calacatta marble TV wall with a see-through fireplace, dark wood slats, shell armchairs in cognac leather, a cloud sofa and a lounge with a planted garden under the stairs.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p72">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p72">Calacatta Fireplace Lounge</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Calacatta Fireplace Lounge photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/1.jpg?v=1" alt="Two lounges around the marble fireplace wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/2.jpg?v=1" alt="Corner sofa beside the fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/3.jpg?v=1" alt="Marble coffee table by the fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/4.jpg?v=1" alt="Rounded armchairs by panelled walls" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/5.jpg?v=1" alt="Corridor towards the round mirror" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: Calacatta Fireplace Lounge"><img src="design/calacatta-fireplace-lounge/6.jpg?v=1" alt="Entrance with round backlit mirror and console" loading="lazy"></button></figure>
+</div>
+<p>Two lounges around a Calacatta marble TV wall with a long fireplace, textured walls with gold strips, rounded cream chairs, wall mouldings with black lights and an entrance with a round backlit mirror.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p71">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p71">Walnut Block Apartment</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Walnut Block Apartment photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Walnut Block Apartment"><img src="design/walnut-block-apartment/1.jpg?v=1" alt="Backlit walnut block TV wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Walnut Block Apartment"><img src="design/walnut-block-apartment/2.jpg?v=1" alt="Entrance with wavy backlit mirror" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Walnut Block Apartment"><img src="design/walnut-block-apartment/3.jpg?v=1" alt="Walnut front door and planter" loading="lazy"></button></figure>
+</div>
+<p>A backlit walnut block TV wall, an entrance with a wavy backlit mirror over a floating walnut console, and a walnut front door on white marble floors.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p73">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p73">Moulded Panel Sitting Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Moulded Panel Sitting Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Moulded Panel Sitting Room"><img src="design/moulded-panel-sitting-room/1.jpg?v=1" alt="Sitting room with moulded wall panels" loading="lazy"></button></figure>
+</div>
+<p>A calm sitting room with tall wall mouldings, a lit ceiling cut, linen sofas and walnut nesting tables.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p77">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p77">Cactus Vitrine Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Cactus Vitrine Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/1.jpg?v=1" alt="Marble TV wall with fireplace and cactus vitrine" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/2.jpg?v=1" alt="Lounge with gold coffee table and mirror strips" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/3.jpg?v=1" alt="Fireplace wall with lit walnut shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/4.jpg?v=1" alt="Lounge looking towards the dining room" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/5.jpg?v=1" alt="Dining table between wood panels" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/6.jpg?v=1" alt="Console with backlit pebble mirrors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 7: Cactus Vitrine Villa"><img src="design/cactus-vitrine-villa/7.jpg?v=1" alt="Marble stairs over a cactus garden" loading="lazy"></button></figure>
+</div>
+<p>A Calacatta marble TV wall with a long fireplace and lit walnut shelves, a glass vitrine with white cacti, wood-look wall panels, mirror strips, a gold coffee table and marble stairs over a cactus garden.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p82">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p82">Rosso Marble Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Rosso Marble Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Rosso Marble Villa"><img src="design/rosso-marble-villa/1.jpg?v=1" alt="Dining table in front of the red marble wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Rosso Marble Villa"><img src="design/rosso-marble-villa/2.jpg?v=1" alt="Dining area under the marble stairs and garden" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Rosso Marble Villa"><img src="design/rosso-marble-villa/3.jpg?v=1" alt="Dining room with cream sofas and mirror panels" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Rosso Marble Villa"><img src="design/rosso-marble-villa/4.jpg?v=1" alt="Red marble and glass dining table from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Rosso Marble Villa"><img src="design/rosso-marble-villa/5.jpg?v=1" alt="Lounge with mirror panels and sheer curtains" loading="lazy"></button></figure>
+</div>
+<p>White marble floors and a feature wall in red Rosso Levanto marble, a glass and marble dining table with rust velvet chairs, cream sofas, mirror panels and marble stairs over an indoor garden.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p83">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p83">Wood Sculpture Lounge</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Wood Sculpture Lounge photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Wood Sculpture Lounge"><img src="design/wood-sculpture-lounge/1.jpg?v=1" alt="Cream sofas under a sculpted wood wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Wood Sculpture Lounge"><img src="design/wood-sculpture-lounge/2.jpg?v=1" alt="Marble TV wall with fireplace and oak shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Wood Sculpture Lounge"><img src="design/wood-sculpture-lounge/3.jpg?v=1" alt="Marble dining table under a bubble chandelier" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Wood Sculpture Lounge"><img src="design/wood-sculpture-lounge/4.jpg?v=1" alt="Dining room facing the marble fireplace wall" loading="lazy"></button></figure>
+</div>
+<p>Cream rounded sofas, a sculpted wood wall art piece, marble block coffee tables, and a Calacatta marble TV wall with fireplace beside oak panels and lit shelves, with a marble dining table under a bubble chandelier.</p>
+</section>
+<section class="project" data-cat="living" aria-labelledby="p90">
+<p class="pcat">Living rooms</p>
+<div class="head"><h2 id="p90">Petal Chandelier Living</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Petal Chandelier Living photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Petal Chandelier Living"><img src="design/petal-chandelier-living/1.jpg?v=1" alt="Marble TV wall with fireplace and lit bookcase" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Petal Chandelier Living"><img src="design/petal-chandelier-living/2.jpg?v=1" alt="Black round dining table under a petal chandelier" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Petal Chandelier Living"><img src="design/petal-chandelier-living/3.jpg?v=1" alt="Cream corner sofa by sheer curtains" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Petal Chandelier Living"><img src="design/petal-chandelier-living/4.jpg?v=1" alt="Entrance with sculpted mirrors and black console" loading="lazy"></button></figure>
+</div>
+<p>White wall mouldings and marble floors, petal-shaped mesh chandeliers, a Statuario marble TV wall with fireplace, a black round dining table with a fluted bench, black marble coffee tables and a cream corner sofa.</p>
+</section>
 <section class="project" data-cat="kitchens" aria-labelledby="p5">
 <p class="pcat">Kitchens</p>
 <div class="head"><h2 id="p5">Olive Green Kitchen</h2></div>
@@ -129,6 +429,126 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Olive Green Kitchen"><img src="design/kitchen/3.jpg?v=2" alt="L-shaped kitchen opening onto the garden" loading="lazy"></button></figure>
 </div>
 <p>A bright kitchen: cream cabinets, white marble worktops, a planted window and green dining chairs.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p16">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p16">White Glass Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Glass Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: White Glass Kitchen"><img src="design/white-glass-kitchen/1.jpg?v=1" alt="Kitchen island with four chairs and pool view" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: White Glass Kitchen"><img src="design/white-glass-kitchen/2.jpg?v=1" alt="Kitchen with backlit glass cabinets and island" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: White Glass Kitchen"><img src="design/white-glass-kitchen/3.jpg?v=1" alt="Kitchen island seen from the sink" loading="lazy"></button></figure>
+</div>
+<p>White cabinets, backlit glass doors, a marble island with brown chairs and a view over the pool.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p20">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p20">Calacatta Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Calacatta Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Calacatta Kitchen"><img src="design/calacatta-kitchen/1.jpg?v=1" alt="L-shaped kitchen with marble backsplash and black hob" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Calacatta Kitchen"><img src="design/calacatta-kitchen/2.jpg?v=1" alt="Kitchen corner with marble worktop and black tap" loading="lazy"></button></figure>
+</div>
+<p>A cream L-shaped kitchen with Calacatta marble worktops and backsplash, and black fixtures.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p41">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p41">White &amp; Gold Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White &amp; Gold Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: White &amp; Gold Kitchen"><img src="design/white-gold-kitchen/1.jpg?v=1" alt="White kitchen with gold tap and small dining table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: White &amp; Gold Kitchen"><img src="design/white-gold-kitchen/2.jpg?v=1" alt="Lit glass cabinet and dining corner" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: White &amp; Gold Kitchen"><img src="design/white-gold-kitchen/3.jpg?v=1" alt="L-shaped white kitchen with marble backsplash" loading="lazy"></button></figure>
+</div>
+<p>White gloss cabinets with gold handles, white marble worktops, a lit glass cabinet and a small marble dining table.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p43">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p43">Grey Fluted Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Grey Fluted Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Grey Fluted Kitchen"><img src="design/grey-fluted-kitchen/1.jpg?v=1" alt="Kitchen with marble table and glass pendants" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Grey Fluted Kitchen"><img src="design/grey-fluted-kitchen/2.jpg?v=1" alt="L-shaped kitchen opening onto an olive tree patio" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Grey Fluted Kitchen"><img src="design/grey-fluted-kitchen/3.jpg?v=1" alt="Kitchen table with TV wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Grey Fluted Kitchen"><img src="design/grey-fluted-kitchen/4.jpg?v=1" alt="Coffee corner behind smoked glass doors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Grey Fluted Kitchen"><img src="design/grey-fluted-kitchen/5.jpg?v=1" alt="Laundry room with dark wood cabinets" loading="lazy"></button></figure>
+</div>
+<p>Taupe fluted cabinets, smoked glass doors, Calacatta marble worktops and table, glass pendant lights, a coffee corner and a matching laundry room.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p56">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p56">White Marble Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Marble Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/1.jpg?v=1" alt="White kitchen with marble island and garden door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/2.jpg?v=1" alt="Marble island in front of the window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/3.jpg?v=1" alt="Island with built-in ovens and lit glass pantry" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/4.jpg?v=1" alt="Island with open shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/5.jpg?v=1" alt="Marble worktop with downdraft hob" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/6.jpg?v=1" alt="Kitchen with marble dining table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/7.jpg?v=1" alt="Dining table by the garden door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 8 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/8.jpg?v=1" alt="Dining table and built-in ovens" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 9 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/9.jpg?v=1" alt="Dining table beside the lit glass pantry" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 10 of 10: White Marble Kitchen"><img src="design/white-marble-kitchen/10.jpg?v=1" alt="Coffee bar corner with marble shelves and stools" loading="lazy"></button></figure>
+</div>
+<p>A glossy white U-shaped kitchen with Calacatta gold marble, black-framed glass cabinets, a lit glass pantry, a coffee bar corner and a garden door, shown in two layouts: with a marble island or with a marble dining table.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p65">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p65">Black &amp; White Marble Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Black &amp; White Marble Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Black &amp; White Marble Kitchen"><img src="design/black-white-marble-kitchen/1.jpg?v=1" alt="Kitchen with white island and black marble table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Black &amp; White Marble Kitchen"><img src="design/black-white-marble-kitchen/2.jpg?v=1" alt="White L-shaped kitchen with island and fridge" loading="lazy"></button></figure>
+</div>
+<p>White handleless cabinets, a Calacatta island with hob, a black marble dining table, a black round hood, a lit bar cabinet and built-in black appliances.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p75">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p75">Gold Handle Open Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Gold Handle Open Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Gold Handle Open Kitchen"><img src="design/gold-handle-open-kitchen/1.jpg?v=1" alt="Kitchen with breakfast bar and window blinds" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Gold Handle Open Kitchen"><img src="design/gold-handle-open-kitchen/2.jpg?v=1" alt="Breakfast bar opening onto the lounge" loading="lazy"></button></figure>
+</div>
+<p>A compact cream kitchen with gold handles and Calacatta gold marble, a waterfall breakfast bar with boucle stools, lit open shelves and a lounge with wall mouldings.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p78">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p78">Oak &amp; Grey Stone Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Oak &amp; Grey Stone Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Oak &amp; Grey Stone Kitchen"><img src="design/oak-grey-stone-kitchen/1.jpg?v=1" alt="U-shaped kitchen with oak island table" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Oak &amp; Grey Stone Kitchen"><img src="design/oak-grey-stone-kitchen/2.jpg?v=1" alt="Stone sink island and built-in ovens" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Oak &amp; Grey Stone Kitchen"><img src="design/oak-grey-stone-kitchen/3.jpg?v=1" alt="Grey stone backsplash with oak cabinets" loading="lazy"></button></figure>
+</div>
+<p>A U-shaped kitchen in soft grey with oak top cabinets, grey stone worktops and backsplash, a stone sink block on an oak dining island and built-in black ovens.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p79">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p79">Beige Quartzite Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Beige Quartzite Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/1.jpg?v=1" alt="Quartzite island with lit glass cabinets" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/2.jpg?v=1" alt="Island and dining table with chairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/3.jpg?v=1" alt="Island with gold handles and bar chairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/4.jpg?v=1" alt="Kitchen wall with window and dishwasher" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/5.jpg?v=1" alt="Kitchen with island and pendant lights" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/6.jpg?v=1" alt="Quartzite backsplash with gas hob and black hood" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 7: Beige Quartzite Kitchen"><img src="design/beige-quartzite-kitchen/7.jpg?v=1" alt="Dining table with lit glass cabinets" loading="lazy"></button></figure>
+</div>
+<p>A large cream kitchen with gold handles, a beige quartzite island and backsplash, lit black-framed glass cabinets and tall glass display units, a long white dining table, pendant lights and a black fridge.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p85">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p85">Walnut &amp; White Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Walnut &amp; White Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Walnut &amp; White Kitchen"><img src="design/walnut-white-kitchen/1.jpg?v=1" alt="U-shaped walnut and white kitchen" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Walnut &amp; White Kitchen"><img src="design/walnut-white-kitchen/2.jpg?v=1" alt="Black fridge and ovens beside lit glass cabinet" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Walnut &amp; White Kitchen"><img src="design/walnut-white-kitchen/3.jpg?v=1" alt="Tall walnut units with mirror door" loading="lazy"></button></figure>
+</div>
+<p>A U-shaped kitchen in walnut and soft white, cream marble worktops and backsplash, a lit glass display cabinet, black built-in fridge and ovens and a mirror door.</p>
+</section>
+<section class="project" data-cat="kitchens" aria-labelledby="p86">
+<p class="pcat">Kitchens</p>
+<div class="head"><h2 id="p86">Black Hood Island Kitchen</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Black Hood Island Kitchen photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Black Hood Island Kitchen"><img src="design/black-hood-island-kitchen/1.jpg?v=1" alt="Island with hob and dining extension" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Black Hood Island Kitchen"><img src="design/black-hood-island-kitchen/2.jpg?v=1" alt="Fluted cabinets with open dish rack" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Black Hood Island Kitchen"><img src="design/black-hood-island-kitchen/3.jpg?v=1" alt="Island by the garden window" loading="lazy"></button></figure>
+</div>
+<p>Cream glossy and fluted cabinets, a marble island with hob and a dining extension, a round black hood, an open dish rack and roman blinds over a garden window.</p>
 </section>
 <section class="project" data-cat="bathrooms" aria-labelledby="p6">
 <p class="pcat">Bathrooms</p>
@@ -174,6 +594,142 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div>
 <p>A sculpted blue marble basin, black fixtures and a walk-in shower with lit niches.</p>
 </section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p17">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p17">Grey Stone Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Grey Stone Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Grey Stone Bathroom"><img src="design/stone-bathroom/1.jpg?v=1" alt="Bathroom with walk-in shower and stone basin" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Grey Stone Bathroom"><img src="design/stone-bathroom/2.jpg?v=1" alt="Bathroom with lit shower niches and wall-hung toilet" loading="lazy"></button></figure>
+</div>
+<p>Grey stone walls, a walk-in shower with lit niches, black fixtures and a floating stone basin.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p19">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p19">Classic Powder Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Classic Powder Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Classic Powder Room"><img src="design/classic-powder-room/1.jpg?v=1" alt="Powder room with arched gold mirror and white basin" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Classic Powder Room"><img src="design/classic-powder-room/2.jpg?v=1" alt="Powder room seen from above" loading="lazy"></button></figure>
+</div>
+<p>Classic wall mouldings, an arched gold mirror, pleated wall lamps and a floating white basin.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p25">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p25">Gold Fixture Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Gold Fixture Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Gold Fixture Bathroom"><img src="design/gold-fixture-bathroom/1.jpg?v=1" alt="Shower with gold fixtures and lit niches" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Gold Fixture Bathroom"><img src="design/gold-fixture-bathroom/2.jpg?v=1" alt="Stone basin with gold taps behind fluted glass" loading="lazy"></button></figure>
+</div>
+<p>Warm beige stone, brushed gold fixtures, lit shower niches, a fluted glass screen and a floating stone basin.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p32">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p32">Framed Marble Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Framed Marble Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Framed Marble Bathroom"><img src="design/framed-marble-bathroom/1.jpg?v=1" alt="Marble basin under ornate framed mirrors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Framed Marble Bathroom"><img src="design/framed-marble-bathroom/2.jpg?v=1" alt="Bathroom with gold wall taps and wooden door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Framed Marble Bathroom"><img src="design/framed-marble-bathroom/3.jpg?v=1" alt="Gold-framed shower with lit niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Framed Marble Bathroom"><img src="design/framed-marble-bathroom/4.jpg?v=1" alt="Walk-in shower and wall-hung toilet" loading="lazy"></button></figure>
+</div>
+<p>White marble walls, ornate white frames and mirrors, brushed gold fixtures, a floating marble basin and a gold-framed walk-in shower.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p39">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p39">Fluted Powder Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Fluted Powder Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Fluted Powder Room"><img src="design/fluted-powder-room/1.jpg?v=1" alt="Vessel basin with oval mirror and pendant lights" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Fluted Powder Room"><img src="design/fluted-powder-room/2.jpg?v=1" alt="Powder room seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Fluted Powder Room"><img src="design/fluted-powder-room/3.jpg?v=1" alt="Wall-hung toilet with lit shelves and marble walls" loading="lazy"></button></figure>
+</div>
+<p>Fluted white walls, Calacatta marble, an oval gold mirror, pendant lights and a vessel basin on a marble shelf.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p40">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p40">Ring Light Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Ring Light Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Ring Light Bathroom"><img src="design/ring-light-bathroom/1.jpg?v=1" alt="Round mirror with ring pendant light and marble basin" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Ring Light Bathroom"><img src="design/ring-light-bathroom/2.jpg?v=1" alt="Black-framed shower seen in the mirror" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Ring Light Bathroom"><img src="design/ring-light-bathroom/3.jpg?v=1" alt="Wall-hung toilet beside the glass shower" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Ring Light Bathroom"><img src="design/ring-light-bathroom/4.jpg?v=1" alt="Bathroom with dark wooden door and vanity" loading="lazy"></button></figure>
+</div>
+<p>White marble walls, a round mirror with a ring pendant light, a floating marble basin on dark wood and a black-framed shower.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p44">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p44">Travertine Zellige Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Travertine Zellige Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Travertine Zellige Bathroom"><img src="design/travertine-zellige-bathroom/1.jpg?v=1" alt="Arched shower with green pattern tiles" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Travertine Zellige Bathroom"><img src="design/travertine-zellige-bathroom/2.jpg?v=1" alt="Double copper basins on travertine seen from above" loading="lazy"></button></figure>
+</div>
+<p>Travertine stone, a green zellige-pattern shower arch, double copper basins, vintage brass taps and a rattan cabinet.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p45">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p45">Arabesque Mirror Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Arabesque Mirror Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Arabesque Mirror Bathroom"><img src="design/arabesque-mirror-bathroom/1.jpg?v=1" alt="Arabesque gold mirror over a stone basin" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Arabesque Mirror Bathroom"><img src="design/arabesque-mirror-bathroom/2.jpg?v=1" alt="Rain shower beside the wall-hung toilet" loading="lazy"></button></figure>
+</div>
+<p>Warm beige marble, an arabesque gold mirror with wall lamps, a stone basin on an oak drawer unit and a rain shower.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p51">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p51">Marble Suite Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Marble Suite Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Marble Suite Bathroom"><img src="design/marble-suite-bathroom/1.jpg?v=1" alt="Bathroom with freestanding tub and lit mirrors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Marble Suite Bathroom"><img src="design/marble-suite-bathroom/2.jpg?v=1" alt="Floating marble double vanity" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Marble Suite Bathroom"><img src="design/marble-suite-bathroom/3.jpg?v=1" alt="Freestanding tub under a lit niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Marble Suite Bathroom"><img src="design/marble-suite-bathroom/4.jpg?v=1" alt="Wall-hung toilet beside a lit marble niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Marble Suite Bathroom"><img src="design/marble-suite-bathroom/5.jpg?v=1" alt="Glass shower with marble niche shelves" loading="lazy"></button></figure>
+</div>
+<p>The en-suite of the Marble Wall Bedroom: warm beige stone, a freestanding tub, a floating marble double vanity with lit mirrors, walnut slats and a lit marble shower niche.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p57">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p57">White Marble Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Marble Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: White Marble Bathroom"><img src="design/white-marble-bathroom/1.jpg?v=1" alt="Freestanding tub under a lit marble niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: White Marble Bathroom"><img src="design/white-marble-bathroom/2.jpg?v=1" alt="Double vessel basins with gold taps" loading="lazy"></button></figure>
+</div>
+<p>White marble walls, a freestanding tub under a lit stone niche, two vessel basins on a brown marble shelf and brushed gold taps with oval mirrors.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p67">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p67">Emerald Marble Powder Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Emerald Marble Powder Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Emerald Marble Powder Room"><img src="design/emerald-marble-powder-room/1.jpg?v=2" alt="Vanity with backlit round mirror on green marble" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Emerald Marble Powder Room"><img src="design/emerald-marble-powder-room/2.jpg?v=2" alt="Lit green marble niches by the toilet" loading="lazy"></button></figure>
+</div>
+<p>Green marble and Calacatta walls, a backlit round mirror, a floating marble vanity and lit green marble niches.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p69">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p69">Black Fixture Shower Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Black Fixture Shower Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Black Fixture Shower Room"><img src="design/black-fixture-shower-room/1.jpg?v=1" alt="Glass shower and stone vanity with round mirror" loading="lazy"></button></figure>
+</div>
+<p>Grey-veined marble, a black-framed glass shower with a lit niche, a round mirror, a stone vanity on fluted walnut and black taps and towel rail.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p80">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p80">Grey Marble Shower Room</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Grey Marble Shower Room photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Grey Marble Shower Room"><img src="design/grey-marble-shower-room/1.jpg?v=1" alt="Marble basin under a backlit mirror" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Grey Marble Shower Room"><img src="design/grey-marble-shower-room/2.jpg?v=1" alt="Walk-in shower behind glass" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Grey Marble Shower Room"><img src="design/grey-marble-shower-room/3.jpg?v=1" alt="Shower with marble bench and plant" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Grey Marble Shower Room"><img src="design/grey-marble-shower-room/4.jpg?v=1" alt="Lit niches beside the toilet" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Grey Marble Shower Room"><img src="design/grey-marble-shower-room/5.jpg?v=1" alt="Marble basin and toilet seen from above" loading="lazy"></button></figure>
+</div>
+<p>Grey-brown marble from floor to ceiling, a carved marble basin under a backlit mirror, lit shelf niches, a walk-in shower with a marble bench and a white towel rail.</p>
+</section>
+<section class="project" data-cat="bathrooms" aria-labelledby="p84">
+<p class="pcat">Bathrooms</p>
+<div class="head"><h2 id="p84">Black Basin Marble Bathroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Black Basin Marble Bathroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Black Basin Marble Bathroom"><img src="design/black-basin-marble-bathroom/1.jpg?v=1" alt="Double black basins and walk-in shower" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Black Basin Marble Bathroom"><img src="design/black-basin-marble-bathroom/2.jpg?v=1" alt="Black wall-hung fixtures and floating vanity" loading="lazy"></button></figure>
+</div>
+<p>White Statuario marble walls, two black stone basins on a floating marble shelf over a dark wood unit, backlit mirrors, black wall-hung fixtures and a walk-in shower with lit niches.</p>
+</section>
 <section class="project" data-cat="bedrooms" aria-labelledby="p11">
 <p class="pcat">Bedrooms</p>
 <div class="head"><h2 id="p11">Kids Bedroom</h2></div>
@@ -182,6 +738,94 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Kids Bedroom"><img src="design/kids-bedroom/2.jpg?v=2" alt="Kids bedroom with lit stars and astronaut" loading="lazy"></button></figure>
 </div>
 <p>A calm kids bedroom: a lit star wall, a playful astronaut, built-in wardrobes and a study desk.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p27">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p27">Cream Master Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Cream Master Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Cream Master Bedroom"><img src="design/cream-master-bedroom/1.jpg?v=1" alt="Master bed with curved textured wall and chandelier" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Cream Master Bedroom"><img src="design/cream-master-bedroom/2.jpg?v=1" alt="Bedroom with dressing table and lit shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Cream Master Bedroom"><img src="design/cream-master-bedroom/3.jpg?v=1" alt="Bedroom seating corner by the window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Cream Master Bedroom"><img src="design/cream-master-bedroom/4.jpg?v=1" alt="TV wall with fireplace and glass dressing door" loading="lazy"></button></figure>
+</div>
+<p>A padded cream bed against a curved textured wall, a branch chandelier, lit shelves, a dressing table and a fireplace TV unit.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p29">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p29">Forest Kids Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Forest Kids Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Forest Kids Bedroom"><img src="design/forest-kids-bedroom/1.jpg?v=1" alt="Kids bedroom with forest animal mural" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Forest Kids Bedroom"><img src="design/forest-kids-bedroom/2.jpg?v=1" alt="Bed under the forest mural by the window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Forest Kids Bedroom"><img src="design/forest-kids-bedroom/3.jpg?v=1" alt="Study desk with globe and green chair" loading="lazy"></button></figure>
+</div>
+<p>A forest mural with bears and deer, olive green accents, grey wardrobes, a striped rug and a study desk by the window.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p30">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p30">Tree Mural Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Tree Mural Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Tree Mural Bedroom"><img src="design/tree-mural-bedroom/1.jpg?v=1" alt="Bed with blue tree mural and wall lights" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Tree Mural Bedroom"><img src="design/tree-mural-bedroom/2.jpg?v=1" alt="Bedroom with sofa bench and olive trees" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Tree Mural Bedroom"><img src="design/tree-mural-bedroom/3.jpg?v=1" alt="Gilded mirror and balcony window with sheer curtains" loading="lazy"></button></figure>
+</div>
+<p>Classic wall mouldings, a blue tree mural behind the bed, soft wall lights, a gilded floor mirror and wrought-iron balcony doors.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p38">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p38">Space Kids Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Space Kids Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Space Kids Bedroom"><img src="design/space-kids-bedroom/1.jpg?v=1" alt="Three beds with blue headboards and astronaut wallpaper" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Space Kids Bedroom"><img src="design/space-kids-bedroom/2.jpg?v=1" alt="Wardrobe with lit blue niche and beds" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Space Kids Bedroom"><img src="design/space-kids-bedroom/3.jpg?v=1" alt="Double study desk with lit blue shelves" loading="lazy"></button></figure>
+</div>
+<p>A shared kids room: three beds with blue ear-shaped headboards, an astronaut wallpaper, pendant lights and a double study desk with lit shelves.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p46">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p46">Marble Wall Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Marble Wall Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Marble Wall Bedroom"><img src="design/marble-wall-bedroom/1.jpg?v=1" alt="Bed against a lit marble wall with walnut panels" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Marble Wall Bedroom"><img src="design/marble-wall-bedroom/2.jpg?v=1" alt="Bedside table with glass lamp" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Marble Wall Bedroom"><img src="design/marble-wall-bedroom/3.jpg?v=1" alt="Bedroom TV wall in marble with fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Marble Wall Bedroom"><img src="design/marble-wall-bedroom/4.jpg?v=1" alt="Bedroom with marble TV wall and vanity corner" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Marble Wall Bedroom"><img src="design/marble-wall-bedroom/5.jpg?v=1" alt="Reading corner with two cream armchairs" loading="lazy"></button></figure>
+</div>
+<p>A master bedroom with a lit marble wall behind the bed, a marble TV wall with fireplace, fluted walnut panels, glass bedside lamps and a cream armchair corner.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p59">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p59">Beige Stone Bedroom</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Beige Stone Bedroom photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Beige Stone Bedroom"><img src="design/beige-stone-bedroom/1.jpg?v=1" alt="Bedroom with sculpted armchairs and marble feature" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Beige Stone Bedroom"><img src="design/beige-stone-bedroom/2.jpg?v=1" alt="Bed seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Beige Stone Bedroom"><img src="design/beige-stone-bedroom/3.jpg?v=1" alt="Wooden TV wall with fireplace and olive tree" loading="lazy"></button></figure>
+</div>
+<p>Soft beige stone panels, a brown marble feature behind the bed, a wooden TV wall with fireplace, sculpted armchairs and an olive tree.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p81">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p81">Rust Velvet Master Suite</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Rust Velvet Master Suite photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Rust Velvet Master Suite"><img src="design/rust-velvet-master-suite/1.jpg?v=1" alt="Bed against a rust velvet headboard wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Rust Velvet Master Suite"><img src="design/rust-velvet-master-suite/2.jpg?v=1" alt="Black TV wall with fireplace and wardrobe" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Rust Velvet Master Suite"><img src="design/rust-velvet-master-suite/3.jpg?v=1" alt="Velvet armchair corner with wall mouldings" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Rust Velvet Master Suite"><img src="design/rust-velvet-master-suite/4.jpg?v=1" alt="Black vanity desk with velvet stool" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Rust Velvet Master Suite"><img src="design/rust-velvet-master-suite/5.jpg?v=1" alt="Walk-in wardrobe with bronze glass doors" loading="lazy"></button></figure>
+</div>
+<p>A master suite with a rust velvet headboard wall, matching velvet armchairs, a black lacquered TV wall with fireplace, a vanity desk and a walk-in wardrobe behind bronze glass.</p>
+</section>
+<section class="project" data-cat="bedrooms" aria-labelledby="p88">
+<p class="pcat">Bedrooms</p>
+<div class="head"><h2 id="p88">Green Accent Master Suite</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Green Accent Master Suite photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/1.jpg?v=1" alt="Master suite with curved sofa by the windows" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/2.jpg?v=1" alt="Bed against panelled headboard wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/3.jpg?v=1" alt="Reading chair under green artwork" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/4.jpg?v=1" alt="Green marble TV wall with fireplace and coffee bar" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/5.jpg?v=1" alt="Walnut dressing with vanity and lit shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: Green Accent Master Suite"><img src="design/green-accent-master-suite/6.jpg?v=1" alt="Lit bag shelves in the dressing" loading="lazy"></button></figure>
+</div>
+<p>A large master suite with textured cream walls, a curved ceiling light, a panelled bed wall, green accents, a green marble TV wall with fireplace and coffee bar, and a walnut dressing with lit bag shelves and a vanity.</p>
 </section>
 <section class="project" data-cat="dressing" aria-labelledby="p12">
 <p class="pcat">Dressing rooms</p>
@@ -192,6 +836,45 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Smoked Glass Dressing Room"><img src="design/dressing-room/3.jpg?v=2" alt="Dressing room with olive tree" loading="lazy"></button></figure>
 </div>
 <p>Smoked-glass wardrobes with gold frames, soft built-in lighting and a patterned rug.</p>
+</section>
+<section class="project" data-cat="dressing" aria-labelledby="p31">
+<p class="pcat">Dressing rooms</p>
+<div class="head"><h2 id="p31">White Walk-in Dressing</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Walk-in Dressing photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: White Walk-in Dressing"><img src="design/white-walk-in-dressing/1.jpg?v=1" alt="Walk-in dressing room with central drawers and blue chair" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: White Walk-in Dressing"><img src="design/white-walk-in-dressing/2.jpg?v=1" alt="Lit glass wardrobes with gold handles" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: White Walk-in Dressing"><img src="design/white-walk-in-dressing/3.jpg?v=1" alt="Dressing room with central drawers and door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: White Walk-in Dressing"><img src="design/white-walk-in-dressing/4.jpg?v=1" alt="Dressing room seen from above with blue chair" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: White Walk-in Dressing"><img src="design/white-walk-in-dressing/5.jpg?v=1" alt="Dressing table with lit handbag shelves" loading="lazy"></button></figure>
+</div>
+<p>A white walk-in dressing room: lit glass wardrobes, gold handles, a central chest of drawers and deep blue velvet seats.</p>
+</section>
+<section class="project" data-cat="dressing" aria-labelledby="p50">
+<p class="pcat">Dressing rooms</p>
+<div class="head"><h2 id="p50">Glass Walk-in Dressing</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Glass Walk-in Dressing photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Glass Walk-in Dressing"><img src="design/glass-walk-in-dressing/1.jpg?v=1" alt="Walk-in dressing with smoked glass doors and lit shelves" loading="lazy"></button></figure>
+</div>
+<p>A walk-in dressing behind smoked glass doors with lit walnut shelving, part of the Marble Wall Bedroom suite.</p>
+</section>
+<section class="project" data-cat="dressing" aria-labelledby="p58">
+<p class="pcat">Dressing rooms</p>
+<div class="head"><h2 id="p58">Smoked Glass Dressing</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Smoked Glass Dressing photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Smoked Glass Dressing"><img src="design/smoked-glass-dressing/1.jpg?v=1" alt="Smoked glass wardrobes with lit shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Smoked Glass Dressing"><img src="design/smoked-glass-dressing/2.jpg?v=1" alt="Vanity with backlit mirror and floating shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Smoked Glass Dressing"><img src="design/smoked-glass-dressing/3.jpg?v=1" alt="Vanity top in brown marble seen from above" loading="lazy"></button></figure>
+</div>
+<p>Smoked glass wardrobes with warm lit shelves and a vanity corner with a brown marble top, floating lit shelves and a backlit mirror.</p>
+</section>
+<section class="project" data-cat="dressing" aria-labelledby="p87">
+<p class="pcat">Dressing rooms</p>
+<div class="head"><h2 id="p87">Walnut Walk-in Closet</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Walnut Walk-in Closet photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Walnut Walk-in Closet"><img src="design/walnut-walk-in-closet/1.jpg?v=1" alt="Walk-in closet corridor with lit shelves" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Walnut Walk-in Closet"><img src="design/walnut-walk-in-closet/2.jpg?v=1" alt="Walnut closet with mirror doors" loading="lazy"></button></figure>
+</div>
+<p>A walk-in closet in dark walnut with lit open shelves, drawers and a mirrored end wall.</p>
 </section>
 <section class="project" data-cat="hammam" aria-labelledby="p13">
 <p class="pcat">Hammam</p>
@@ -206,26 +889,219 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div>
 <p>Tunisian-inspired blue and gold tiles, arched niches, warm stone and woven screens.</p>
 </section>
+<section class="project" data-cat="exteriors" aria-labelledby="p21">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p21">White Classic Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Classic Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: White Classic Villa"><img src="design/white-classic-villa/1.jpg?v=1" alt="Villa facade with garage gates at sunset" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: White Classic Villa"><img src="design/white-classic-villa/2.jpg?v=1" alt="Villa facade at night with wooden door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: White Classic Villa"><img src="design/white-classic-villa/3.jpg?v=1" alt="Villa seen from above with roof terrace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: White Classic Villa"><img src="design/white-classic-villa/4.jpg?v=1" alt="Courtyard with balcony and lanterns" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: White Classic Villa"><img src="design/white-classic-villa/5.jpg?v=1" alt="Marble courtyard with plants and iron doors" loading="lazy"></button></figure>
+</div>
+<p>A white villa facade with classic mouldings, black wrought-iron grilles, wall lanterns, a marble courtyard and a roof terrace.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p33">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p33">Stone Pool Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Stone Pool Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/1.jpg?v=1" alt="Villa front with stone column and wooden door" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/2.jpg?v=1" alt="Villa street facade with garage doors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/3.jpg?v=1" alt="Villa rear facade with balcony and pool" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/4.jpg?v=1" alt="Pool terrace with parasol and wooden canopy" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/5.jpg?v=1" alt="Pool and outdoor lounge by the glass doors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/6.jpg?v=1" alt="Outdoor lounge with stone wall and water blade" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/7.jpg?v=1" alt="Covered entrance with stone wall and palms" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 8 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/8.jpg?v=1" alt="Pool terrace with sun loungers" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 9 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/9.jpg?v=1" alt="Bonsai garden along the side wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 10 of 10: Stone Pool Villa"><img src="design/stone-pool-villa/10.jpg?v=1" alt="Mosaic pool with water blade" loading="lazy"></button></figure>
+</div>
+<p>A modern two-storey villa: travertine and stacked-stone cladding, a wooden canopy, a mosaic pool with a water blade, an outdoor lounge and a bonsai garden.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p47">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p47">Night Light Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Night Light Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Night Light Villa"><img src="design/night-light-villa/1.jpg?v=1" alt="Villa facade at dusk with pool and driveway" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Night Light Villa"><img src="design/night-light-villa/2.jpg?v=1" alt="Entrance with tall wooden door and lit stairs" loading="lazy"></button></figure>
+</div>
+<p>A modern stone villa lit at dusk: vertical wooden slats, warm uplights, a pool by the driveway and an entrance with floating lit stairs.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p48">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p48">Grey Stone Facade</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Grey Stone Facade photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Grey Stone Facade"><img src="design/grey-stone-facade/1.jpg?v=1" alt="Grey facade with stone wall and garage door" loading="lazy"></button></figure>
+</div>
+<p>A grey modern facade with a natural stone feature wall, large porcelain panels, a hidden garage door and soft linear lighting.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p49">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p49">Travertine Cube Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Travertine Cube Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Travertine Cube Villa"><img src="design/travertine-cube-villa/1.jpg?v=1" alt="Cube villa with travertine wall and pool" loading="lazy"></button></figure>
+</div>
+<p>A two-storey cube villa in white render and travertine, full-height glass, a covered terrace and a pool.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p53">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p53">White Duplex Facade</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="White Duplex Facade photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: White Duplex Facade"><img src="design/white-duplex-facade/1.jpg?v=1" alt="White duplex facade with lit entrance and garage" loading="lazy"></button></figure>
+</div>
+<p>A white stepped duplex facade with deep framed windows, a lit entrance porch and an integrated double garage.</p>
+</section>
+<section class="project" data-cat="exteriors" aria-labelledby="p54">
+<p class="pcat">Exteriors</p>
+<div class="head"><h2 id="p54">Fire Pit Pool Villa</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Fire Pit Pool Villa photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Fire Pit Pool Villa"><img src="design/fire-pit-pool-villa/1.jpg?v=1" alt="Villa with pool and sunken fire pit lounge" loading="lazy"></button></figure>
+</div>
+<p>A beige modern villa with full-height glazing, a pool and a sunken lounge around a fire pit in the garden.</p>
+</section>
+<section class="project" data-cat="offices" aria-labelledby="p22">
+<p class="pcat">Offices</p>
+<div class="head"><h2 id="p22">Make It Office</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Make It Office photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 3: Make It Office"><img src="design/make-it-office/1.jpg?v=1" alt="Office with make it happen wall lettering" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 3: Make It Office"><img src="design/make-it-office/2.jpg?v=1" alt="Long desk with workstations and window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 3: Make It Office"><img src="design/make-it-office/3.jpg?v=1" alt="Workstations along the oak-panelled wall" loading="lazy"></button></figure>
+</div>
+<p>A shared workspace: oak desks with fabric screens, wood-panelled walls, a linear pendant light and a bold &quot;make it happen&quot; wall.</p>
+</section>
+<section class="project" data-cat="offices" aria-labelledby="p23">
+<p class="pcat">Offices</p>
+<div class="head"><h2 id="p23">Teamwork Office</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Teamwork Office photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 2: Teamwork Office"><img src="design/teamwork-office/1.jpg?v=1" alt="Office with teamwork wall and long desk" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 2: Teamwork Office"><img src="design/teamwork-office/2.jpg?v=1" alt="Workstations under a linear light" loading="lazy"></button></figure>
+</div>
+<p>An open office with a long oak desk, white mesh chairs, a linear light and a wooden &quot;teamwork&quot; feature wall.</p>
+</section>
+<section class="project" data-cat="offices" aria-labelledby="p76">
+<p class="pcat">Offices</p>
+<div class="head"><h2 id="p76">Oak Home Office</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Oak Home Office photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 1: Oak Home Office"><img src="design/oak-home-office/1.jpg?v=1" alt="Home office with oak desk and wavy pendant" loading="lazy"></button></figure>
+</div>
+<p>A light oak desk with a leather chair, a wavy ring pendant, lit oak shelves and fluted white wardrobes.</p>
+</section>
+<section class="project" data-cat="shops" aria-labelledby="p42">
+<p class="pcat">Shops</p>
+<div class="head"><h2 id="p42">312 Sneaker Store</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="312 Sneaker Store photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: 312 Sneaker Store"><img src="design/312-sneaker-store/1.jpg?v=1" alt="Shop with lit 312 logo, counter and sneaker wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: 312 Sneaker Store"><img src="design/312-sneaker-store/2.jpg?v=1" alt="Shop seen towards the street window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: 312 Sneaker Store"><img src="design/312-sneaker-store/3.jpg?v=1" alt="Clothing rail, lit stone shelves and counter" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: 312 Sneaker Store"><img src="design/312-sneaker-store/4.jpg?v=1" alt="Looping sneaker wall with leather bench" loading="lazy"></button></figure>
+</div>
+<p>A sneaker and streetwear shop: looping black metal shoe walls, grey stone, a glossy black counter with the lit 312 logo, track lights and a leather bench.</p>
+</section>
+<section class="project" data-cat="shops" aria-labelledby="p61">
+<p class="pcat">Shops</p>
+<div class="head"><h2 id="p61">Espace Mezyena Beauty Salon</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Espace Mezyena Beauty Salon photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/1.jpg?v=1" alt="Reception with Espace Mezyena sign and stone desk" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/2.jpg?v=1" alt="Entrance through black rod screen" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/3.jpg?v=1" alt="Lounge with round planter bench and M wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/4.jpg?v=1" alt="Waiting area under the skylight" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/5.jpg?v=1" alt="Wavy wall with lit light stone panel" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/6.jpg?v=1" alt="Wavy wall with dark stone panel" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/7.jpg?v=1" alt="Styling chairs between mirror columns" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 8 of 8: Espace Mezyena Beauty Salon"><img src="design/espace-mezyena-salon/8.jpg?v=1" alt="Styling area by the windows" loading="lazy"></button></figure>
+</div>
+<p>A beauty salon with soft wavy walls, a skylight with a hanging crystal installation, a round planter bench, a backlit onyx reception desk and a styling area with quilted black chairs. The lit stone panel is shown in a light and a dark option.</p>
+</section>
+<section class="project" data-cat="shops" aria-labelledby="p62">
+<p class="pcat">Shops</p>
+<div class="head"><h2 id="p62">Arch &amp; Gold Beauty Salon</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Arch &amp; Gold Beauty Salon photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/1.jpg?v=1" alt="Salon seen towards the lit pedicure arch" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/2.jpg?v=1" alt="Curved reception desk under a glass arch" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/3.jpg?v=1" alt="Pedicure chairs in a lit marble arch" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/4.jpg?v=1" alt="Styling chairs with lit round mirrors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/5.jpg?v=1" alt="Lounge with gold screen and dress forms" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: Arch &amp; Gold Beauty Salon"><img src="design/arch-gold-beauty-salon/6.jpg?v=1" alt="Curved sofa under gold bird wall art" loading="lazy"></button></figure>
+</div>
+<p>A beauty salon in beige marble and gold: a curved reception under a glass arch, styling chairs with lit round mirrors, a pedicure stage in a lit marble arch, a gold screen and a lounge with gold bird wall art.</p>
+</section>
+<section class="project" data-cat="shops" aria-labelledby="p68">
+<p class="pcat">Shops</p>
+<div class="head"><h2 id="p68">Bebeauty Nail Salon</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Bebeauty Nail Salon photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 4: Bebeauty Nail Salon"><img src="design/bebeauty-nail-salon/1.jpg?v=1" alt="Fluted reception with backlit gold logo" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 4: Bebeauty Nail Salon"><img src="design/bebeauty-nail-salon/2.jpg?v=1" alt="Manicure area with tall gold mirrors" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 4: Bebeauty Nail Salon"><img src="design/bebeauty-nail-salon/3.jpg?v=1" alt="Curved sofa in a lit oval fluted niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 4: Bebeauty Nail Salon"><img src="design/bebeauty-nail-salon/4.jpg?v=1" alt="Pedicure corner with armchair and gold tap" loading="lazy"></button></figure>
+</div>
+<p>A soft beige nail and beauty salon: a fluted reception desk on Calacatta marble with a backlit gold logo, manicure tables with gold frames, lit polish shelves, tall gold mirrors and an oval fluted lounge niche.</p>
+</section>
+<section class="project" data-cat="shops" aria-labelledby="p89">
+<p class="pcat">Shops</p>
+<div class="head"><h2 id="p89">BK Fashion Boutique</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="BK Fashion Boutique photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/1.jpg?v=1" alt="Boutique with onyx plinths and round shelving" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/2.jpg?v=1" alt="Stepped display stand between dress forms" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/3.jpg?v=1" alt="Cashier desk with onyx arch and lit BK sign" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/4.jpg?v=1" alt="Black rails and stepped stand by the shop window" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/5.jpg?v=1" alt="Shop window with dress forms seen from above" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 6: BK Fashion Boutique"><img src="design/handbag-boutique/6.jpg?v=1" alt="Onyx plinths and marble shelves from above" loading="lazy"></button></figure>
+</div>
+<p>A bright fashion boutique with textured grey walls, onyx display plinths, white stepped stands, round shelving, black clothing rails, fitting rooms, a cashier desk under a backlit onyx arch and a street-facing window display.</p>
+</section>
+<section class="project" data-cat="clinics" aria-labelledby="p55">
+<p class="pcat">Clinics</p>
+<div class="head"><h2 id="p55">Dental Clinic</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Dental Clinic photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 7: Dental Clinic"><img src="design/dental-clinic/1.jpg?v=1" alt="Reception with fluted desk" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 7: Dental Clinic"><img src="design/dental-clinic/2.jpg?v=1" alt="Waiting area with round bench and bonsai" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 7: Dental Clinic"><img src="design/dental-clinic/3.jpg?v=1" alt="Entrance with armchair and lit book niche" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 7: Dental Clinic"><img src="design/dental-clinic/4.jpg?v=1" alt="Treatment room with dental chairs" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 7: Dental Clinic"><img src="design/dental-clinic/5.jpg?v=1" alt="Doctor desk with view of the treatment area" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 6 of 7: Dental Clinic"><img src="design/dental-clinic/6.jpg?v=1" alt="Doctor office by the windows" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 7 of 7: Dental Clinic"><img src="design/dental-clinic/7.jpg?v=1" alt="Treatment chairs between oval glass screens" loading="lazy"></button></figure>
+</div>
+<p>A calm dental clinic in beige and white marble: fluted reception desk, a round bench around a bonsai, lit book niches, a doctor office and a treatment room with oval glass screens.</p>
+</section>
+<section class="project" data-cat="restaurants" aria-labelledby="p74">
+<p class="pcat">Restaurants</p>
+<div class="head"><h2 id="p74">Stone Arch Restaurant</h2></div>
+<div class="rail" tabindex="0" role="region" aria-label="Stone Arch Restaurant photos">
+<figure><button class="zoom" type="button" aria-label="Open photo 1 of 5: Stone Arch Restaurant"><img src="design/stone-arch-restaurant/1.jpg?v=1" alt="Dining room with lit stone arches" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 2 of 5: Stone Arch Restaurant"><img src="design/stone-arch-restaurant/2.jpg?v=1" alt="Organic stone mirrors facing the bar" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 3 of 5: Stone Arch Restaurant"><img src="design/stone-arch-restaurant/3.jpg?v=1" alt="Bar with lit arched shelves and wine wall" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 4 of 5: Stone Arch Restaurant"><img src="design/stone-arch-restaurant/4.jpg?v=1" alt="See-through stone arch fireplace" loading="lazy"></button></figure>
+<figure><button class="zoom" type="button" aria-label="Open photo 5 of 5: Stone Arch Restaurant"><img src="design/stone-arch-restaurant/5.jpg?v=1" alt="Dining room with organic mirrors and fireplace" loading="lazy"></button></figure>
+</div>
+<p>A restaurant in textured stone and cream: lit arched niches with wall lamps, round stone tables, dark wood chairs, organic stone mirrors, a see-through arched fireplace and a long onyx bar with lit arched shelves and a wine wall.</p>
+</section>
 </div>
 <div class="m2"><p class="m2k">Complete project file</p><p class="m2v"><b>$30</b> per m²</p><p class="m2c" id="m2c" hidden></p><p class="m2n">From 2D plans to 3D and every study you need to build.</p></div>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button type="button" id="lbx" aria-label="Close photo">&times;</button><img id="lbi" alt=""></div>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galt"><div class="galtop"><h3 id="galt"></h3><span class="galn" id="galn"></span><button type="button" class="galx" id="galx" aria-label="Close project">&times;</button></div><div class="galwrap"><div class="galtrack" id="galtr" tabindex="0"></div><button type="button" class="galb prev" id="galprev" aria-label="Previous photo">&#8249;</button><button type="button" class="galb next" id="galnext" aria-label="Next photo">&#8250;</button></div><div class="galdots" id="galdots" aria-hidden="true"></div><p class="galc" id="galc"></p><p class="galp" id="galp"></p></div>
 <script>
 (function(){
-var lb=document.getElementById("lb"),li=document.getElementById("lbi"),x=document.getElementById("lbx"),last=null;
-function close(){lb.classList.remove("open");li.removeAttribute("src");if(last)last.focus()}
-document.querySelectorAll(".zoom").forEach(function(b){b.addEventListener("click",function(){var im=b.querySelector("img");li.src=im.src;li.alt=im.alt;last=b;lb.classList.add("open");x.focus()})});
-lb.addEventListener("click",function(e){if(e.target!==li)close()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("open"))close()});
-document.querySelectorAll(".rail").forEach(function(r){
-var c=r.parentNode.querySelector(".count"),n=r.children.length;if(!c)return;
-r.addEventListener("scroll",function(){
-var w=r.children[0].getBoundingClientRect().width+10;
-var i=Math.min(n,Math.max(1,Math.round(r.scrollLeft/w)+1));
-c.textContent=i+" / "+n;
-},{passive:true});
-});
+var g=document.getElementById("gal"),tr=document.getElementById("galtr"),t=document.getElementById("galt"),n=document.getElementById("galn"),p=document.getElementById("galp"),c=document.getElementById("galc"),dots=document.getElementById("galdots"),pv=document.getElementById("galprev"),nx=document.getElementById("galnext"),x=document.getElementById("galx"),last=null,cnt=0;
+function cur(){return Math.round(tr.scrollLeft/(tr.clientWidth||1))}
+function upd(){var i=Math.min(cnt-1,Math.max(0,cur()));n.textContent=(i+1)+" / "+cnt;pv.disabled=i<=0;nx.disabled=i>=cnt-1;[].forEach.call(dots.children,function(d,k){d.className=k===i?"on":""})}
+function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})}
+function open(sec,start){var imgs=sec.querySelectorAll(".rail img");cnt=imgs.length;tr.innerHTML="";dots.innerHTML="";
+imgs.forEach(function(im){var e=document.createElement("img");e.src=im.getAttribute("src");e.alt=im.alt;tr.appendChild(e);dots.appendChild(document.createElement("i"))});
+t.textContent=sec.querySelector("h2").textContent;c.textContent=sec.querySelector(".pcat").textContent;var d=sec.querySelector(":scope>p:not(.pcat)");p.textContent=d?d.textContent:"";
+pv.hidden=nx.hidden=cnt<2;last=document.activeElement;g.classList.add("open");document.body.style.overflow="hidden";tr.scrollLeft=(start||0)*tr.clientWidth;upd();x.focus()}
+function close(){g.classList.remove("open");document.body.style.overflow="";tr.innerHTML="";if(last&&last.focus)last.focus()}
+document.querySelectorAll("#projects .project").forEach(function(sec){
+var k=sec.querySelectorAll(".rail img").length,r=sec.querySelector(".rail");
+if(k>1){var b=document.createElement("span");b.className="npic";b.textContent=k+" photos";r.appendChild(b)}
+r.removeAttribute("tabindex");r.removeAttribute("role");
+sec.querySelectorAll(".zoom").forEach(function(z,i){z.setAttribute("aria-label","Open project: "+sec.querySelector("h2").textContent+" ("+k+" photos)")});
+sec.addEventListener("click",function(){open(sec,0)})});
+tr.addEventListener("scroll",upd,{passive:true});
+pv.addEventListener("click",function(){go(cur()-1)});nx.addEventListener("click",function(){go(cur()+1)});
+x.addEventListener("click",close);
+document.addEventListener("keydown",function(e){if(!g.classList.contains("open"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")go(cur()+1);else if(e.key==="ArrowLeft")go(cur()-1)});
+window.addEventListener("resize",function(){if(g.classList.contains("open"))upd()});
 })();
 </script>
 <script>(function(){var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll(".project").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c)});document.getElementById("projects").scrollIntoView({behavior:"smooth"})})})();</script>
