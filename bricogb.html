@@ -210,7 +210,7 @@ function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function day(d){try{return new Date(d).toLocaleDateString()}catch(e){return ""}}
 function feeBtn(key,label,txt){return '<button type="button" class="feebtn" data-key="'+esc(key)+'" data-label="'+esc(label)+'">'+txt+'</button><p class="feemsg" role="status"></p>'}
 function wCard(w,ref){var s=(w.services||[]).filter(function(x){return x!=="Other"});if(w.other)s.push(w.other);
-return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p>'+feeBtn((ref||"C")+"-"+w.id,ref?"request #"+ref+" with worker #"+w.id+" (client)":"worker #"+w.id+" (client)","Contact this worker · $1 fee")+'</li>'}
+return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p><div class="bjgrev" data-review="bgbw:'+esc(w.id)+'"></div>'+feeBtn((ref||"C")+"-"+w.id,ref?"request #"+ref+" with worker #"+w.id+" (client)":"worker #"+w.id+" (client)","Contact this worker · $1 fee")+'</li>'}
 function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p>'+feeBtn((ref||"K")+"-"+j.id,ref?"worker #"+ref+" for job #"+j.id+" (worker)":"job #"+j.id+" (worker)","I want this job · $1 fee")+'</li>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".feebtn");if(!b)return;var c={};try{c=JSON.parse(localStorage.getItem("bgb-cart")||"{}")||{}}catch(x){}
 c[b.dataset.key]={label:b.dataset.label};try{localStorage.setItem("bgb-cart",JSON.stringify(c))}catch(x){}
@@ -252,6 +252,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
+<script src="bjg.js?v=1" defer></script>
 <script src="pi-rate.js?v=3" defer></script>
 </body>
 </html>
