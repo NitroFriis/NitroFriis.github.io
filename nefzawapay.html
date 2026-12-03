@@ -136,7 +136,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <h2 id="calc">Pi calculator</h2>
 <div class="bform">
 <div class="row2"><div><label for="c-amt">Price</label><input id="c-amt" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0"></div>
-<div><label for="c-cur">Currency</label><select id="c-cur"><option value="tnd">TND</option><option value="usd">USD</option><option value="eur">EUR</option></select></div></div>
+<div><label for="c-cur">Currency</label><select id="c-cur"><option value="tnd">D</option><option value="usd">USD</option><option value="eur">EUR</option></select></div></div>
 <p class="big" id="c-out" aria-live="polite">= 0 Pi</p>
 <p class="note" id="c-rate"></p>
 </div>
@@ -199,7 +199,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <h2 id="pd-t">Pay</h2>
 <p class="note" id="pd-a"></p>
 <div class="row2"><div><label for="pd-amt">Price</label><input id="pd-amt" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0"></div>
-<div><label for="pd-cur">Currency</label><select id="pd-cur"><option value="tnd">TND</option><option value="usd">USD</option><option value="eur">EUR</option><option value="pi">Pi</option></select></div></div>
+<div><label for="pd-cur">Currency</label><select id="pd-cur"><option value="tnd">D</option><option value="usd">USD</option><option value="eur">EUR</option><option value="pi">Pi</option></select></div></div>
 <p class="big" id="pd-out">= 0 Pi</p>
 <div class="qr" id="pd-qr" aria-label="QR code of the shop wallet" role="img"></div>
 <p class="wal" id="pd-w"></p>
@@ -221,7 +221,7 @@ function r(){return window.piRate||{}}
 function toPi(v,cur){var x=r();if(!(v>0))return 0;if(cur==="pi")return v;if(!x.usd)return null;if(cur==="usd")return v/x.usd;return x[cur]?v/(x.usd*x[cur]):null}
 function fmt(p){return p==null?"…":(Math.ceil(p*100)/100).toFixed(2)}
 /* calculator */
-function calc(){var p=toPi(parseFloat($("c-amt").value),$("c-cur").value);$("c-out").textContent="= "+fmt(p)+" Pi";var x=r();$("c-rate").textContent=x.usd?"1 Pi = $"+x.usd.toFixed(4)+(x.tnd?" = "+(x.usd*x.tnd).toFixed(3)+" TND":"")+(x.eur?" = "+(x.usd*x.eur).toFixed(4)+" €":"")+" (live)":"Loading the live Pi price…"}
+function calc(){var p=toPi(parseFloat($("c-amt").value),$("c-cur").value);$("c-out").textContent="= "+fmt(p)+" Pi";var x=r();$("c-rate").textContent=x.usd?"1 Pi = $"+x.usd.toFixed(4)+(x.tnd?" = "+(x.usd*x.tnd).toFixed(3)+" D":"")+(x.eur?" = "+(x.usd*x.eur).toFixed(4)+" €":"")+" (live)":"Loading the live Pi price…"}
 $("c-amt").addEventListener("input",calc);$("c-cur").addEventListener("change",calc);
 /* shops */
 function shopCard(m){return '<li class="rc"><h3>'+esc(m.shop)+'</h3><p class="mut">'+esc(m.cat)+" · "+esc(m.area)+'</p>'+(m.about?'<p>'+esc(m.about)+'</p>':'')+'<button type="button" class="paybtn" data-id="'+esc(m.id)+'">Pay this shop in Pi</button></li>'}
@@ -265,7 +265,7 @@ else o.push({k:"gwb-"+k,rk:k,q:q,n:n[k]||k.replace(/-/g," "),u:"× "+q})});retur
 function items(){var o={};DIVS.forEach(function(d){if(d.priced)divItems(d).forEach(function(i){if(!USD||USD[i.k]!=null)o[i.k]=(o[i.k]||0)+i.q})});return o}
 function allLines(){var l=[];DIVS.forEach(function(d){divItems(d).forEach(function(i){l.push(d.name+": "+i.n+" "+i.u)})});return l}
 function bgbRefs(){return divItems(DIVS[3]).map(function(i){return i.ref}).join(",")}
-function money(u){var x=r();return (x.tnd?(u*x.tnd).toFixed(3)+" TND · ":"")+(x.eur?(u*x.eur).toFixed(2)+" € · ":"")+"$"+u.toFixed(2)}
+function money(u){var x=r();return (x.tnd?(u*x.tnd).toFixed(3)+" D · ":"")+(x.eur?(u*x.eur).toFixed(2)+" € · ":"")+"$"+u.toFixed(2)}
 function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
 function gRender(){var h="",any=false,gwb=false;
 DIVS.forEach(function(d){var l=divItems(d);if(!l.length)return;any=true;if(!d.priced)gwb=true;
@@ -276,7 +276,7 @@ h+='</ul></div>'});
 $("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;
 var it=items(),k2=Object.keys(it),x=r(),t="";
 if(k2.length&&USD){var u0=k2.reduce(function(s,k){return s+USD[k]*it[k]},0),p0=PI?k2.reduce(function(s,k){return s+PI[k]*it[k]},0):null,dc=disc(u0),f=u0>0?(u0-dc.off)/u0:1,u=u0-dc.off,p=p0!=null?Math.ceil(p0*f*100)/100:null;offNote(dc,u0);
-t+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" TND"):"";t+=x.eur?cell("Euro",(u*x.eur).toFixed(2)+" €"):"";t+=cell("Dollar","$"+u.toFixed(2));t+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
+t+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" D"):"";t+=x.eur?cell("Euro",(u*x.eur).toFixed(2)+" €"):"";t+=cell("Dollar","$"+u.toFixed(2));t+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
 $("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;$("g-cod").hidden=!k2.length||!!(window.bjg&&window.bjg.token());calc()}
 $("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".grm");if(!b)return;var d=DIVS.filter(function(v){return v.id===b.dataset.div})[0],c=ls(d.key);delete c[b.dataset.k];try{localStorage.setItem(d.key,JSON.stringify(c))}catch(e){}gRender()});
 window.addEventListener("storage",gRender);
@@ -346,6 +346,6 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="bjg.js?v=6" defer></script>
-<script src="pi-rate.js?v=3" defer></script>
+<script src="pi-rate.js?v=4" defer></script>
 </body>
 </html>

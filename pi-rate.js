@@ -49,7 +49,7 @@
       last = usd;
       usdEl.textContent = '$' + usd.toFixed(4); flash(usdEl, dir);
       if (fx.EUR) { eurEl.textContent = '€' + (usd * fx.EUR).toFixed(4); eurB.hidden = false; flash(eurEl, dir); } else eurB.hidden = true;
-      if (fx.TND) { tndEl.textContent = (usd * fx.TND).toFixed(3) + ' TND'; tndB.hidden = false; flash(tndEl, dir); } else tndB.hidden = true;
+      if (fx.TND) { tndEl.textContent = (usd * fx.TND).toFixed(3) + ' D'; tndB.hidden = false; flash(tndEl, dir); } else tndB.hidden = true;
       el.classList.remove('old'); el.hidden = false;
       window.piRate = { usd: usd, eur: fx.EUR, tnd: fx.TND };
       try { window.dispatchEvent(new CustomEvent('pirate', { detail: window.piRate })); } catch (e) {}
