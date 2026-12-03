@@ -71,6 +71,12 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .dlgb{padding:16px 16px 20px;display:grid;gap:10px}.dlgb h2{margin:0 40px 0 0}
 .dlgx{position:sticky;float:right;top:8px;margin:8px 8px 0 0;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.92);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1;z-index:2}
 .fdlg .bform{margin-top:0;border:0;padding:0;background:none}
+/* gcart */.gdiv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}.gdh{display:flex;justify-content:space-between;align-items:center}.gdh b{color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem}
+.gitems{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.gitems li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}.gitems li>div{display:grid;gap:2px}
+.gin{font-weight:600}.giq{font-size:.82rem;opacity:.85}.gip{font-size:.85rem;color:var(--gold)}
+.grm{flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;background:none;border:1px solid var(--line);color:var(--ink);font-size:1rem}
+#g-list{display:grid;gap:10px}#g-list:empty{display:none}.gform{display:grid;gap:12px}.gform>div{display:grid;gap:6px}.gform[hidden],.gempty[hidden]{display:none}
+.gempty{text-align:center}.gempty p{margin:0 0 6px}.glinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.glinks a{border:1px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -117,20 +123,19 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section aria-labelledby="group">
 <h2 id="group">Group checkout</h2>
-<p>Pay several BEN JEMAA GROUPE services together, in one Pi payment.</p>
+<p>Everything you add to your cart in our divisions comes here, so you can pay it together in one Pi payment.</p>
 <div class="bform">
-<div class="gline"><div><b>The Authentic Taste</b><p class="note" id="g-tat">Your cart is empty.</p></div><a class="linkbtn" href="authentic-taste.html">Edit cart</a></div>
-<div class="gline"><div><b>Glo Wline Beauty</b><p class="note" id="g-gwb">Your cart is empty.</p></div><a class="linkbtn" href="beauty.html">Edit cart</a></div>
-<div class="gline"><div><b>Ben Jemaa Design</b><p class="note">Complete project file, $30 per m².</p></div>
-<div class="m2"><label for="g-m2">m²</label><input id="g-m2" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="0"></div></div>
+<div id="g-list"></div>
+<div id="g-empty" class="gempty"><p>Your cart is empty.</p><p class="note">Add products from our divisions and they will show here:</p><div class="glinks"><a href="authentic-taste.html">The Authentic Taste</a><a href="beauty.html">Glo Wline Beauty</a><a href="design.html">Ben Jemaa Design</a></div></div>
 <p class="note" id="g-gwbn" hidden>Glo Wline Beauty prices are confirmed with you, so beauty products are sent with your WhatsApp order and are not in the Pi total yet.</p>
-<p class="note">Explore with Friis and BricoGB join the group checkout once their prices are set.</p>
 <div id="g-tot" class="tot" aria-live="polite"></div>
+<div id="g-form" class="gform" hidden>
 <div><label for="g-n">Name</label><input id="g-n" required maxlength="80" autocomplete="name"></div>
 <div><label for="g-p">Phone</label><input id="g-p" type="tel" required maxlength="40" autocomplete="tel"></div>
 <div><label for="g-a">Address</label><input id="g-a" required maxlength="200" autocomplete="street-address"></div>
 <button type="button" id="g-pay">Pay with Pi</button>
 <button type="button" id="g-wa" class="wabtn">Order on WhatsApp</button>
+</div>
 <p class="fmsg" id="g-msg" role="status"></p>
 </div>
 </section>
@@ -227,21 +232,32 @@ fetch(API+"/nfp/merchant",{method:"POST",headers:{"Content-Type":"application/js
 .catch(function(err){m.textContent=err&&err.error==="too many"?"Too many requests. Please try again later.":err&&err.error==="bad wallet"?"This wallet address is not valid.":"Could not save right now. Please try again."})
 .then(function(){btn.disabled=false})});
 /* group checkout */
-function tatCart(){var c={};try{c=JSON.parse(localStorage.getItem("tat-cart")||"{}")||{}}catch(e){}var o={};Object.keys(c).forEach(function(k){if(TAT[k]&&c[k]>0)o[k]=c[k]});return o}
-function gwbCart(){var c={},n={};try{c=JSON.parse(localStorage.getItem("gwb-cart")||"{}")||{};n=JSON.parse(localStorage.getItem("gwb-names")||"{}")||{}}catch(e){}var o={};Object.keys(c).forEach(function(k){if(c[k]>0)o[k]={q:c[k],n:n[k]||k.replace(/-/g," ")}});return o}
-function items(){var o=tatCart(),m=parseInt($("g-m2").value,10);if(m>0)o["design-m2"]=Math.min(m,5000);return o}
+var DIVS=[{id:"tat",name:"The Authentic Taste",href:"authentic-taste.html",key:"tat-cart",priced:true},{id:"design",name:"Ben Jemaa Design",href:"design.html",key:"design-cart",priced:true},{id:"gwb",name:"Glo Wline Beauty",href:"beauty.html",key:"gwb-cart",priced:false}];
+function ls(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}}
+function divItems(d){var c=ls(d.key),n=d.id==="gwb"?ls("gwb-names"):{},o=[];Object.keys(c).forEach(function(k){var q=c[k];if(!(q>0))return;
+if(d.id==="tat"){if(TAT[k])o.push({k:k,q:q,n:TAT[k],u:"× "+q})}
+else if(d.id==="design"){if(k==="design-m2")o.push({k:k,q:Math.min(q,5000),n:"Complete project file",u:q+" m²"})}
+else o.push({k:k,q:q,n:n[k]||k.replace(/-/g," "),u:"× "+q})});return o}
+function items(){var o={};DIVS.forEach(function(d){if(d.priced)divItems(d).forEach(function(i){o[i.k]=i.q})});return o}
+function money(u){var x=r();return (x.tnd?(u*x.tnd).toFixed(3)+" TND · ":"")+"$"+u.toFixed(2)}
 function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
-function gRender(){var t=tatCart(),ks=Object.keys(t);
-$("g-tat").textContent=ks.length?ks.map(function(k){return TAT[k]+" × "+t[k]}).join(", "):"Your cart is empty.";var gw=gwbCart(),gk=Object.keys(gw);$("g-gwb").textContent=gk.length?gk.map(function(k){return gw[k].n+(gw[k].q>1?" × "+gw[k].q:"")}).join(", "):"Your cart is empty.";$("g-gwbn").hidden=!gk.length;
-var it=items(),k2=Object.keys(it),x=r(),h="";
+function gRender(){var h="",any=false,gwb=false;
+DIVS.forEach(function(d){var l=divItems(d);if(!l.length)return;any=true;if(!d.priced)gwb=true;
+h+='<div class="gdiv"><div class="gdh"><b>'+esc(d.name)+'</b><a class="linkbtn" href="'+d.href+'">Edit</a></div><ul class="gitems">';
+l.forEach(function(i){var pr="";if(d.priced&&USD&&USD[i.k]!=null){var u=USD[i.k]*i.q;pr=money(u)+(PI&&PI[i.k]!=null?" · "+(Math.round(PI[i.k]*i.q*100)/100)+" Pi":"")}else if(!d.priced)pr="Price on WhatsApp";
+h+='<li><div><span class="gin">'+esc(i.n)+'</span><span class="giq">'+esc(i.u)+(d.priced&&USD&&USD[i.k]!=null?" · $"+USD[i.k]+(i.k==="design-m2"?" per m²":" each"):"")+'</span>'+(pr?'<span class="gip">'+esc(pr)+'</span>':'')+'</div><button type="button" class="grm" data-div="'+d.id+'" data-k="'+esc(i.k)+'" aria-label="Remove '+esc(i.n)+'">×</button></li>'});
+h+='</ul></div>'});
+$("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;$("g-gwbn").hidden=!gwb;
+var it=items(),k2=Object.keys(it),x=r(),t="";
 if(k2.length&&USD){var u=k2.reduce(function(s,k){return s+USD[k]*it[k]},0),p=PI?k2.reduce(function(s,k){return s+PI[k]*it[k]},0):null;
-h+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" TND"):"";h+=cell("Dollar","$"+u.toFixed(2));h+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
-$("g-tot").innerHTML=h;calc()}
-$("g-m2").addEventListener("input",gRender);
+t+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" TND"):"";t+=cell("Dollar","$"+u.toFixed(2));t+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
+$("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;calc()}
+$("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".grm");if(!b)return;var d=DIVS.filter(function(v){return v.id===b.dataset.div})[0],c=ls(d.key);delete c[b.dataset.k];try{localStorage.setItem(d.key,JSON.stringify(c))}catch(e){}gRender()});
+window.addEventListener("storage",gRender);
 function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
-function label(k,q){return k==="design-m2"?"Design project file "+q+" m²":TAT[k]+" × "+q}
-$("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gw=gwbCart(),gk=Object.keys(gw);if(!ks.length&&!gk.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
-var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+ks.map(function(k){return "- "+label(k,it[k])}).concat(gk.map(function(k){return "- Glo Wline Beauty: "+gw[k].n+(gw[k].q>1?" × "+gw[k].q:"")})).join("\n")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
+function label(k,q){return k==="design-m2"?"Ben Jemaa Design: complete project file "+q+" m²":"The Authentic Taste: "+TAT[k]+" × "+q}
+$("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gl=divItems(DIVS[2]);if(!ks.length&&!gl.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
+var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+ks.map(function(k){return "- "+label(k,it[k])}).concat(gl.map(function(i){return "- Glo Wline Beauty: "+i.n+(i.q>1?" × "+i.q:"")})).join("\n")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
 var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t),w=window.open(url,"_blank");if(!w)location.href=url;$("g-msg").textContent="Your order is ready in WhatsApp. Tap send to confirm it."});
 function post(p,d){return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})}
 $("g-pay").addEventListener("click",async function(){var m=$("g-msg"),it=items(),ks=Object.keys(it);
@@ -254,7 +270,7 @@ try{await Pi.init({version:"2.0"});
 await Pi.authenticate(["username","payments"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});
 Pi.createPayment({amount:amount,memo:"Group order: "+ks.map(function(k){return label(k,it[k])}).join(", ").slice(0,120),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),name:d.name,phone:d.phone,address:d.address}},{
 onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
-onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart")}catch(e){}$("g-m2").value="";gRender();m.textContent="Payment received. Thank you! We will contact you."}else m.textContent="Payment sent. We are confirming it."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you."}else m.textContent="Payment sent. We are confirming it."})},
 onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
 catch(e){m.textContent="Could not start the payment."}});
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});

@@ -84,6 +84,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .galc{margin:6px 0 0;text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
+/* m2add */:root{--btnt:#0c2218}.m2row input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c2218;color:var(--ink)}.m2row input:focus{outline:2px solid var(--gold);outline-offset:1px}.m2row button{font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--gold);color:#0c2218;cursor:pointer}.m2add{margin-top:12px;text-align:left;display:grid;gap:6px}.m2add label{font-weight:600;font-size:.9rem}.m2row{display:flex;gap:8px}.m2row input{flex:1;min-width:0}.m2row button{flex:0 0 auto;padding:10px 14px}.m2msg{margin:0;font-size:.9rem;color:var(--gold);text-align:center}.m2msg .nfplink{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1078,8 +1079,13 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p>A restaurant in textured stone and cream: lit arched niches with wall lamps, round stone tables, dark wood chairs, organic stone mirrors, a see-through arched fireplace and a long onyx bar with lit arched shelves and a wine wall.</p>
 </section>
 </div>
-<div class="m2"><p class="m2k">Complete project file</p><p class="m2v"><b>$30</b> per m²</p><p class="m2c" id="m2c" hidden></p><p class="m2n">From 2D plans to 3D and every study you need to build.</p><a class="nfplink" href="nefzawapay.html#group">Order and pay in nefzawAPay</a></div>
+<div class="m2"><p class="m2k">Complete project file</p><p class="m2v"><b>$30</b> per m²</p><p class="m2c" id="m2c" hidden></p><p class="m2n">From 2D plans to 3D and every study you need to build.</p><div class="m2add"><label for="m2q">Your surface (m²)</label><div class="m2row"><input id="m2q" type="number" min="1" max="5000" step="1" inputmode="numeric" placeholder="120"><button type="button" id="m2b">Add to cart</button></div><p class="m2msg" id="m2msg" role="status"></p></div></div>
 <p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
+<script>(function(){var q=document.getElementById("m2q"),b=document.getElementById("m2b"),m=document.getElementById("m2msg");if(!q)return;
+function cur(){try{return(JSON.parse(localStorage.getItem("design-cart")||"{}")||{})["design-m2"]||0}catch(e){return 0}}
+function show(){var c=cur();m.innerHTML=c?'In your cart: '+c+' m² ✓ <a class="nfplink" href="nefzawapay.html#group">Checkout in nefzawAPay</a>':"";if(c&&!q.value)q.value=c}
+b.addEventListener("click",function(){var v=parseInt(q.value,10);if(!(v>0)){m.textContent="Enter your surface in m² first.";q.focus();return}v=Math.min(v,5000);try{localStorage.setItem("design-cart",JSON.stringify({"design-m2":v}))}catch(e){}b.textContent="Update cart";show()});
+show();if(cur())b.textContent="Update cart"})();</script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galt"><div class="galtop"><h3 id="galt"></h3><span class="galn" id="galn"></span><button type="button" class="galx" id="galx" aria-label="Close project">&times;</button></div><div class="galwrap"><div class="galtrack" id="galtr" tabindex="0"></div><button type="button" class="galb prev" id="galprev" aria-label="Previous photo">&#8249;</button><button type="button" class="galb next" id="galnext" aria-label="Next photo">&#8250;</button></div><div class="galdots" id="galdots" aria-hidden="true"></div><p class="galc" id="galc"></p><p class="galp" id="galp"></p></div>
