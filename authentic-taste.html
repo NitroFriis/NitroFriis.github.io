@@ -86,7 +86,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div></section>
 <section id="order">
 <h2>Order</h2>
-<p>Choose a size, tap <b>Add to cart</b>, then open your cart to order on WhatsApp, or pay with Pi in <a href="nefzawapay.html#group">nefzawAPay</a>.</p>
+<p>Choose a size, tap <b>Add to cart</b>, then open your cart to order and pay in <a href="nefzawapay.html#group">nefzawAPay</a>. For any question, contact us on WhatsApp.</p>
 <button type="button" class="opencart">Open my cart</button>
 </section>
 <button type="button" class="cartfab" id="cartfab" aria-haspopup="dialog">🛍 Cart <b id="cartn">0</b></button>
@@ -99,11 +99,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div id="checkout">
 <p id="ptot" aria-live="polite"></p>
 <form id="f">
-<div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
-<div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
-<div><label for="a">Address</label><input id="a" required autocomplete="street-address"></div>
-<a id="paylink" class="nfplink" href="nefzawapay.html#group">Pay with Pi in nefzawAPay</a>
-<button type="submit" id="wa" class="wabtn">Order on WhatsApp</button>
+<a id="paylink" class="nfplink" href="nefzawapay.html#group">Order and pay in nefzawAPay</a>
+<button type="submit" id="wa" class="wabtn">Contact us on WhatsApp</button>
 <p id="pmsg" class="dmsg" role="status"></p>
 </form>
 <button type="button" id="cartclear" class="linkbtn">Clear cart</button>
@@ -133,7 +130,7 @@ function cardPrices(){
   document.querySelectorAll(".prod").forEach(function(p){
     var on=p.querySelector(".sz.on"),pp=p.querySelector(".pp");if(!on||!pp)return;
     var k=on.getAttribute("data-pid"),r=rate(),u=USD[k],a=[];
-    if(r.tnd)a.push((u*r.tnd).toFixed(3)+" TND");a.push("$"+u.toFixed(2));if(PI)a.push(PI[k]+" Pi");
+    a.push("$"+u.toFixed(2));
     pp.textContent=a.join(" · ");
   });
 }
@@ -143,7 +140,7 @@ function render(){
   $("cartl").innerHTML=ks.map(function(k){return '<li><span class="n">'+esc(NAMES[k])+'</span><span class="x">× '+cart[k]+'</span><button type="button" class="rm" data-rm="'+k+'" aria-label="Remove '+esc(NAMES[k])+'">×</button></li>'}).join("");
   $("cartempty").hidden=n>0;$("checkout").hidden=n===0;
   var o=$("ptot"),r=rate(),u=usdTotal(),pt=piTotal(),h="";
-  if(n){h+=r.tnd?cell("Dinar",(u*r.tnd).toFixed(3)+" TND"):"";h+=r.eur?cell("Euro",(u*r.eur).toFixed(2)+" €"):"";h+=cell("Dollar","$"+u.toFixed(2));h+=pt!=null?cell("Pi",pt+" Pi","pi"):""}
+  if(n){h+=cell("Total","$"+u.toFixed(2))}
   o.innerHTML=h;o.style.gridTemplateColumns="repeat("+(o.children.length||1)+",1fr)";
   cardPrices();
 }
@@ -166,14 +163,13 @@ dlg.querySelector("[data-close]").addEventListener("click",function(){dlg.close(
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 $("cartl").addEventListener("click",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-rm");if(k){delete cart[k];save()}});
 $("cartclear").addEventListener("click",function(){cart={};save()});
-function details(){var n=$("n").value.trim(),p=$("p").value.trim(),a=$("a").value.trim();if(!n||!p||!a){$("pmsg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
 $("f").addEventListener("submit",function(e){
-  e.preventDefault();var d=details();if(!d||!count())return;
-  var r=rate(),u=usdTotal(),lines=keys().map(function(k){return "- "+NAMES[k]+" × "+cart[k]});
-  var t="Hello, I would like to order from The Authentic Taste (BEN JEMAA GROUPE):\n"+lines.join("\n")+"\nTotal: "+(r.tnd?(u*r.tnd).toFixed(3)+" TND / ":"")+"$"+u.toFixed(2)+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
+  e.preventDefault();if(!count())return;
+  var u=usdTotal(),lines=keys().map(function(k){return "- "+NAMES[k]+" × "+cart[k]});
+  var t="Hello The Authentic Taste (BEN JEMAA GROUPE), I have a question about these products:\n"+lines.join("\n")+"\nTotal: $"+u.toFixed(2);
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
   var w=window.open(url,"_blank");if(!w)location.href=url;
-  $("pmsg").textContent="Your order is ready in WhatsApp. Tap send to confirm it.";
+  $("pmsg").textContent="WhatsApp is open with your list. To order and pay, use nefzawAPay.";
 });
 function post(path,data){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
 fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){if(j&&j.pi){PI=j.pi;if(j.usd)USD=j.usd}render()}).catch(function(){});

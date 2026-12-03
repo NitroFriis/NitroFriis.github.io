@@ -91,6 +91,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
+/* gwbprice */.gp{margin:8px 0 0!important;color:var(--gold)!important;font-weight:600;font-size:.85rem!important;line-height:1.4}
+.ctot{display:grid;gap:6px;margin:0 0 12px}.ctot:empty{display:none}.ctot span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.ctot small{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.ctot b{font-size:.85rem;color:#fff}.ctot .pi{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -197,8 +199,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section id="order">
 <h2>Order</h2>
-<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart (top right) and tap <strong>Order on Instagram</strong>: your list is copied, just paste it in our chat with your city. We deliver across Tunisia.</p>
-<a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Order on Instagram</a>
+<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart (top right) and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, contact us on Instagram. We deliver across Tunisia.</p>
+<a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Contact us on Instagram</a>
 <a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
 </section>
 <p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
@@ -211,6 +213,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div class="dlgb">
 <h3 id="pvname"></h3>
 <p id="pvdesc"></p>
+<p id="pvprice" class="gp"></p>
 <button type="button" id="pvadd" class="addbtn">Add to cart</button>
 <p id="pvmsg" class="dmsg" role="status"></p>
 </div>
@@ -220,9 +223,10 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div class="dlgb">
 <h2 id="cartt">Your cart</h2>
 <ul id="cartl" class="cartl"></ul>
+<div id="carttot" class="ctot" aria-live="polite"></div>
 <p id="cartempty" class="soon">Your cart is empty. Tap a product to add it.</p>
-<button type="button" id="cartorder" class="addbtn">Order on Instagram</button>
 <a id="cartpi" class="addbtn nfplink" href="nefzawapay.html#group">Checkout in nefzawAPay</a>
+<button type="button" id="cartorder" class="addbtn">Contact us on Instagram</button>
 <p id="cartmsg" class="dmsg" role="status"></p>
 <textarea id="carttext" readonly hidden aria-label="Your order message"></textarea>
 <button type="button" id="cartclear" class="linkbtn">Clear cart</button>
@@ -230,6 +234,18 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </dialog>
 <script>(function(){
 var KEY="gwb-cart",IG="https://ig.me/m/glo_wlinebeauty",info={},cart={},cur=null;
+var PRICE={"givenchy-irresistible-set":152,"givenchy-l-interdit-set":155,"narciso-rodriguez-all-of-me-set":90,"narciso-rodriguez-for-her-set":117,"ysl-libre-eau-de-parfum":105,"elie-saab-le-parfum-set":100,"ysl-black-opium-over-red":184,"lancome-idole-nectar":171,"chanel-chance-eau-splendide":164,"lancome-la-nuit-tresor":172,"carolina-herrera-good-girl-legere":155,"nyx-buttermelt-highlighter":22,"huda-beauty-fauxfilter-concealer":41,"huda-beauty-fauxfilter-color-corrector-peach":41,"ysl-lash-clash-libre-set":54,"lancome-lash-idole-set":48,"nyx-fat-oil-lip-drip-kit":39,"lancome-flutter-extension-mascara":44,"kiko-milano-3d-hydra-lipgloss-trio":43,"ysl-make-me-blush":56,"giorgio-armani-luminous-silk-cheek-tint":58,"ysl-loveshine-plumping-lip-oil-gloss":50,"victoria-s-secret-flavor-faves-lip-gloss-set":40,"dior-forever-skin-perfect-foundation-stick":67,"charlotte-tilbury-airbrush-flawless-setting-spray":49,"too-faced-born-this-way-super-coverage-concealer":45,"nuxe-rose-a-l-infini-set":40,"dr-althea-345-relief-cream":37,"anua-niacinamide-10-txa-4-serum":36,"arencia-vitamin-c-booster-shot":21,"skin1004-centella-hyalu-cica-sun-serum":40,"abib-pdrn-retinal-eye-patch":34,"mary-may-tranexamic-acid-glutathione-eye-cream":26,"sol-de-janeiro-brazilian-crush-jet-set":44,"sol-de-janeiro-bom-dia-bright-jet-set":44,"sol-de-janeiro-delicia-drench-jet-set":44,"rituals-the-ritual-of-yozakura-set":26,"rituals-the-ritual-of-karma-gift-set":70,"rituals-the-ritual-of-sakura-set":32,"rituals-the-ritual-of-ayurveda-me-time-set":34,"aplb-glutathione-niacinamide-body-lotion":25,"rituals-foam-sensation-bestsellers-trio":46,"rituals-foam-sensation-sakura-trio":46,"rituals-foam-sensation-karma-trio":46,"rituals-foam-sensation-jing-trio":46,"mixa-creams":48,"kerastase-magic-night-duo":120,"kerastase-elixir-ultime-night-serum-duo":125,"revlon-one-step-style-booster":60,"kerastase-nutritive-8h-magic-night-serum":74,"fino-premium-touch-hair-mask":25,"pure-silk-sleep-bonnet":40,"kerastase-gloss-absolu-anti-frizz-glaze-milk":65,"kerastase-resistance-ciment-thermique":55,"kerastase-specifique-bain-divalent":43,"the-ordinary-multi-peptide-serum-for-hair-density":39,"k18-peptide-prep-detox-shampoo":55,"nizoral-shampoo":29},PI=null,API="https://benjemaa-pay-main.kratosfiras.workers.dev";
+function rate(){return window.piRate||{}}
+function piOf(id,q){q=q||1;if(PI&&PI["gwb-"+id]!=null)return Math.round(PI["gwb-"+id]*q*100)/100;var r=rate();return r.usd?Math.round(PRICE[id]*q/r.usd*100)/100:null}
+function priceTxt(u,p){return "$"+u.toFixed(2)}
+function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
+function prices(){document.querySelectorAll(".pcard").forEach(function(c){var id=c.dataset.id,g=c.querySelector(".gp");if(!g){g=document.createElement("p");g.className="gp";c.querySelector("div").appendChild(g)}g.textContent=PRICE[id]!=null?priceTxt(PRICE[id],piOf(id)):""});
+ if(cur&&PRICE[cur]!=null)$("pvprice").textContent=priceTxt(PRICE[cur],piOf(cur));
+ var u=0,p=0,ok=true;Object.keys(cart).forEach(function(k){u+=(PRICE[k]||0)*cart[k];var x=piOf(k,cart[k]);if(x==null)ok=false;else p+=x});
+ var h="";if(count()){h+=cell("Total","$"+u.toFixed(2))}
+ var t=$("carttot");t.innerHTML=h;t.style.gridTemplateColumns="repeat("+(t.children.length||1)+",1fr)"}
+fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.pi){PI=j.pi;if(j.usd)Object.keys(PRICE).forEach(function(k){if(j.usd["gwb-"+k]!=null)PRICE[k]=j.usd["gwb-"+k]})}prices()}).catch(function(){});
+window.addEventListener("pirate",prices);
 function $(i){return document.getElementById(i)}
 try{cart=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 document.querySelectorAll(".pcard").forEach(function(c){
@@ -249,13 +265,13 @@ function render(){
  Object.keys(cart).forEach(function(k){
   var li=document.createElement("li");
   li.innerHTML='<span class="n"></span><span class="x"></span><button type="button" class="rm">×</button>';
-  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n;li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
+  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n+(PRICE[k]!=null?" · $"+(PRICE[k]*cart[k]):"");li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
   li.querySelector(".rm").setAttribute("aria-label","Remove "+info[k].n);
   ul.appendChild(li);
  });
- $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;$("cartpi").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
+ $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;prices();$("cartpi").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
 }
-function show(id){cur=id;var p=info[id];$("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=p.d;$("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";pv.showModal();pv.scrollTop=0}
+function show(id){cur=id;var p=info[id];$("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=p.d;$("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";$("pvprice").textContent=PRICE[id]!=null?priceTxt(PRICE[id],piOf(id)):"";pv.showModal();pv.scrollTop=0}
 var prod=$("products");
 prod.addEventListener("click",function(e){var c=e.target.closest(".pcard");if(c)show(c.dataset.id)});
 prod.addEventListener("keydown",function(e){var c=e.target.closest(".pcard");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(c.dataset.id)}});
@@ -266,14 +282,14 @@ $("cartfab").onclick=openCart;
 $("cartl").addEventListener("click",function(e){var b=e.target.closest(".rm");if(!b)return;delete cart[b.closest("li").dataset.id];save()});
 $("cartclear").onclick=function(){cart={};save();$("cartmsg").textContent="Your cart is now empty."};
 $("cartorder").onclick=function(){
- var t="Hello Glo Wline Beauty, I would like to order:\n";
+ var t="Hello Glo Wline Beauty, I have a question about these products:\n";
  Object.keys(cart).forEach(function(k){t+="- "+(cart[k]>1?cart[k]+" x ":"")+info[k].n+"\n"});
- t+="\nMy city: ";
+ var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+="Total: $"+tu.toFixed(2)+"\n";
  var ta=$("carttext"),ok=false;ta.value=t;ta.hidden=false;ta.select();
  try{ok=document.execCommand("copy")}catch(e){}
  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}
  window.open(IG,"_blank","noopener");
- $("cartmsg").textContent="Your order is copied. Paste it in our Instagram chat, add your city and send.";
+ $("cartmsg").textContent="Your list is copied. Paste it in our Instagram chat. To order and pay, use nefzawAPay.";
 };
 document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
 [pv,cd].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
