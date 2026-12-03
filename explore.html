@@ -49,6 +49,19 @@ h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cart
 header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
 .back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* ewf */.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.ocard:last-child{grid-column:1/-1}
+.ocard .ic{width:34px;height:34px;color:var(--gold);display:block;margin:0 auto 6px;filter:drop-shadow(0 0 6px rgba(224,180,74,.6))}
+.ocard h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;margin:0 0 4px;color:var(--gold)}
+.ocard p{margin:0;font-size:.9rem;line-height:1.35}
+.tips{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.tips li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;line-height:1.45}
+.tips b{color:var(--gold)}
+.iglink{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;padding:14px;border-radius:10px;background:var(--btn);color:var(--btnt);font-weight:600;text-decoration:none;text-shadow:none}
+.iglink.wa{background:#25d366;color:#08200f}
+.iglink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.iglink svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -57,7 +70,35 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="EWF logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><circle cx="100" cy="62" r="11" fill="#e0b44a"/><path d="M100 42v-4M114 48l3-3M86 48l-3-3M120 62h4M80 62h-4" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M54 96Q77 76 100 94Q123 76 146 96" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">EWF</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">Explore with Friis</h1>
-<section><p>Tourism and services.</p><p class="soon">More details coming soon.</p></section>
+<p class="tag">Travels, lodging and adventures.</p>
+<section aria-labelledby="what">
+<h2 id="what">What we offer</h2>
+<div class="offer">
+<div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-6 12-3-5-5-2z"/><path d="M13 15l3-7"/></svg><h3>Travels</h3><p>Trips and tours planned around you, from a day out to a full journey.</p></div>
+<div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h3>Lodging</h3><p>Places to stay, chosen for comfort and a warm welcome.</p></div>
+<div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="3"/><path d="M2 19c4-5 7-5 10-2s6 3 10-1"/><path d="M2 22h20"/></svg><h3>Sahara adventure</h3><p>Dunes, desert camps, sunsets and starry nights in the Sahara.</p></div>
+<div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M6 20v-3M18 20v-3"/></svg><h3>Forest and mountains</h3><p>Hikes and outdoor adventures through forests and mountain trails.</p></div>
+<div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 4-3 8-8 11z"/></svg><h3>Nature events</h3><p>Outdoor gatherings and events to enjoy nature together.</p></div>
+</div>
+</section>
+<section aria-labelledby="tips">
+<h2 id="tips">Tourism advice across southern Tunisia</h2>
+<ul class="tips">
+<li><b>Best season:</b> October to April is the most comfortable time for the desert. Summer days are very hot.</li>
+<li><b>Desert nights are cold:</b> bring a warm layer, even when the day is hot.</li>
+<li><b>Sun and water:</b> wear a hat, sunglasses and sunscreen, and always carry water.</li>
+<li><b>Go with a guide:</b> never cross the dunes alone. A local guide knows the tracks and the weather.</li>
+<li><b>Dress and respect:</b> light, covering clothes protect you from sun and sand, and are respectful in villages.</li>
+<li><b>Cash:</b> keep some Tunisian dinars with you. Small villages and markets may not take cards.</li>
+<li><b>Protect your gear:</b> keep phones and cameras in a bag to keep sand out.</li>
+</ul>
+</section>
+<section aria-labelledby="contact">
+<h2 id="contact">Contact us</h2>
+<p>Plan your trip with us. Send us a message:</p>
+<a class="iglink wa" href="https://wa.me/21628334316" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.7 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>WhatsApp</a>
+<a class="iglink" href="https://www.instagram.com/nitro_fr11s/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+</section>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="pi-rate.js?v=3" defer></script>
