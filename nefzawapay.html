@@ -77,7 +77,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .grm{flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;background:none;border:1px solid var(--line);color:var(--ink);font-size:1rem}
 #g-list{display:grid;gap:10px}#g-list:empty{display:none}.gform{display:grid;gap:12px}.gform>div{display:grid;gap:6px}.gform[hidden],.gempty[hidden]{display:none}
 .gempty{text-align:center}.gempty p{margin:0 0 6px}.glinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.glinks a{border:1px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:.88rem}
-/* account */#a-out[hidden],#a-in[hidden],#g-ptsl[hidden],#g-off[hidden]{display:none!important}.ahi{margin:0 0 10px}.ah{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:1.3rem;margin:18px 0 6px}#a-in>button{width:100%}.ostep{display:flex;gap:4px;margin:8px 0 2px}.ostep span{flex:1;height:6px;border-radius:3px;background:var(--line)}.ostep span.on{background:var(--gold)}.osl{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85}.rc .new{color:var(--gold);font-weight:700}
+/* account */.gbtn{background:transparent!important;color:var(--gold)!important;border:1px solid var(--gold)!important}.gnote{margin-top:14px}#a-gnote[hidden],#a-shr[hidden],#g-cod[hidden],#a-out[hidden],#a-in[hidden],#g-ptsl[hidden],#g-off[hidden]{display:none!important}.ahi{margin:0 0 10px}.ah{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:1.3rem;margin:18px 0 6px}#a-in>button{width:100%}.ostep{display:flex;gap:4px;margin:8px 0 2px}.ostep span{flex:1;height:6px;border-radius:3px;background:var(--line)}.ostep span.on{background:var(--gold)}.osl{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85}.rc .new{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -94,14 +94,17 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section aria-labelledby="account">
 <h2 id="account">My account</h2>
-<div id="a-out" class="bform"><p class="note">Sign in with your Pi account to follow your orders, collect points, share your link and get notifications.</p><button type="button" id="a-login">Sign in with Pi</button><p class="fmsg" id="a-msg" role="status"></p></div>
+<div id="a-out" class="bform"><p class="note">Sign in with your Pi account to follow your orders, collect points, share your link and get notifications.</p><button type="button" id="a-login">Sign in with Pi</button><p class="note gnote">No Pi account? Continue as a guest: no sign-up, you get a guest code on this phone to follow your orders and pay on delivery.</p><button type="button" id="a-guest" class="gbtn">Continue as a guest</button><p class="fmsg" id="a-msg" role="status"></p></div>
 <div id="a-in" hidden>
 <p class="ahi">Hello <b id="a-user"></b> <button type="button" class="linkbtn" id="a-logout">Sign out</button></p>
 <div class="tot" id="a-pts"></div>
 <p class="note">You get 1 point for each dollar you pay. 100 points = $5 off your next order.</p>
+<p class="note" id="a-gnote" hidden>Your guest code is saved only on this phone. If you clear the app data, you lose it.</p>
+<div id="a-shr">
 <h3 class="ah">Share and earn</h3>
 <p class="note">When a friend makes a first order with your link, you both get 50 points.</p>
 <button type="button" id="a-share">Share my link</button>
+</div>
 <h3 class="ah">Notifications</h3>
 <ul id="a-notes" class="slist"></ul>
 <h3 class="ah">My orders</h3>
@@ -153,6 +156,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div><label for="g-p">Phone</label><input id="g-p" type="tel" required maxlength="40" autocomplete="tel"></div>
 <div><label for="g-a">Address</label><input id="g-a" required maxlength="200" autocomplete="street-address"></div>
 <button type="button" id="g-pay">Pay with Pi</button>
+<button type="button" id="g-cod" class="gbtn" hidden>Order · pay on delivery</button>
 <button type="button" id="g-wa" class="wabtn">Order on WhatsApp</button>
 </div>
 <p class="fmsg" id="g-msg" role="status"></p>
@@ -273,7 +277,7 @@ $("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;
 var it=items(),k2=Object.keys(it),x=r(),t="";
 if(k2.length&&USD){var u0=k2.reduce(function(s,k){return s+USD[k]*it[k]},0),p0=PI?k2.reduce(function(s,k){return s+PI[k]*it[k]},0):null,dc=disc(u0),f=u0>0?(u0-dc.off)/u0:1,u=u0-dc.off,p=p0!=null?Math.ceil(p0*f*100)/100:null;offNote(dc,u0);
 t+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" TND"):"";t+=x.eur?cell("Euro",(u*x.eur).toFixed(2)+" €"):"";t+=cell("Dollar","$"+u.toFixed(2));t+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
-$("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;calc()}
+$("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;$("g-cod").hidden=!k2.length||!!(window.bjg&&window.bjg.token());calc()}
 $("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".grm");if(!b)return;var d=DIVS.filter(function(v){return v.id===b.dataset.div})[0],c=ls(d.key);delete c[b.dataset.k];try{localStorage.setItem(d.key,JSON.stringify(c))}catch(e){}gRender()});
 window.addEventListener("storage",gRender);
 /* promo code and points */
@@ -287,13 +291,13 @@ $("g-pts").addEventListener("change",gRender);
 /* my account */
 var NM={"design-m2":"Ben Jemaa Design project file (m²)","bgb-match":"BricoGB match fee"};
 function iname(k){if(TAT[k])return TAT[k];if(NM[k])return NM[k];if(k.indexOf("gwb-")===0){var g=ls("gwb-names");return g[k.slice(4)]||k.slice(4).replace(/-/g," ")}return k}
-var STEPS=["paid","preparing","on the way","delivered"];
-function oCard(o){var st=o.status==="approved"?"waiting for payment":o.status,i=STEPS.indexOf(o.status),bar="";
- if(o.status!=="cancelled"){bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>Paid</span><span>Preparing</span><span>On the way</span><span>Delivered</span></div>'}
+var STEPS=["paid","preparing","on the way","delivered"],CSTEPS=["ordered","preparing","on the way","delivered"];
+function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
+ if(o.status!=="cancelled"){bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+(cash?"Ordered":"Paid")+'</span><span>Preparing</span><span>On the way</span><span>Delivered</span></div>'}
  var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return esc(iname(a[0]))+" × "+esc(a[1])}).join("<br>");
- return '<li class="rc"><h3>Order #'+esc(String(o.id).slice(-6))+' <span>'+esc(st)+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+esc(o.amountPi)+" Pi"+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+'</li>'}
-function accDraw(){var B=window.bjg;if(!B)return;var on=!!B.token();$("a-out").hidden=on;$("a-in").hidden=!on;if(!on){ACC=null;gRender();return}
- $("a-user").textContent="@"+B.user();B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;
+ return '<li class="rc"><h3>Order #'+esc(String(o.id).slice(-6))+' <span>'+esc(st)+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?"Pay on delivery":esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+'</li>'}
+function accDraw(){var B=window.bjg;if(!B)return;var on=B.signed(),gu=B.isGuest();$("a-out").hidden=on;$("a-in").hidden=!on;$("a-gnote").hidden=!gu;$("a-shr").hidden=gu;$("a-logout").textContent=gu?"Leave guest mode":"Sign out";if(!on){ACC=null;gRender();return}
+ $("a-user").textContent=gu?B.gname():"@"+B.user();B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;
   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(2),"pi");$("a-pts").style.gridTemplateColumns="1fr 1fr";
   var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
   $("a-notes").innerHTML=(j.notes||[]).length?j.notes.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="note">No notifications yet.</li>';
@@ -302,7 +306,8 @@ function accDraw(){var B=window.bjg;if(!B)return;var on=!!B.token();$("a-out").h
  .catch(function(e){$("a-msg").textContent=e&&e.error==="login"?"Please sign in again.":"Could not load your account.";if(e&&e.error==="login")accDraw()})}
 document.addEventListener("DOMContentLoaded",function(){var B=window.bjg;if(!B)return;
  $("a-login").addEventListener("click",function(){if(!window.Pi&&!/PiBrowser/i.test(navigator.userAgent)){$("a-msg").textContent="Open this app in Pi Browser to sign in with Pi.";return}$("a-msg").textContent="Signing in…";B.login().then(function(){$("a-msg").textContent="";accDraw()}).catch(function(){$("a-msg").textContent="Sign in did not work. Try again in Pi Browser."})});
- $("a-logout").addEventListener("click",function(){B.logout();accDraw()});
+ $("a-logout").addEventListener("click",function(){if(B.isGuest()){if(!confirm(B.t("Leave guest mode? Your orders will not show on this phone any more.")))return;B.leaveGuest()}else B.logout();accDraw()});
+ $("a-guest").addEventListener("click",function(){$("a-msg").textContent=B.t("Loading…");B.guest().then(function(){$("a-msg").textContent="";accDraw()}).catch(function(){$("a-msg").textContent=B.t("Could not start guest mode. Try again.")})});
  $("a-share").addEventListener("click",function(){B.share("Join me on BEN JEMAA GROUPE","index.html")});
  window.addEventListener("bjglogin",accDraw);accDraw()});
 function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
@@ -321,9 +326,14 @@ try{await Pi.init({version:"2.0"});
 var au=await Pi.authenticate(["username","payments","wallet_address"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});try{if(au&&au.accessToken){localStorage.setItem("bjg-tok",au.accessToken);localStorage.setItem("bjg-user",au.user&&au.user.username||"")}}catch(e){}
 Pi.createPayment({amount:amount,memo:("Group order: "+allLines().join(", ")).slice(0,140),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address,promo:PROMO.pct?PROMO.code:"",pts:dc0.pts,ref:(function(){try{return localStorage.getItem("bjg-ref")||""}catch(e){return""}})()}},{
 onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
-onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart");localStorage.removeItem("gwb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
 onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
 catch(e){m.textContent="Could not start the payment."}});
+$("g-cod").addEventListener("click",function(){var m=$("g-msg"),it=items(),ks=Object.keys(it),B=window.bjg,btn=this;if(!ks.length){m.textContent="Add something first.";return}if(!B)return;var d=det();if(!d)return;
+var u0=ks.reduce(function(s,k){return s+USD[k]*it[k]},0),dc=disc(u0);btn.disabled=true;m.textContent="Sending your order…";
+B.guest().then(function(){return B.api("/order",{method:"POST",body:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address,promo:PROMO.pct?PROMO.code:"",pts:dc.pts,ref:(function(){try{return localStorage.getItem("bjg-ref")||""}catch(e){return""}})()}})})
+.then(function(){try{["tat-cart","design-cart","bgb-cart","gwb-cart"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}gRender();m.textContent="Order received. You pay on delivery. We will call you.";setTimeout(accDraw,600)})
+.catch(function(e){m.textContent=e&&e.error==="blocked"?"This account is blocked. Contact us.":e&&e.error==="too many"?"Too many requests. Please try again later.":"Could not send the order. Try again."}).then(function(){btn.disabled=false})});
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});
 window.addEventListener("pirate",function(){gRender();if(pd.open)pdCalc()});
 gRender();loadShops();
@@ -335,7 +345,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="bjg.js?v=5" defer></script>
+<script src="bjg.js?v=6" defer></script>
 <script src="pi-rate.js?v=3" defer></script>
 </body>
 </html>

@@ -6,15 +6,37 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Admin · BEN JEMAA GROUPE</title>
 <style>
-:root{--bg:#0c2218;--card:#12301f;--ink:#fff;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Source Sans 3",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:16px 16px 60px}h1,h2{color:var(--gold);font-family:Georgia,serif}h1{font-size:1.8rem;margin:8px 0}h2{font-size:1.3rem;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+:root{--bg:#0c2218;--card:#12301f;--card2:#0f2a1b;--ink:#fff;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--red:#e8705f;--green:#5fd08a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Source Sans 3",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+h1{color:var(--gold);font-family:Georgia,serif;font-size:2rem;margin:8px 0}
+.sec{margin-top:34px;padding-top:6px}
+.sec>h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#1c4a30,#12301f);border:1px solid var(--line);color:var(--gold);font:700 1.55rem Georgia,serif;letter-spacing:.3px}
+.sec>h2 .c{margin-left:auto;font:600 .95rem system-ui,sans-serif;color:var(--ink);background:rgba(224,180,74,.18);border-radius:999px;padding:2px 12px}
+.sec>.sub{color:var(--mute);margin:6px 2px 10px;font-size:.93rem}
+h3.sm{color:var(--gold);font:700 1.1rem Georgia,serif;margin:18px 0 6px}
 input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0a1c14;color:#fff}
-button{font:600 .95rem system-ui,sans-serif;padding:10px 14px;border:0;border-radius:8px;background:var(--gold);color:#0c2218;cursor:pointer}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.row>button{flex:0 0 auto}
-.o{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.o h3{margin:0 0 4px;color:var(--gold);font-size:1.05rem}.o p{margin:2px 0;font-size:.92rem}.mut{color:var(--mute)}
-.msg{color:var(--gold);min-height:1.3em}.tag{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:0 8px;font-size:.8rem;margin-left:6px}
+button{font:600 .92rem system-ui,sans-serif;padding:9px 13px;border:0;border-radius:8px;background:var(--gold);color:#0c2218;cursor:pointer}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.row>button{flex:0 0 auto}
+.o{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.o h3{margin:0 0 4px;color:var(--gold);font-size:1.05rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.o p{margin:2px 0;font-size:.92rem;overflow-wrap:anywhere}.mut{color:var(--mute)}
+.o.blk{border-color:var(--red)}
+.msg{color:var(--gold);min-height:1.3em}.tag{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:0 8px;font-size:.78rem;font-family:system-ui,sans-serif;color:var(--gold)}
+.tag.cash{border-color:var(--green);color:var(--green)}.tag.red{border-color:var(--red);color:var(--red)}
 a{color:var(--gold)}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 .88rem system-ui,sans-serif;background:var(--card)}
+nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.kpi b{display:block;font:700 1.6rem Georgia,serif;color:var(--gold);margin-top:2px}
+.kpi span{display:block;color:var(--mute);font-size:.82rem}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts input{flex:1;min-width:90px;padding:7px 9px}.acts button{padding:7px 10px}
+.w{font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -25,57 +47,153 @@ a{color:var(--gold)}
 <div class="row"><input id="key" type="password" placeholder="Admin key" autocomplete="off" aria-label="Admin key"><button id="load">Open</button></div>
 <p class="msg" id="msg" role="status"></p>
 <div id="panel" hidden>
-<h2>Orders</h2>
-<div class="row"><select id="flt" aria-label="Show"><option value="">All orders</option><option value="approved">Waiting for payment</option><option>paid</option><option>preparing</option><option>on the way</option><option>delivered</option><option>cancelled</option></select><button id="reload">Refresh</button></div>
-<div id="orders"></div>
-<h2>Send news to everyone</h2>
-<p class="mut">Every signed-in customer sees it in their notifications.</p>
-<textarea id="news" maxlength="200" rows="2" placeholder="Example: New products in Glo Wline Beauty"></textarea>
-<div class="row" style="margin-top:8px"><input id="nlink" placeholder="Link (optional), example: beauty.html"><button id="nsend">Send</button></div>
-<h2>Promo codes</h2>
-<div class="row"><input id="pcode" placeholder="CODE" maxlength="20"><input id="ppct" type="number" min="0" max="50" placeholder="% off (0 = delete)"><input id="pdays" type="number" min="0" placeholder="Days (0 = no end)"><button id="padd">Save</button></div>
-<div id="promos"></div>
-<h2>Send Pi to a user</h2>
-<p class="mut">From the app wallet to someone who signed in to the app (refund, gift). At most <span id="pmax">1</span> Pi each time. On testnet this sends Test Pi.</p>
+<nav class="tabs" aria-label="Sections">
+<a href="#s-dash">Dashboard</a><a href="#s-orders">Orders</a><a href="#s-users">Pi accounts</a><a href="#s-guests">Guests</a><a href="#s-pay">Send Pi</a><a href="#s-bgb">BricoGB &amp; shops</a><a href="#s-rev">Reviews</a><a href="#s-news">News &amp; promos</a>
+</nav>
+
+<section class="sec" id="s-dash"><h2>Dashboard <button class="ghost" id="reload" style="margin-left:auto">Refresh all</button></h2>
+<div class="kpis" id="kpis"></div></section>
+
+<section class="sec" id="s-orders"><h2>Orders <span class="c" id="c-orders">0</span></h2>
+<p class="sub">Pi orders and cash on delivery orders. Change the status and the client gets a notification. For cash orders, choose "delivered" (or "paid") when you get the money: the client then gets the points.</p>
+<div class="row"><select id="flt" aria-label="Show"><option value="">All orders</option><option value="todo">To do (not delivered)</option><option value="cash">Cash on delivery</option><option value="approved">Waiting for Pi payment</option><option>ordered</option><option>paid</option><option>preparing</option><option>on the way</option><option>delivered</option><option>cancelled</option></select><input id="oq" placeholder="Search name, phone, order #" aria-label="Search orders"></div>
+<div id="orders"></div></section>
+
+<section class="sec" id="s-users"><h2>Pi accounts <span class="c" id="c-users">0</span></h2>
+<p class="sub">Everyone who signed in with Pi: username, wallet connected to the app, points and orders. Wallets show after the user signs in again (Pi asks them to share it).</p>
+<input id="uq" placeholder="Search @username or wallet" aria-label="Search Pi accounts">
+<div id="users"></div></section>
+
+<section class="sec" id="s-guests"><h2>Guests <span class="c" id="c-guests">0</span></h2>
+<p class="sub">People without a Pi account. They get a guest code on their phone and pay cash on delivery. Name and phone come from their last order.</p>
+<input id="gq" placeholder="Search name, phone or code" aria-label="Search guests">
+<div id="guests"></div></section>
+
+<section class="sec" id="s-pay"><h2>Send Pi to a user</h2>
+<p class="sub">From the app wallet to someone who signed in with Pi (refund, gift). At most <span id="pmax">1</span> Pi each time. On testnet this sends Test Pi.</p>
 <p class="msg" id="pseed" hidden>PI_WALLET_SEED is not set in Cloudflare yet. Add it to the worker first.</p>
 <div class="row"><input id="puser" placeholder="@username" maxlength="40" autocomplete="off"><input id="pamt" type="number" min="0.01" max="1" step="0.01" placeholder="Pi, example 0.1"></div>
 <div class="row" style="margin-top:8px"><input id="pmemo" maxlength="60" placeholder="Reason, example: Refund order #A2B3C4"><button id="psend">Send Pi</button></div>
-<div id="payouts"></div>
+<div id="payouts"></div></section>
+
+<section class="sec" id="s-bgb"><h2>BricoGB &amp; shops</h2>
+<p class="sub">Workers, service requests and nefzawAPay shops, with their private phone numbers. Delete fake or old entries.</p>
+<h3 class="sm">BricoGB workers <span class="tag" id="c-bw">0</span></h3><div id="bw"></div>
+<h3 class="sm">BricoGB requests <span class="tag" id="c-bj">0</span></h3><div id="bj"></div>
+<h3 class="sm">nefzawAPay shops <span class="tag" id="c-sh">0</span></h3><div id="sh"></div></section>
+
+<section class="sec" id="s-rev"><h2>Reviews <span class="c" id="c-rev">0</span></h2>
+<p class="sub">All reviews on products and BricoGB workers. Delete the bad ones.</p>
+<div id="revs"></div></section>
+
+<section class="sec" id="s-news"><h2>News &amp; promos</h2>
+<h3 class="sm">Send news to everyone</h3>
+<p class="sub">Every signed-in customer and guest sees it in their notifications.</p>
+<textarea id="news" maxlength="200" rows="2" placeholder="Example: New products in Glo Wline Beauty"></textarea>
+<div class="row" style="margin-top:8px"><input id="nlink" placeholder="Link (optional), example: beauty.html"><button id="nsend">Send</button></div>
+<h3 class="sm">Promo codes</h3>
+<div class="row"><input id="pcode" placeholder="CODE" maxlength="20"><input id="ppct" type="number" min="0" max="50" placeholder="% off (0 = delete)"><input id="pdays" type="number" min="0" placeholder="Days (0 = no end)"><button id="padd">Save</button></div>
+<div id="promos"></div></section>
 </div>
 </main>
 <script>
 (function(){
 var API=(location.hostname.indexOf("benjemaa-staging")>=0?"https://benjemaa-pay.kratosfiras.workers.dev":"https://benjemaa-pay-main.kratosfiras.workers.dev"),KEY="";
-var ST=["paid","preparing","on the way","delivered","cancelled"],ALL=[];
+var ST=["ordered","paid","preparing","on the way","delivered","cancelled"],ORD=[],USERS=[],GUESTS=[],BGB={workers:[],jobs:[],merchants:[]},REVS=[],PAYS=[];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function msg(t){$("msg").textContent=t}
+function dt(s){return esc(String(s||"").slice(0,16).replace("T"," "))}
+function short(w){w=String(w||"");return w.length>14?w.slice(0,6)+"…"+w.slice(-6):w}
+function get(p){return fetch(API+p+(p.indexOf("?")>0?"&":"?")+"key="+encodeURIComponent(KEY)).then(function(r){if(r.status===403)throw{error:"forbidden"};return r.json()})}
 function post(p,b){b.key=KEY;return fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
-function draw(){var f=$("flt").value,l=ALL.filter(function(o){return !f||o.status===f});
- $("orders").innerHTML=l.length?l.map(function(o){var it=(o.items||[]).map(function(x){return esc(x[0])+" × "+esc(x[1])}).join(", ");
-  return '<div class="o" data-id="'+esc(o.paymentId)+'"><h3>#'+esc(String(o.paymentId).slice(-6))+'<span class="tag">'+esc(o.status==="approved"?"waiting for payment":o.status)+'</span></h3>'
-  +'<p>'+it+'</p><p>'+esc(o.name)+' · '+esc(o.phone)+' · '+esc(o.address)+'</p>'
-  +'<p class="mut">'+esc(String(o.created).slice(0,16).replace("T"," "))+' · $'+esc(o.usd)+(o.off?' (−$'+esc(o.off)+(o.promo?' '+esc(o.promo):'')+(o.usePts?' '+esc(o.usePts)+' pts':'')+')':'')+' · '+esc(o.amountPi)+' Pi'+(o.refs?' · BricoGB '+esc(o.refs):'')+'</p>'
+function has(o,q){return !q||JSON.stringify(o).toLowerCase().indexOf(q.toLowerCase())>=0}
+function uname(id){if(!id)return"";if(String(id).indexOf("g-")===0){var g=GUESTS.filter(function(x){return "g-"+x.gid===id})[0];return "Guest #"+String(id).slice(-4)+(g&&g.name?" ("+g.name+")":"")}var u=USERS.filter(function(x){return x.uid===id})[0];return u?"@"+u.u:""}
+var DAY=864e5,now=Date.now();
+function since(s,d){return s&&now-new Date(s).getTime()<d*DAY}
+/* dashboard */
+function kpi(l,v,s){return '<div class="kpi"><small>'+l+'</small><b>'+v+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'}
+function dash(){now=Date.now();var paid=ORD.filter(function(o){return o.status!=="approved"&&o.status!=="cancelled"&&(o.pay!=="cash"||o.counted)});
+ var rev=function(l){return l.reduce(function(s,o){return s+(Number(o.usd)||0)-(Number(o.off)||0)},0)},pi=function(l){return l.reduce(function(s,o){return s+(o.pay==="cash"?0:Number(o.amountPi)||0)},0)};
+ var todo=ORD.filter(function(o){return ["ordered","paid","preparing","on the way"].indexOf(o.status)>=0}),cash=ORD.filter(function(o){return o.pay==="cash"&&!o.counted&&o.status!=="cancelled"});
+ var avg=REVS.length?(REVS.reduce(function(s,r){return s+(r.s||0)},0)/REVS.length).toFixed(1):"–";
+ $("kpis").innerHTML=kpi("Orders today",ORD.filter(function(o){return since(o.created,1)}).length,ORD.filter(function(o){return since(o.created,7)}).length+" in 7 days")
+ +kpi("To do",todo.length,"not delivered yet")
+ +kpi("Sales","$"+rev(paid).toFixed(2),"$"+rev(paid.filter(function(o){return since(o.paid||o.created,7)})).toFixed(2)+" in 7 days")
+ +kpi("Pi received",(Math.round(pi(paid)*100)/100)+" Pi",paid.filter(function(o){return o.pay!=="cash"}).length+" Pi orders")
+ +kpi("Cash to collect","$"+rev(cash).toFixed(2),cash.length+" cash orders")
+ +kpi("Pi accounts",USERS.length,USERS.filter(function(u){return since(u.last,7)}).length+" active in 7 days")
+ +kpi("Wallets connected",USERS.filter(function(u){return u.w}).length,"of "+USERS.length+" Pi accounts")
+ +kpi("Guests",GUESTS.length,GUESTS.filter(function(g){return since(g.first,7)}).length+" new in 7 days")
+ +kpi("BricoGB",BGB.workers.length+" / "+BGB.jobs.length,"workers / requests")
+ +kpi("Shops",BGB.merchants.length,"on nefzawAPay")
+ +kpi("Reviews",REVS.length,"average "+avg+" ★")
+ +kpi("Pi sent",PAYS.filter(function(p){return p.st==="completed"}).reduce(function(s,p){return s+(Number(p.amt)||0)},0).toFixed(2)+" Pi",PAYS.filter(function(p){return p.st==="completed"}).length+" payouts")}
+/* orders */
+function drawOrders(){var f=$("flt").value,q=$("oq").value.trim(),l=ORD.filter(function(o){return (!f||(f==="todo"?["ordered","paid","preparing","on the way"].indexOf(o.status)>=0:f==="cash"?o.pay==="cash":o.status===f))&&has([o.paymentId,o.name,o.phone,o.address,o.who],q)});
+ $("c-orders").textContent=ORD.length;
+ $("orders").innerHTML=l.length?l.map(function(o){var it=(o.items||[]).map(function(x){return esc(x[0])+" × "+esc(x[1])}).join(", "),cash=o.pay==="cash";
+  return '<div class="o" data-id="'+esc(o.paymentId)+'"><h3>#'+esc(String(o.paymentId).slice(-6))+'<span class="tag">'+esc(o.status==="approved"?"waiting for payment":o.status)+'</span>'+(cash?'<span class="tag cash">cash on delivery</span>':'<span class="tag">Pi</span>')+'<span class="mut" style="font-size:.85rem">'+esc(o.who||uname(o.piUser))+'</span></h3>'
+  +'<p>'+it+'</p><p>'+esc(o.name)+' · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a> · '+esc(o.address)+'</p>'
+  +'<p class="mut">'+dt(o.created)+' · $'+esc(o.usd)+(o.off?' (−$'+esc(o.off)+(o.promo?' '+esc(o.promo):'')+(o.usePts?' '+esc(o.usePts)+' pts':'')+')':'')+' · '+(cash?'to collect $'+((Number(o.usd)||0)-(Number(o.off)||0)).toFixed(2)+(o.counted?' (collected)':''):esc(o.amountPi)+' Pi')+(o.refs?' · BricoGB '+esc(o.refs):'')+'</p>'
   +'<div class="row" style="margin-top:6px"><select aria-label="New status">'+ST.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select><input placeholder="Message to the client (optional)" maxlength="200" value="'+esc(o.msg||"")+'"><button class="save">Save</button></div></div>'}).join(""):'<p class="mut">No orders.</p>'}
-function load(){msg("Loading…");fetch(API+"/orders?key="+encodeURIComponent(KEY)).then(function(r){if(r.status===403)throw{error:"forbidden"};return r.json()}).then(function(l){ALL=l;$("panel").hidden=false;msg(l.length+" orders");draw();promos();payouts()}).catch(function(e){msg(e&&e.error==="forbidden"?"Wrong admin key.":"Could not load.")})}
-function promos(){fetch(API+"/admin/promos?key="+encodeURIComponent(KEY)).then(function(r){return r.json()}).then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,10)):"No end date")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
-function payouts(){fetch(API+"/admin/payouts?key="+encodeURIComponent(KEY)).then(function(r){return r.json()}).then(function(j){$("pseed").hidden=!!j.seed;if(j.max)$("pmax").textContent=j.max;
- $("payouts").innerHTML=(j.payouts||[]).map(function(p){var bad=p.st==="failed"||p.st==="created"||p.st==="submitted"||p.st==="sent";
-  return '<div class="o" data-id="'+esc(p.id)+'"><h3>@'+esc(p.u)+' · '+esc(p.amt)+' Pi<span class="tag">'+esc(p.st)+'</span></h3><p>'+esc(p.memo)+'</p><p class="mut">'+esc(String(p.t).slice(0,16).replace("T"," "))+(p.tx?' · tx '+esc(String(p.tx).slice(0,12))+'…':'')+(p.err?' · '+esc(p.err):'')+'</p>'
-  +(bad?'<div class="row" style="margin-top:6px"><button class="pretry">Try again</button><button class="pcancel">Cancel</button></div>':'')+'</div>'}).join("")||'<p class="mut">No payouts yet.</p>'})}
-$("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if(!u||!a)return msg("Write the @username and the amount.");
- if(!confirm("Send "+a+" Pi to "+(u[0]==="@"?u:"@"+u)+"?"))return;$("psend").disabled=true;msg("Sending Pi…");
- post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){msg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){msg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;payouts()})};
-$("payouts").addEventListener("click",function(e){var c=e.target.closest(".o");if(!c)return;
- if(e.target.classList.contains("pretry")){msg("Checking…");post("/admin/payout-retry",{}).then(function(){msg("Checked.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(payouts)}
- if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){msg("Cancelled.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(payouts)}});
-$("load").onclick=function(){KEY=$("key").value.trim();if(KEY)load()};
+/* accounts */
+function acts(id,guest,blocked,u){return '<div class="acts" data-id="'+esc(id)+'" data-u="'+esc(u||"")+'"><input type="number" placeholder="± points" class="pv"><button class="ghost" data-a="points">Points</button><input placeholder="Message" maxlength="200" class="nv"><button class="ghost" data-a="note">Notify</button>'
+ +(guest?'':'<button class="ghost" data-a="pay">Send Pi</button>')+'<button class="'+(blocked?'':'danger')+'" data-a="'+(blocked?'unblock':'block')+'">'+(blocked?'Unblock':'Block')+'</button>'+(guest?'<button class="danger" data-a="delete">Delete</button>':'')+'</div>'}
+function drawUsers(){var q=$("uq").value.trim(),l=USERS.filter(function(u){return has([u.u,u.w],q)});$("c-users").textContent=USERS.length;
+ $("users").innerHTML=l.length?l.map(function(u){return '<div class="o'+(u.blocked?' blk':'')+'"><h3>@'+esc(u.u||"?")+(u.blocked?'<span class="tag red">blocked</span>':'')+(u.w?'<span class="tag cash">wallet connected</span>':'')+'</h3>'
+  +'<p>'+(u.w?'Wallet <span class="w" title="'+esc(u.w)+'">'+esc(short(u.w))+'</span> <button class="ghost cw" data-w="'+esc(u.w)+'" style="padding:2px 8px">Copy</button>':'<span class="mut">No wallet shared yet</span>')+'</p>'
+  +'<p class="mut">'+esc(u.points)+' points · '+esc(u.orders)+' orders · first '+esc(u.first||"before the list")+' · last '+esc(u.last||"–")+'</p>'+acts(u.uid,false,u.blocked,u.u)+'</div>'}).join(""):'<p class="mut">No Pi accounts yet.</p>'}
+function drawGuests(){var q=$("gq").value.trim(),l=GUESTS.filter(function(g){return has([g.gid,g.name,g.phone],q)});$("c-guests").textContent=GUESTS.length;
+ $("guests").innerHTML=l.length?l.map(function(g){return '<div class="o'+(g.blocked?' blk':'')+'"><h3>Guest #'+esc(String(g.gid).slice(-4))+(g.blocked?'<span class="tag red">blocked</span>':'')+'<span class="mut w">'+esc(g.gid)+'</span></h3>'
+  +'<p>'+(g.name?esc(g.name)+' · <a href="tel:'+esc(g.phone)+'">'+esc(g.phone)+'</a>':'<span class="mut">No order yet</span>')+'</p>'
+  +'<p class="mut">'+esc(g.points)+' points · '+esc(g.orders)+' orders · first '+esc(g.first)+' · last '+esc(g.last)+'</p>'+acts("g-"+g.gid,true,g.blocked)+'</div>'}).join(""):'<p class="mut">No guests yet.</p>'}
+function onActs(e){var b=e.target.closest("button[data-a]");if(!b)return;var box=b.closest(".acts"),id=box.dataset.id,a=b.dataset.a,v="";
+ if(a==="pay"){$("puser").value="@"+box.dataset.u;location.hash="s-pay";$("pamt").focus();return}
+ if(a==="points"){v=box.querySelector(".pv").value;if(!Number(v))return msg("Write a number of points, example 20 or -20.")}
+ if(a==="note"){v=box.querySelector(".nv").value.trim();if(!v)return msg("Write the message first.")}
+ if(a==="block"&&!confirm("Block this account? They cannot order or sign in."))return;
+ if(a==="delete"&&!confirm("Delete this guest? Their points and notifications are removed. Their orders stay in Orders."))return;
+ b.disabled=true;post("/admin/user",{id:id,action:a,value:v,u:box.dataset.u}).then(function(j){msg(a==="points"?"Points saved: now "+j.points+".":a==="note"?"Message sent ✓":a==="delete"?"Guest deleted.":j.blocked?"Account blocked.":"Account unblocked.");return a==="note"?null:loadAccounts()}).catch(function(x){msg("Error: "+(x&&x.error||"could not save"));b.disabled=false})}
+/* payouts */
+function drawPayouts(j){$("pseed").hidden=!!j.seed;if(j.max)$("pmax").textContent=j.max;PAYS=j.payouts||[];
+ $("payouts").innerHTML=PAYS.map(function(p){var bad=p.st==="failed"||p.st==="created"||p.st==="submitted"||p.st==="sent";
+  return '<div class="o" data-id="'+esc(p.id)+'"><h3>@'+esc(p.u)+' · '+esc(p.amt)+' Pi<span class="tag'+(p.st==="completed"?' cash':bad?' red':'')+'">'+esc(p.st)+'</span></h3><p>'+esc(p.memo)+'</p><p class="mut">'+dt(p.t)+(p.tx?' · tx '+esc(String(p.tx).slice(0,12))+'…':'')+(p.err?' · '+esc(p.err):'')+'</p>'
+  +(bad?'<div class="row" style="margin-top:6px"><button class="pretry">Try again</button><button class="danger pcancel">Cancel</button></div>':'')+'</div>'}).join("")||'<p class="mut">No payouts yet.</p>'}
+/* BricoGB, shops, reviews */
+function del(k,label){return '<button class="danger dl" data-k="'+esc(k)+'" data-l="'+esc(label)+'" style="padding:5px 10px">Delete</button>'}
+function drawBgb(){$("c-bw").textContent=BGB.workers.length;$("c-bj").textContent=BGB.jobs.length;$("c-sh").textContent=BGB.merchants.length;
+ $("bw").innerHTML=BGB.workers.map(function(w){return '<div class="o"><h3>'+esc(w.fullName||w.name)+'<span class="tag">'+esc(w.id)+'</span></h3><p>'+esc((w.services||[]).join(", "))+(w.other?" ("+esc(w.other)+")":"")+' · '+esc(w.area)+(w.exp?' · '+esc(w.exp):'')+'</p><p class="mut"><a href="tel:'+esc(w.phone)+'">'+esc(w.phone)+'</a> · '+dt(w.created)+'</p><div class="acts">'+del("bgbw:"+w.id,"worker "+(w.fullName||w.name))+'</div></div>'}).join("")||'<p class="mut">None.</p>';
+ $("bj").innerHTML=BGB.jobs.map(function(j){return '<div class="o"><h3>'+esc(j.service)+'<span class="tag">'+esc(j.id)+'</span></h3><p>'+esc(j.job)+' · '+esc(j.area)+'</p><p class="mut">'+esc(j.name)+' · <a href="tel:'+esc(j.phone)+'">'+esc(j.phone)+'</a> · '+dt(j.created)+'</p><div class="acts">'+del("bgbj:"+j.id,"request "+j.id)+'</div></div>'}).join("")||'<p class="mut">None.</p>';
+ $("sh").innerHTML=BGB.merchants.map(function(m){return '<div class="o"><h3>'+esc(m.shop)+'<span class="tag">'+esc(m.cat)+'</span></h3><p>'+esc(m.about)+' · '+esc(m.area)+'</p><p class="mut">'+esc(m.owner)+' · <a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a> · <span class="w">'+esc(short(m.wallet))+'</span> · '+dt(m.created)+'</p><div class="acts">'+del("nfpm:"+m.id,"shop "+m.shop)+'</div></div>'}).join("")||'<p class="mut">None.</p>'}
+function stars(n){return "★★★★★".slice(0,n)+'<span style="opacity:.3">'+"★★★★★".slice(n)+'</span>'}
+function drawRevs(){$("c-rev").textContent=REVS.length;
+ $("revs").innerHTML=REVS.map(function(r){return '<div class="o"><h3><span style="color:var(--gold)">'+stars(r.s||0)+'</span> '+esc(r.item)+'</h3><p>'+(r.x?esc(r.x):'<span class="mut">No text</span>')+'</p><p class="mut">'+esc(/^Guest /.test(r.u)?r.u:"@"+r.u)+' · '+dt(r.t)+'</p><div class="acts">'+del(r.key,"this review")+'</div></div>'}).join("")||'<p class="mut">No reviews yet.</p>'}
+function promos(){return get("/admin/promos").then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,10)):"No end date")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
+/* loading */
+function loadAccounts(){return Promise.all([get("/admin/users"),get("/admin/guests")]).then(function(a){USERS=a[0].users||[];GUESTS=a[1].guests||[];drawUsers();drawGuests();drawOrders();dash()})}
+function loadAll(){msg("Loading…");now=Date.now();
+ get("/orders").then(function(l){ORD=l;$("panel").hidden=false;drawOrders();
+  return Promise.all([loadAccounts(),get("/admin/payouts").then(drawPayouts),get("/bgb/all").then(function(j){BGB={workers:j.workers||[],jobs:j.jobs||[],merchants:j.merchants||[]};drawBgb()}),get("/admin/reviews").then(function(j){REVS=j.reviews||[];drawRevs()}),promos()])})
+ .then(function(){dash();msg("Up to date · "+new Date().toLocaleTimeString().slice(0,5))})
+ .catch(function(e){msg(e&&e.error==="forbidden"?"Wrong admin key.":"Could not load everything. Is the worker updated?");dash()})}
+$("load").onclick=function(){KEY=$("key").value.trim();if(KEY)loadAll()};
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("load").click()});
-$("reload").onclick=load;$("flt").onchange=draw;
+$("reload").onclick=loadAll;$("flt").onchange=drawOrders;$("oq").oninput=drawOrders;$("uq").oninput=drawUsers;$("gq").oninput=drawGuests;
 $("orders").addEventListener("click",function(e){if(!e.target.classList.contains("save"))return;var c=e.target.closest(".o"),id=c.dataset.id;
- e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ALL=ALL.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");draw()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
+ e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
+$("users").addEventListener("click",function(e){var c=e.target.closest(".cw");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.w).then(function(){msg("Wallet copied.")});return}onActs(e)});
+$("guests").addEventListener("click",onActs);
+document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;
+ post("/admin/delete",{k:b.dataset.k}).then(function(){msg("Deleted.");var k=b.dataset.k;BGB.workers=BGB.workers.filter(function(x){return "bgbw:"+x.id!==k});BGB.jobs=BGB.jobs.filter(function(x){return "bgbj:"+x.id!==k});BGB.merchants=BGB.merchants.filter(function(x){return "nfpm:"+x.id!==k});REVS=REVS.filter(function(x){return x.key!==k});drawBgb();drawRevs();dash()}).catch(function(x){msg("Error: "+(x&&x.error||""));b.disabled=false})});
 $("nsend").onclick=function(){var t=$("news").value.trim();if(!t)return;post("/admin/news",{text:t,link:$("nlink").value.trim()}).then(function(){$("news").value="";msg("News sent ✓")}).catch(function(){msg("Could not send.")})};
 $("padd").onclick=function(){post("/admin/promo",{code:$("pcode").value,pct:$("ppct").value,days:$("pdays").value}).then(function(j){msg(j.deleted?"Code deleted.":"Code "+j.promo.code+" saved ✓");promos()}).catch(function(e){msg(e&&e.error==="bad code"?"The code must be 3 to 20 letters or numbers.":"Could not save.")})};
+$("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if(!u||!a)return msg("Write the @username and the amount.");
+ if(!confirm("Send "+a+" Pi to "+(u[0]==="@"?u:"@"+u)+"?"))return;$("psend").disabled=true;msg("Sending Pi…");
+ post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){msg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){msg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;get("/admin/payouts").then(function(j){drawPayouts(j);dash()})})};
+$("payouts").addEventListener("click",function(e){var c=e.target.closest(".o");if(!c)return;var again=function(){get("/admin/payouts").then(function(j){drawPayouts(j);dash()})};
+ if(e.target.classList.contains("pretry")){msg("Checking…");post("/admin/payout-retry",{}).then(function(){msg("Checked.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(again)}
+ if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){msg("Cancelled.")}).catch(function(x){msg("Error: "+(x&&x.error||""))}).then(again)}});
 })();
 </script>
 </body>
