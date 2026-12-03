@@ -76,6 +76,12 @@ button:disabled{opacity:.6}
 .iglink{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 0;padding:11px;border-radius:10px;background:var(--btn);color:var(--btnt);font-weight:600;text-decoration:none;text-shadow:none}
 .iglink.wa{background:#25d366;color:#08200f}
 .iglink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* fdlg */.plus{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;font-size:1.05rem}
+.plus span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btnt);color:var(--gold);font-size:1.4rem;line-height:1;font-weight:700}
+.dlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(94vw,520px);max-height:92vh;overflow:auto}.dlg::backdrop{background:rgba(0,0,0,.72)}
+.dlgb{padding:16px 16px 20px;display:grid;gap:10px}.dlgb h2{margin:0 40px 0 0}
+.dlgx{position:sticky;float:right;top:8px;margin:8px 8px 0 0;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.92);color:var(--gold);border:1px solid var(--gold);font-size:1.3rem;line-height:1;z-index:2}
+.fdlg .bform{margin-top:0;border:0;padding:0;background:none}
 </style>
 </head>
 <body>
@@ -96,6 +102,11 @@ button:disabled{opacity:.6}
 </section>
 <section aria-labelledby="need">
 <h2 id="need">Need a service?</h2>
+<p>Tell us what you need and see the workers available near you.</p>
+<button type="button" class="plus" data-open="cform-dlg" aria-haspopup="dialog"><span aria-hidden="true">+</span> Request a service</button>
+<dialog id="cform-dlg" class="dlg fdlg" aria-labelledby="cform-t">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<div class="dlgb"><h2 id="cform-t">Need a service?</h2>
 <form id="cform" class="bform">
 <div><label for="c-svc">Service</label><select id="c-svc" required><option value="">Choose a service</option>
 <option>Plumbing</option>
@@ -119,10 +130,15 @@ button:disabled{opacity:.6}
 <p class="fmsg" id="cmsg" role="status"></p>
 </form>
 <div id="cres" class="res" aria-live="polite"></div>
+</div></dialog>
 </section>
 <section aria-labelledby="join">
 <h2 id="join">Worker registration</h2>
 <p>Are you a skilled worker? Register and see the jobs available near you.</p>
+<button type="button" class="plus" data-open="wform-dlg" aria-haspopup="dialog"><span aria-hidden="true">+</span> Register as a worker</button>
+<dialog id="wform-dlg" class="dlg fdlg" aria-labelledby="wform-t">
+<button type="button" class="dlgx" data-close aria-label="Close">×</button>
+<div class="dlgb"><h2 id="wform-t">Worker registration</h2>
 <form id="wform" class="bform">
 <div><label for="w-name">Full name</label><input id="w-name" required maxlength="40" autocomplete="name"></div>
 <div><label for="w-phone">Phone number</label><input id="w-phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel"></div>
@@ -146,6 +162,7 @@ button:disabled{opacity:.6}
 <p class="fmsg" id="wmsg" role="status"></p>
 </form>
 <div id="wres" class="res" aria-live="polite"></div>
+</div></dialog>
 </section>
 <section aria-labelledby="browse">
 <h2 id="browse">Browse</h2>
@@ -209,6 +226,10 @@ fetch(API+"/bgb/"+kind+"?service="+encodeURIComponent(s)+"&area="+encodeURICompo
 $("b-w").addEventListener("click",function(){browse("workers")});
 $("b-j").addEventListener("click",function(){browse("jobs")});
 })();
+</script>
+<script>
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d.showModal)d.showModal();else d.setAttribute("open","")})});
+document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
