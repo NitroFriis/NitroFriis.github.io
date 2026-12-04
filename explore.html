@@ -64,6 +64,20 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .iglink svg{width:22px;height:22px}
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
+/* trips */.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.tstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.tstrip::-webkit-scrollbar{display:none}
+.tstrip img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1200/554;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;display:block}
+.tbar{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 0}
+.tbar button,#tview .tvp,#tview .tvn{width:38px;height:38px;padding:0;border-radius:50%;font-size:1.4rem;line-height:1;background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.tcount{color:var(--gold);font-weight:600;min-width:52px;text-align:center}
+.trip h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;color:var(--gold);margin:6px 16px 0}
+.trip p{margin:4px 16px 0;line-height:1.45}.trip .tmeta{color:var(--gold);font-weight:600;font-size:.92rem}
+.tgo{display:block;margin:14px 16px 16px;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt);font-weight:600;text-align:center;text-decoration:none;text-shadow:none}
+#tview{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+#tview::backdrop{background:rgba(0,0,0,.92)}
+#tview img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%}
+#tview .tx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;padding:0;border-radius:50%;font-size:1.6rem;z-index:2}
+#tview .tvp,#tview .tvn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(12,34,24,.7);z-index:2}#tview .tvp{left:10px}#tview .tvn{right:10px}
 </style>
 </head>
 <body>
@@ -83,6 +97,18 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div class="ocard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 4-3 8-8 11z"/></svg><h3>Nature events</h3><p>Outdoor gatherings and events to enjoy nature together.</p></div>
 </div>
 </section>
+<section aria-labelledby="trips">
+<h2 id="trips">Our trips</h2>
+<article class="trip" data-dir="explore/desert-trip" data-n="7">
+<div class="tstrip" dir="ltr" tabindex="0" aria-label="Trip photos"></div>
+<div class="tbar"><button type="button" class="tprev" aria-label="Previous photo">‹</button><span class="tcount">1 / 7</span><button type="button" class="tnext" aria-label="Next photo">›</button></div>
+<h3>Sahara day trip</h3>
+<p class="tmeta">300 km · 1 day · December 2026</p>
+<p>Desert roads, a 4x4 convoy, camels crossing, quad bikes on the dunes and old stone ruins at sunset.</p>
+<a class="tgo" href="#contact">Plan a trip like this</a>
+</article>
+</section>
+<dialog id="tview" aria-label="Photo"><button type="button" class="tx" aria-label="Close">×</button><img alt=""><button type="button" class="tvp" aria-label="Previous photo">‹</button><button type="button" class="tvn" aria-label="Next photo">›</button></dialog>
 <section aria-labelledby="tips">
 <h2 id="tips">Tourism advice across southern Tunisia</h2>
 <ul class="tips">
@@ -105,7 +131,29 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="bjg.js?v=10" defer></script>
+<script>
+(function(){
+var dlg=document.getElementById("tview"),vimg=dlg.querySelector("img"),cur=null,ci=0;
+function show(t,i){cur=t;ci=(i+t.n)%t.n;vimg.src=t.dir+"/"+(ci+1)+".jpg";}
+document.querySelectorAll(".trip").forEach(function(a){
+ var t={dir:a.dataset.dir,n:+a.dataset.n},s=a.querySelector(".tstrip"),c=a.querySelector(".tcount");
+ for(var i=1;i<=t.n;i++){var im=document.createElement("img");im.src=t.dir+"/"+i+".jpg";im.alt="Trip photo "+i;im.loading=i>1?"lazy":"eager";im.width=1200;im.height=554;(function(k){im.onclick=function(){show(t,k);dlg.showModal();};})(i-1);s.appendChild(im);}
+ function idx(){return Math.round(s.scrollLeft/s.clientWidth);}
+ function go(d){var k=(idx()+d+t.n)%t.n;s.scrollTo({left:k*s.clientWidth,behavior:"smooth"});}
+ s.addEventListener("scroll",function(){c.textContent=(idx()+1)+" / "+t.n;},{passive:true});
+ a.querySelector(".tprev").onclick=function(){go(-1);};
+ a.querySelector(".tnext").onclick=function(){go(1);};
+});
+dlg.querySelector(".tx").onclick=function(){dlg.close();};
+dlg.querySelector(".tvp").onclick=function(){show(cur,ci-1);};
+dlg.querySelector(".tvn").onclick=function(){show(cur,ci+1);};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+var x0=null;dlg.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+dlg.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur,ci+(dx<0?1:-1));x0=null;});
+document.addEventListener("keydown",function(e){if(!dlg.open)return;if(e.key==="ArrowLeft")show(cur,ci-1);if(e.key==="ArrowRight")show(cur,ci+1);});
+})();
+</script>
+<script src="bjg.js?v=11" defer></script>
 <script src="pi-rate.js?v=4" defer></script>
 </body>
 </html>
