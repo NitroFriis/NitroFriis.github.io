@@ -164,7 +164,7 @@ function drawOrders(){var f=$("flt").value,q=$("oq").value.trim(),l=ORD.filter(f
   +'<div class="row" style="margin-top:6px"><select aria-label="New status">'+ST.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select><input placeholder="Message to the client (optional)" maxlength="200" value="'+esc(o.msg||"")+'"><button class="save">Save</button></div>'+qmRow()+'</div>'}).join(""):'<p class="mut">No orders.</p>'}
 /* accounts */
 function acts(id,guest,blocked,u){return '<div class="acts" data-id="'+esc(id)+'" data-u="'+esc(u||"")+'"><input type="number" placeholder="± points" class="pv"><button class="ghost" data-a="points">Points</button><input placeholder="Message" maxlength="200" class="nv"><button class="ghost" data-a="note">Notify</button>'
- +(guest?'':'<button class="ghost" data-a="pay">Send Pi</button>')+'<button class="'+(blocked?'':'danger')+'" data-a="'+(blocked?'unblock':'block')+'">'+(blocked?'Unblock':'Block')+'</button>'+(guest?'<button class="danger" data-a="delete">Delete</button>':'')+'</div>'}
+ +(guest?'':'<button class="ghost" data-a="pay">Send Pi</button>')+'<button class="'+(blocked?'':'danger')+'" data-a="'+(blocked?'unblock':'block')+'">'+(blocked?'Unblock':'Block')+'</button>'+'<button class="danger" data-a="delete">Delete</button></div>'}
 function drawUsers(){var q=$("uq").value.trim(),l=USERS.filter(function(u){return has([u.u,u.w],q)});$("c-users").textContent=USERS.length;
  $("users").innerHTML=l.length?l.map(function(u){return '<div class="o'+(u.blocked?' blk':'')+'"><h3>@'+esc(u.u||"?")+(u.blocked?'<span class="tag red">blocked</span>':'')+(u.w?'<span class="tag cash">wallet connected</span>':'')+'</h3>'
   +'<p>'+(u.w?'Wallet <span class="w" title="'+esc(u.w)+'">'+esc(short(u.w))+'</span> <button class="ghost cw" data-w="'+esc(u.w)+'" style="padding:2px 8px">Copy</button>':'<span class="mut">No wallet shared yet</span>')+'</p>'
@@ -178,13 +178,13 @@ function onActs(e){var b=e.target.closest("button[data-a]");if(!b)return;var box
  if(a==="points"){v=box.querySelector(".pv").value;if(!Number(v))return msg("Write a number of points, example 20 or -20.")}
  if(a==="note"){v=box.querySelector(".nv").value.trim();if(!v)return msg("Write the message first.")}
  if(a==="block"&&!confirm("Block this account? They cannot order or sign in."))return;
- if(a==="delete"&&!confirm("Delete this guest? Their points and notifications are removed. Their orders stay in Orders."))return;
- b.disabled=true;post("/admin/user",{id:id,action:a,value:v,u:box.dataset.u}).then(function(j){msg(a==="points"?"Points saved: now "+j.points+".":a==="note"?"Message sent ✓":a==="delete"?"Guest deleted.":j.blocked?"Account blocked.":"Account unblocked.");return a==="note"?null:loadAccounts()}).catch(function(x){msg("Error: "+(x&&x.error||"could not save"));b.disabled=false})}
+ if(a==="delete"&&!confirm("Delete this account"+(box.dataset.u?" @"+box.dataset.u:"")+"? Its points and notifications are removed. Its orders stay in Orders. A Pi user who signs in again comes back as a new account."))return;
+ b.disabled=true;post("/admin/user",{id:id,action:a,value:v,u:box.dataset.u}).then(function(j){msg(a==="points"?"Points saved: now "+j.points+".":a==="note"?"Message sent ✓":a==="delete"?"Account deleted.":j.blocked?"Account blocked.":"Account unblocked.");return a==="note"?null:loadAccounts()}).catch(function(x){msg("Error: "+(x&&x.error||"could not save"));b.disabled=false})}
 /* payouts */
 function drawPayouts(j){$("pseed").hidden=!!j.seed;if(j.max)$("pmax").textContent=j.max;PAYS=j.payouts||[];
  $("payouts").innerHTML=PAYS.map(function(p){var bad=p.st==="failed"||p.st==="created"||p.st==="submitted"||p.st==="sent";
   return '<div class="o" data-id="'+esc(p.id)+'"><h3>@'+esc(p.u)+' · '+esc(p.amt)+' Pi<span class="tag'+(p.st==="completed"?' cash':bad?' red':'')+'">'+esc(p.st)+'</span></h3><p>'+esc(p.memo)+'</p><p class="mut">'+dt(p.t)+(p.tx?' · tx '+esc(String(p.tx).slice(0,12))+'…':'')+(p.err?' · '+esc(p.err):'')+'</p>'
-  +(bad?'<div class="row" style="margin-top:6px"><button class="pretry">Try again</button><button class="danger pcancel">Cancel</button></div>':'')+'</div>'}).join("")||'<p class="mut">No payouts yet.</p>'}
+  +'<div class="row" style="margin-top:6px">'+(bad?'<button class="pretry">Try again</button><button class="danger pcancel">Cancel</button>':'')+'<button class="ghost pdel">Remove from list</button></div></div>'}).join("")||'<p class="mut">No payouts yet.</p>'}
 /* BricoGB, shops, reviews */
 function del(k,label){return '<button class="danger dl" data-k="'+esc(k)+'" data-l="'+esc(label)+'" style="padding:5px 10px">Delete</button>'}
 function drawBgb(){$("c-bw").textContent=BGB.workers.length;$("c-bj").textContent=BGB.jobs.length;$("c-sh").textContent=BGB.merchants.length;
@@ -197,7 +197,7 @@ function drawRevs(){$("c-rev").textContent=REVS.length;
 function promos(){return get("/admin/promos").then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,10)):"No end date")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
 /* quick messages, invoices, statistics */
 var QM=[["Confirmed","preparing","Your order is confirmed and being prepared."],["On the way","on the way","Our driver is on the way. Please keep your phone close."],["Delivered","delivered","Delivered. Thank you for your order!"],["Cash received","paid","We received your payment. Thank you!"],["Out of stock","cancelled","Sorry, an item is out of stock. We will call you."]];
-function qmRow(){return '<div class="qm">'+QM.map(function(q,i){return '<button type="button" class="ghost qmb" data-i="'+i+'">'+esc(q[0])+'</button>'}).join("")+'<button type="button" class="ghost inv">Invoice</button></div>'}
+function qmRow(){return '<div class="qm">'+QM.map(function(q,i){return '<button type="button" class="ghost qmb" data-i="'+i+'">'+esc(q[0])+'</button>'}).join("")+'<button type="button" class="ghost inv">Invoice</button><button type="button" class="danger odel">Delete</button></div>'}
 var INVQ={};
 window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||e.data.type!=="bjg-invoice-ready")return;var o=INVQ[e.data.id];if(o&&e.source)e.source.postMessage({type:"bjg-invoice",order:o},location.origin)});
 function paidList(){return ORD.filter(function(o){return o.status!=="approved"&&o.status!=="cancelled"&&(o.pay!=="cash"||o.counted)})}
@@ -235,6 +235,7 @@ $("load").onclick=function(){KEY=$("key").value.trim();if(KEY)loadAll()};
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("load").click()});
 $("reload").onclick=loadAll;$("per").onchange=stats;$("flt").onchange=drawOrders;$("oq").oninput=drawOrders;$("uq").oninput=drawUsers;$("gq").oninput=drawGuests;
 $("orders").addEventListener("click",function(e){var c0=e.target.closest(".o");if(c0&&e.target.classList.contains("qmb")){var q=QM[+e.target.dataset.i];c0.querySelector("select").value=q[1];c0.querySelector("input").value=q[2];c0.querySelector(".save").focus();msg("Message ready. Tap Save to send it.");return}
+ if(c0&&e.target.classList.contains("odel")){var did=c0.dataset.id;if(!confirm("Delete order #"+did.slice(-6)+" for good? It disappears from Orders, Statistics and the client's account. This cannot be undone."))return;e.target.disabled=true;post("/admin/delete",{k:"order:"+did}).then(function(){ORD=ORD.filter(function(o){return o.paymentId!==did});drawOrders();dash();stats();msg("Order deleted.")}).catch(function(x){msg("Error: "+(x&&x.error||"could not delete"));e.target.disabled=false});return}
  if(c0&&e.target.classList.contains("inv")){var oid=c0.dataset.id;INVQ[oid]=ORD.filter(function(o){return o.paymentId===oid})[0];window.open("invoice.html#admin=1&id="+encodeURIComponent(oid),"_blank");return}
  if(!e.target.classList.contains("save"))return;var c=e.target.closest(".o"),id=c.dataset.id;
  e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash();stats()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
@@ -249,6 +250,7 @@ $("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if
  post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){pmsg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){pmsg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;get("/admin/payouts").then(function(j){drawPayouts(j);dash()})})};
 $("payouts").addEventListener("click",function(e){var c=e.target.closest(".o");if(!c)return;var again=function(){get("/admin/payouts").then(function(j){drawPayouts(j);dash()})};
  if(e.target.classList.contains("pretry")){pmsg("Checking…");post("/admin/payout-retry",{}).then(function(){pmsg("Checked.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}
+ if(e.target.classList.contains("pdel")){if(!confirm("Remove this payout from the list? The Pi already sent stays sent."))return;post("/admin/delete",{k:"a2u:"+c.dataset.id}).then(function(){pmsg("Removed from the list.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}
  if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){pmsg("Cancelled.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}});
 })();
 </script>
