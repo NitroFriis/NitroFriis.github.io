@@ -117,3 +117,188 @@
   window.addEventListener("load", remap);
   var t; new MutationObserver(function(){ if (!light()) return; clearTimeout(t); t = setTimeout(remap, 250); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+/* step 10: bottom navigation (Home, Search, Cart, Messages, Account) */
+(function(){
+  var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
+  var T = { fr: ["Accueil", "Recherche", "Panier", "Messages", "Compte"], ar: ["الرئيسية", "بحث", "السلة", "الرسائل", "حسابي"] }[lang] || ["Home", "Search", "Cart", "Messages", "Account"];
+  var I = {
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    cart: '<path d="M3 4h2l2.4 11h10.2L20 7H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    acc: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+  };
+  function ic(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (page === "") page = "index.html";
+  var acc = page === "nefzawapay.html" && /account/.test(location.hash), cartp = page === "nefzawapay.html" && !acc;
+  var nav = document.createElement("nav");
+  nav.className = "bjgnav"; nav.setAttribute("aria-label", "Main");
+  nav.innerHTML =
+    '<a href="index.html" class="' + (page === "index.html" || page === "" ? "on" : "") + '">' + ic("home") + '<span>' + T[0] + '</span></a>' +
+    '<a href="index.html#searcht" data-k="search">' + ic("search") + '<span>' + T[1] + '</span></a>' +
+    '<a href="nefzawapay.html#group" class="mid' + (cartp ? " on" : "") + '"><span class="ring">' + ic("cart") + '</span><span>' + T[2] + '</span><b id="bjgncart"></b></a>' +
+    '<a href="contact.html" class="' + (page === "contact.html" ? "on" : "") + '">' + ic("msg") + '<span>' + T[3] + '</span><b id="bjgnmsg"></b></a>' +
+    '<a href="nefzawapay.html#account" class="' + (acc ? "on" : "") + '">' + ic("acc") + '<span>' + T[4] + '</span></a>';
+  function focusSearch(){ var q = document.getElementById("bjgq"); if (q) { q.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function(){ q.focus(); }, 400); return true; } return false; }
+  nav.querySelector('[data-k="search"]').addEventListener("click", function(e){ if (page === "index.html" && focusSearch()) e.preventDefault(); });
+  function cartCount(){
+    var n = 0;
+    ["tat-cart", "gwb-cart", "design-cart", "bgb-cart"].forEach(function(k){
+      try { var v = JSON.parse(localStorage.getItem(k) || "null"); if (v && typeof v === "object") n += Array.isArray(v) ? v.length : Object.keys(v).length; } catch (e) {}
+    });
+    return n;
+  }
+  function badges(){
+    var c = cartCount(), cb = document.getElementById("bjgncart"); if (cb) cb.textContent = c ? (c > 9 ? "9+" : c) : "";
+    var chip = document.querySelector(".bjgc i, .bjgc b"), mb = document.getElementById("bjgnmsg");
+    if (mb) { var t = chip ? chip.textContent.trim() : ""; mb.textContent = /^\d+$/.test(t) && t !== "0" ? t : ""; }
+  }
+  function start(){
+    document.body.appendChild(nav); document.body.classList.add("hasnav"); badges();
+    if (page === "index.html" && location.hash === "#searcht") setTimeout(focusSearch, 700);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.addEventListener("storage", badges); window.addEventListener("focus", badges);
+  setInterval(badges, 3000);
+})();
+/* steps 7, 8, 9, 12, 14, 15 */
+(function(){
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
+  var L = {
+    fr: { trip: "Voyage", zit: "Zit", deglet: "Deglet", design: "Design", beauty: "Beauté", see: "Voir", projects: "projets", products: "produits", divisions: "divisions", t1: "Journée dans le Sahara", t2: "Huile d'olive pure", t3: "Dattes Deglet Nour", t4: "90 projets d'intérieur", t5: "Nouveaux parfums" },
+    ar: { trip: "رحلة", zit: "زيت", deglet: "دقلة", design: "تصميم", beauty: "تجميل", see: "شاهد", projects: "مشروع", products: "منتج", divisions: "أقسام", t1: "رحلة يوم في الصحراء", t2: "زيت زيتون صافٍ", t3: "تمور دقلة نور", t4: "90 مشروع ديكور", t5: "عطور جديدة" },
+    en: { trip: "Trip", zit: "Zit", deglet: "Deglet", design: "Design", beauty: "Beauty", see: "See more", projects: "projects", products: "products", divisions: "divisions", t1: "Sahara day trip", t2: "Pure olive oil", t3: "Deglet Nour dates", t4: "90 interior projects", t5: "New perfumes" }
+  };
+  var W = L[lang] || L.en;
+
+  /* 7: fade out before going to another page of the app */
+  document.addEventListener("click", function(e){
+    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target || a.hasAttribute("download")) return;
+    var href = a.getAttribute("href");
+    if (!/\.html(\?|#|$)/.test(href) || /^(https?:)?\/\//.test(href) && a.host !== location.host) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname === location.pathname) return;
+    if (document.startViewTransition || CSS.supports && CSS.supports("view-transition-name: none")) return;
+    e.preventDefault(); document.body.classList.add("leaving");
+    setTimeout(function(){ location.href = a.href; }, 160);
+  });
+  window.addEventListener("pageshow", function(){ document.body.classList.remove("leaving"); });
+
+  /* 8: small 3D tilt on cards for mouse users */
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.addEventListener("pointermove", function(e){
+      var c = e.target.closest && e.target.closest("a.card,.pcard,.ocard,.trip");
+      document.querySelectorAll(".tilt").forEach(function(x){ if (x !== c) { x.classList.remove("tilt"); x.style.transform = ""; } });
+      if (!c) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add("tilt"); c.style.transform = "perspective(700px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-2px)";
+    });
+  }
+
+  /* 9: gold sparkles + vibration when something is added to a cart */
+  var lastX = innerWidth / 2, lastY = innerHeight / 2;
+  document.addEventListener("pointerdown", function(e){ lastX = e.clientX; lastY = e.clientY; }, true);
+  function count(v){ try { v = JSON.parse(v || "null"); } catch (e) { return 0; } if (!v || typeof v !== "object") return 0; var n = 0; for (var k in v) n += typeof v[k] === "number" ? v[k] : 1; return n; }
+  function sparkle(){
+    try { navigator.vibrate && navigator.vibrate([18, 30, 18]); } catch (e) {}
+    if (reduce) return;
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 60;
+      s.className = "spark"; s.style.left = lastX + "px"; s.style.top = lastY + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 20 + "px");
+      s.style.animationDelay = (Math.random() * 80) + "ms";
+      document.body.appendChild(s); setTimeout(function(x){ return function(){ x.remove(); }; }(s), 1000);
+    }
+    var b = document.querySelector(".bjgnav a.mid .ring"); if (b) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+    var cb = document.getElementById("bjgncart"); if (cb) setTimeout(function(){ window.dispatchEvent(new Event("focus")); }, 50);
+  }
+  try {
+    var set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(k, v){
+      var before = (this === localStorage && /-cart$/.test(k)) ? count(this.getItem(k)) : null;
+      set.apply(this, arguments);
+      if (before !== null && count(v) > before) sparkle();
+    };
+  } catch (e) {}
+
+  /* 15: shimmer on images until they are loaded */
+  function sk(img){
+    if (img.complete && img.naturalWidth) return;
+    if (img.closest(".phero,.hero,#splash,.bjgnav,.back")) return;
+    img.classList.add("sk");
+    function done(){ img.classList.remove("sk"); }
+    img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
+  }
+  function skAll(){ document.querySelectorAll("main img").forEach(sk); }
+
+  /* 12 + 14: stories and counters on the home page */
+  function home(){
+    var hero = document.querySelector("header.hero");
+    if (!hero) return;
+    var S = [
+      { k: "trip", img: "explore/desert-trip/1.jpg", t: W.t1, d: "Explore with Friis", h: "explore.html#trips" },
+      { k: "zit", img: "hero/3.jpg", t: W.t2, d: "The Authentic Taste", h: "authentic-taste.html" },
+      { k: "deglet", img: "hero/7.jpg", t: W.t3, d: "The Authentic Taste", h: "authentic-taste.html" },
+      { k: "design", img: "hero/9.jpg", t: W.t4, d: "Ben Jemaa Design", h: "design.html" },
+      { k: "beauty", img: "hero/6.jpg", t: W.t5, d: "Glo Wline Beauty", h: "beauty.html" }
+    ];
+    var seen = {}; try { seen = JSON.parse(localStorage.getItem("bjg-stories") || "{}"); } catch (e) {}
+    var row = document.createElement("div"); row.className = "bjgstories notr";
+    S.forEach(function(s, i){
+      var b = document.createElement("button"); b.type = "button"; if (seen[s.k]) b.classList.add("seen");
+      b.innerHTML = '<span class="sr2"><span style="background-image:url(' + s.img + ')"></span></span>' + W[s.k];
+      b.onclick = function(){ openStory(i); };
+      row.appendChild(b);
+    });
+    var after = document.querySelector("header.hafter");
+    if (after) after.insertBefore(row, after.firstChild);
+    var v = document.createElement("div"); v.className = "bjgsv notr"; v.setAttribute("role", "dialog");
+    v.innerHTML = '<div class="sim"></div><div class="sbars">' + S.map(function(){ return "<i><b></b></i>"; }).join("") + '</div><div class="shd"></div><button type="button" class="sx" aria-label="Close">×</button><div class="stap l"></div><div class="stap r"></div><div class="sft"><h3></h3><a href="#"></a></div>';
+    document.body.appendChild(v);
+    var cur = 0, timer = null, start = 0, DUR = 5000, raf;
+    function bars(p){ v.querySelectorAll(".sbars b").forEach(function(b, i){ b.style.width = i < cur ? "100%" : i > cur ? "0" : (p * 100) + "%"; }); }
+    function tick(){ var p = Math.min(1, (Date.now() - start) / DUR); bars(p); if (p >= 1) next(); else raf = requestAnimationFrame(tick); }
+    function show(i){
+      cur = i; var s = S[i];
+      v.querySelector(".sim").style.backgroundImage = "url(" + s.img + ")";
+      v.querySelector(".shd").textContent = s.d; v.querySelector("h3").textContent = s.t;
+      var a = v.querySelector(".sft a"); a.textContent = W.see; a.href = s.h;
+      seen[s.k] = 1; try { localStorage.setItem("bjg-stories", JSON.stringify(seen)); } catch (e) {}
+      row.children[i].classList.add("seen");
+      cancelAnimationFrame(raf); start = Date.now(); tick();
+    }
+    function next(){ if (cur < S.length - 1) show(cur + 1); else close(); }
+    function prev(){ show(Math.max(0, cur - 1)); }
+    function close(){ cancelAnimationFrame(raf); v.classList.remove("open"); document.documentElement.style.overflow = ""; }
+    function openStory(i){ v.classList.add("open"); document.documentElement.style.overflow = "hidden"; show(i); }
+    v.querySelector(".sx").onclick = close; v.querySelector(".stap.r").onclick = next; v.querySelector(".stap.l").onclick = prev;
+    document.addEventListener("keydown", function(e){ if (!v.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
+
+    var intro = document.querySelector(".intro");
+    if (intro) {
+      var st = document.createElement("div"); st.className = "bjgstats notr";
+      st.innerHTML = '<div><b data-to="90">0</b><span>' + W.projects + '</span></div><div><b data-to="58">0</b><span>' + W.products + '</span></div><div><b data-to="10">0</b><span>' + W.divisions + '</span></div>';
+      var pi = intro.querySelector(".ipi"); intro.insertBefore(st, pi || null);
+    }
+  }
+  function counters(){
+    var els = document.querySelectorAll(".bjgstats b[data-to], .stats b");
+    if (!els.length) return;
+    function run(b){
+      var raw = b.getAttribute("data-to") || b.textContent, m = raw.match(/(\d+)(.*)/); if (!m) return;
+      var to = +m[1], suf = m[2] || "", t0 = null;
+      if (reduce) { b.textContent = to + suf; return; }
+      function step(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: .4 });
+    els.forEach(function(b){ if (!b.getAttribute("data-to")) { b.setAttribute("data-to", b.textContent.trim()); b.textContent = "0"; } io.observe(b); });
+  }
+  function go(){ skAll(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();

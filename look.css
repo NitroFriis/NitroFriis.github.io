@@ -77,3 +77,97 @@ html[data-theme=light] main>section{background:linear-gradient(90deg,transparent
 html[data-theme=light] .bjgtheme{background:#fffaf0!important;color:#94681a!important;border-color:#c99a3a!important;box-shadow:0 4px 14px rgba(120,90,30,.25)}
 html[data-theme=light] .phero .tag,html[data-theme=light] .phero .lead,html[data-theme=light] .ione,html[data-theme=light] .iname{text-shadow:none!important}
 html[data-theme=light] .bjgb{color:#94681a!important;border-color:#c99a3a!important}
+
+/* ===== step 10: bottom navigation bar ===== */
+body.hasnav{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.bjgnav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(8,24,16,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 -8px 24px rgba(0,0,0,.35);direction:ltr}
+.bjgnav::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e0b44a 30%,#fff1c4 50%,#e0b44a 70%,transparent)}
+.bjgnav a{position:relative;flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 2px;color:rgba(244,225,173,.72);text-decoration:none;font:600 .7rem/1.1 "Source Sans 3",system-ui,sans-serif;text-shadow:none!important;-webkit-tap-highlight-color:transparent;transition:color .25s,transform .2s}
+.bjgnav a svg{width:24px;height:24px;transition:transform .25s,filter .25s}
+.bjgnav a.on{color:#ffd98a}.bjgnav a.on svg{filter:drop-shadow(0 0 6px rgba(224,180,74,.8));transform:translateY(-1px)}
+.bjgnav a.on::after{content:"";position:absolute;top:-6px;left:50%;width:22px;height:3px;border-radius:0 0 3px 3px;transform:translateX(-50%);background:#e0b44a;box-shadow:0 0 10px rgba(224,180,74,.9)}
+.bjgnav a:active{transform:scale(.92)}
+.bjgnav a.mid .ring{width:54px;height:54px;margin-top:-26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3d27a,#e0b44a 55%,#b8862b);color:#0c2218;box-shadow:0 6px 18px rgba(224,180,74,.45),0 0 0 4px rgba(8,24,16,.9)}
+.bjgnav a.mid .ring svg{width:26px;height:26px;filter:none}
+.bjgnav b{position:absolute;top:-2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e8705f;color:#fff;font:700 .66rem/17px "Source Sans 3",sans-serif;text-align:center;box-shadow:0 0 0 2px rgba(8,24,16,.9)}
+.bjgnav a.mid b{top:-30px;left:calc(50% + 12px)}
+.bjgnav b:empty{display:none}
+body.hasnav .pirate{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+body.hasnav .bjglang{bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}
+body.hasnav .bjgtheme{bottom:calc(164px + env(safe-area-inset-bottom,0px))!important}
+body.hasnav .bjgtoast{bottom:calc(126px + env(safe-area-inset-bottom,0px))!important}
+html[data-theme=light] .bjgnav{background:rgba(255,250,240,.9);box-shadow:0 -8px 24px rgba(120,90,30,.15)}
+html[data-theme=light] .bjgnav a{color:#8a6a2c}html[data-theme=light] .bjgnav a.on{color:#94681a}
+html[data-theme=light] .bjgnav a.mid .ring{box-shadow:0 6px 18px rgba(184,134,43,.4),0 0 0 4px rgba(255,250,240,.95);color:#fffdf6}
+@media print{.bjgnav{display:none}}
+/* ===== step 2: gold gradient buttons with press effect ===== */
+.shine:not(.ipi){background-image:linear-gradient(135deg,#f6d886 0%,#e0b44a 48%,#c4922f 100%)!important;box-shadow:0 4px 14px rgba(224,180,74,.3),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .2s,filter .2s}
+.shine:hover{filter:brightness(1.06);box-shadow:0 6px 20px rgba(224,180,74,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.shine:active{transform:scale(.96);box-shadow:0 2px 8px rgba(224,180,74,.3),inset 0 2px 6px rgba(120,80,10,.35)}
+/* ===== step 3: glass cards (blur) ===== */
+.card,.ocard,.prod,.pcard,.trip,.post,.tips li,.intro{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ===== step 4: living background (twinkling gold dust over the whole app) ===== */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat}
+body::before{background-image:radial-gradient(1.6px 1.6px at 10% 20%,rgba(255,228,160,.9),transparent 60%),radial-gradient(1.2px 1.2px at 30% 70%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.4px 1.4px at 55% 35%,rgba(255,228,160,.8),transparent 60%),radial-gradient(1.2px 1.2px at 75% 80%,rgba(255,228,160,.7),transparent 60%),radial-gradient(1.6px 1.6px at 90% 15%,rgba(255,255,255,.8),transparent 60%);background-size:340px 340px;animation:twk 5s ease-in-out infinite alternate}
+body::after{background-image:radial-gradient(1.3px 1.3px at 20% 45%,rgba(255,228,160,.8),transparent 60%),radial-gradient(1.6px 1.6px at 65% 10%,rgba(255,228,160,.85),transparent 60%),radial-gradient(1.2px 1.2px at 85% 55%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.4px 1.4px at 40% 90%,rgba(255,228,160,.7),transparent 60%);background-size:460px 460px;animation:twk 7s ease-in-out -3s infinite alternate,drift 60s linear infinite}
+@keyframes twk{0%{opacity:.15}100%{opacity:.75}}
+@keyframes drift{from{background-position:0 0}to{background-position:0 -460px}}
+html[data-theme=light] body::before,html[data-theme=light] body::after{filter:brightness(.55) sepia(1) saturate(3) hue-rotate(-10deg);opacity:.35}
+/* ===== step 5: splash screen (index, once per session) ===== */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 45%,#1d5137 0%,#0c2218 55%,#06140d 100%);animation:splashout .7s ease 1.7s forwards}
+#splash img{width:150px;height:150px;border-radius:50%;border:2px solid rgba(224,180,74,.85);animation:splashin 1.1s cubic-bezier(.2,.8,.2,1) both,hglow 1.6s ease-in-out infinite}
+#splash p{margin:0;font:700 1.7rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;background:linear-gradient(100deg,#b8862b,#e0b44a 30%,#fff1c4 45%,#e0b44a 60%,#b8862b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;animation:pshine 1.8s linear infinite,splashup .9s ease .3s both}
+#splash i{display:block;width:120px;height:2px;border-radius:2px;background:rgba(224,180,74,.2);overflow:hidden;position:relative}
+#splash i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e0b44a,#fff1c4);transform-origin:left;animation:sload 1.6s ease forwards}
+@keyframes splashin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes splashup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sload{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes splashout{to{opacity:0;visibility:hidden}}
+@keyframes hglow{0%,100%{box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}50%{box-shadow:0 0 0 2px rgba(255,214,120,.9),0 0 28px rgba(255,214,120,.8),0 0 70px rgba(224,180,74,.45)}}
+html[data-theme=light] #splash{background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#f8f1df 60%,#efe2c2 100%)}
+/* ===== step 7: page transitions ===== */
+@view-transition{navigation:auto}
+main{animation:pagein .45s ease both}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.leaving main{opacity:0;transform:translateY(-6px);transition:opacity .16s ease,transform .16s ease}
+/* ===== step 8: tap / tilt effect on cards ===== */
+.card,.pcard,.ocard,.trip{will-change:transform}
+.card:active,.pcard:active,.ocard:active{transform:scale(.97)!important;box-shadow:0 0 0 1px rgba(224,180,74,.7),0 0 22px rgba(224,180,74,.3)!important}
+.tilt{transition:transform .12s ease-out!important}
+/* ===== step 9: sparkles on add to cart ===== */
+.spark{position:fixed;z-index:300;width:8px;height:8px;margin:-4px 0 0 -4px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff6d6,#e0b44a 60%,transparent 70%);box-shadow:0 0 8px #ffd98a;animation:spark .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.bump{animation:bump .5s ease}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.25)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+/* ===== step 12: stories ===== */
+.bjgstories{display:flex;gap:14px;overflow-x:auto;padding:14px 4px 6px;margin:0 -4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.bjgstories::-webkit-scrollbar{display:none}
+.bjgstories button{flex:0 0 auto;width:72px!important;padding:0!important;background:none!important;border:0!important;color:var(--ink)!important;font:600 .74rem/1.2 "Source Sans 3",system-ui,sans-serif!important;text-align:center;scroll-snap-align:start;cursor:pointer;box-shadow:none!important}
+.bjgstories .sr2{display:block;width:68px;height:68px;margin:0 auto 6px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#fff1c4,#e0b44a,#b8862b,#e0b44a,#fff1c4);box-shadow:0 0 14px rgba(224,180,74,.4)}
+.bjgstories .seen .sr2{background:rgba(224,180,74,.35);box-shadow:none}
+.bjgstories .sr2 span{display:block;width:100%;height:100%;border-radius:50%;background:#0c2218 center/cover;border:2px solid #0c2218}
+html[data-theme=light] .bjgstories .sr2 span{border-color:#f8f1df}
+.bjgsv{position:fixed;inset:0;z-index:150;background:#000;display:none;color:#fff}
+.bjgsv.open{display:block;animation:pagein .25s ease}
+.bjgsv .sim{position:absolute;inset:0;background:#000 center/cover no-repeat;transition:background-image .2s}
+.bjgsv .sim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 22%,transparent 60%,rgba(0,0,0,.75))}
+.bjgsv .sbars{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.bjgsv .sbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bjgsv .sbars i b{display:block;height:100%;width:0;background:#ffd98a}
+.bjgsv .shd{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:14px;right:60px;z-index:2;font:700 1rem "Source Sans 3",sans-serif;color:#ffd98a;text-shadow:0 1px 6px rgba(0,0,0,.7)!important}
+.bjgsv .sx{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:10px;z-index:3;width:40px!important;height:40px;padding:0!important;border-radius:50%!important;background:rgba(0,0,0,.35)!important;color:#fff!important;font-size:1.5rem!important;border:0!important}
+.bjgsv .sft{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2;text-align:center;padding:0 20px}
+.bjgsv .sft h3{margin:0 0 12px;font:700 1.9rem/1.1 "Cormorant Garamond",Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)!important}
+.bjgsv .sft a{display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#f6d886,#e0b44a 48%,#c4922f);color:#0c2218;font-weight:700;text-decoration:none;text-shadow:none!important}
+.bjgsv .stap{position:absolute;top:70px;bottom:120px;width:40%;z-index:1}.bjgsv .stap.l{left:0}.bjgsv .stap.r{right:0}
+/* ===== step 14: animated counters ===== */
+.bjgstats{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+.bjgstats div{flex:1;max-width:120px;padding:10px 6px;border-radius:14px;border:1px solid rgba(224,180,74,.3);background:rgba(224,180,74,.06);text-align:center}
+.bjgstats b{display:block;font:700 1.8rem/1 "Cormorant Garamond",Georgia,serif;color:#ffd98a}
+.bjgstats span{display:block;margin-top:4px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+html[data-theme=light] .bjgstats b{color:#94681a}
+/* ===== step 15: skeleton shimmer while images load ===== */
+img.sk{background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,228,160,.16) 40%,rgba(255,255,255,.04) 60%) 0 0/300% 100%;animation:skel 1.3s linear infinite}
+@keyframes skel{from{background-position:150% 0}to{background-position:-150% 0}}
+html[data-theme=light] img.sk{background-image:linear-gradient(100deg,rgba(184,134,43,.06) 20%,rgba(184,134,43,.18) 40%,rgba(184,134,43,.06) 60%)}
+@media (prefers-reduced-motion:reduce){body::before,body::after,main,#splash,#splash *,.spark,img.sk{animation:none!important}#splash{display:none}}
