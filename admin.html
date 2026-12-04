@@ -60,7 +60,7 @@ nav.tiles small{color:var(--mute);font-size:.78rem;line-height:1.3}
 .back a{display:inline-block;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:600 .9rem system-ui,sans-serif}
 #panel .sec{margin-top:14px}
 nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(224,180,74,.35)}
-.o.new{border-color:var(--gold)}.o .ki{font-size:1.1rem;min-width:1.4em}.o.th{cursor:pointer}.o.th:hover{border-color:var(--gold)}
+.o.new{border-color:var(--gold)}.tag.dv{background:var(--gold);color:#0c2218;font-weight:700}.o .ki{font-size:1.1rem;min-width:1.4em}.o.th{cursor:pointer}.o.th:hover{border-color:var(--gold)}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;padding:12px;background:#0a1c14;border:1px solid var(--line);border-radius:14px}
 .bub{max-width:82%;padding:8px 12px;border-radius:14px;font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}.bub small{display:block;font-size:.72rem;opacity:.75;margin-top:3px}
 .bub.c{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}.bub.a{align-self:flex-end;background:var(--gold);color:#0c2218;border-bottom-right-radius:4px}
@@ -96,7 +96,8 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div id="feed"></div></section>
 
 <section class="sec" id="s-msg"><h2>Messages <span class="c" id="c-msg">0</span></h2>
-<p class="sub">Conversations from the Contact us page. Your answer reaches the client in the app, with a notification.</p>
+<p class="sub">Conversations from the Contact us page and the booking forms, one per client and per division. You answer in the name of that division (for example MiG Gaming Club for gaming, The Authentic Taste for dates and olive oil). The client gets your answer in the app, with a notification.</p>
+<div class="row" id="tbar" style="margin:6px 0 4px"><select id="tdiv" aria-label="Division"><option value="">All divisions</option><option value="bjg">BEN JEMAA GROUPE</option><option value="design">Ben Jemaa Design</option><option value="tat">The Authentic Taste</option><option value="explore">Explore with Friis</option><option value="gwb">Glo Wline Beauty</option><option value="rania">Rania Coffee Shop</option><option value="mig">MiG Gaming Club</option><option value="nfp">nefzawAPay</option><option value="bgb">BricoGB</option><option value="aes">Advanced Elevators Services</option><option value="nfa">NFAcademy</option></select></div>
 <div id="threads"></div>
 <div id="conv" hidden>
 <div class="row" style="margin:8px 0"><button class="ghost" id="cback" type="button">← All conversations</button><b id="cname" style="color:var(--gold);flex:1;min-width:0"></b><button class="danger" id="cdel" type="button">Delete</button></div>
@@ -313,23 +314,29 @@ $("feed").addEventListener("click",function(e){var c=e.target.closest(".fe");if(
 $("fall").onclick=function(){seen("")};
 $("fclr").onclick=function(){if(!confirm("Delete all notifications you have already seen?"))return;post("/admin/events-clear",{}).then(function(j){fmsg(j.deleted+" deleted.");loadFeed()}).catch(function(x){fmsg("Error: "+(x&&x.error||""))})};
 /* messages with clients (Contact us) */
+var DIVN={bjg:"BEN JEMAA GROUPE",design:"Ben Jemaa Design",tat:"The Authentic Taste",explore:"Explore with Friis",gwb:"Glo Wline Beauty",rania:"Rania Coffee Shop",mig:"MiG Gaming Club",nfp:"nefzawAPay",nfa:"NFAcademy",bgb:"BricoGB",aes:"Advanced Elevators Services"},CD="bjg";
 function unread(){return THREADS.reduce(function(s,t){return s+(t.au||0)},0)}
-function loadThreads(){return get("/admin/threads").then(function(j){THREADS=j.threads||[];drawThreads();drawFeed()}).catch(function(){})}
-function drawThreads(){$("c-msg").textContent=unread();
- $("threads").innerHTML=THREADS.length?THREADS.map(function(t){return '<div class="o th'+(t.au?' new':'')+'" data-uid="'+esc(t.uid)+'"><h3>'+esc(t.n||t.uid)+(t.au?'<span class="tag">'+t.au+' new</span>':'')+(String(t.uid).indexOf("g-")===0?'<span class="tag">guest</span>':'<span class="tag">Pi</span>')+'<span class="mut" style="font-size:.85rem;margin-left:auto">'+dt(t.t)+'</span></h3><p class="mut">'+esc(t.last)+'</p></div>'}).join(""):'<p class="empty">No messages yet. Clients write from the Contact us page.</p>'}
-function drawConv(j){var th=j.thread;$("cname").textContent=th.n||th.uid;
- var c=$("cchat");c.innerHTML=(j.msgs||[]).map(function(m){return '<div class="bub '+(m.f==="a"?"a":"c")+'">'+esc(m.x)+'<small>'+(m.f==="a"?"You · ":"")+dt(m.t)+'</small></div>'}).join("")||'<p class="empty">No messages.</p>';c.scrollTop=c.scrollHeight}
-function openConv(uid){CONV=uid;$("threads").hidden=true;$("conv").hidden=false;$("cmsg2").textContent="";$("cchat").innerHTML='<p class="empty">Loading…</p>';
- get("/admin/thread?uid="+encodeURIComponent(uid)).then(function(j){if(j.error)throw j;drawConv(j);THREADS.forEach(function(t){if(t.uid===uid)t.au=0});drawThreads();drawFeed()}).catch(function(x){$("cmsg2").textContent="Error: "+(x&&x.error||"")})}
-function closeConv(){CONV="";$("conv").hidden=true;$("threads").hidden=false;loadThreads()}
-$("threads").addEventListener("click",function(e){var c=e.target.closest(".th");if(c)openConv(c.dataset.uid)});
+function loadThreads(){return get("/admin/threads").then(function(j){THREADS=(j.threads||[]).map(function(t){t.d=t.d||"bjg";return t});drawThreads();drawFeed()}).catch(function(){})}
+function drawThreads(){$("c-msg").textContent=unread();var f=$("tdiv").value;
+ var cnt={};THREADS.forEach(function(t){if(t.au)cnt[t.d]=(cnt[t.d]||0)+t.au});
+ [].forEach.call($("tdiv").options,function(o){if(o.value)o.textContent=DIVN[o.value]+(cnt[o.value]?" ("+cnt[o.value]+" new)":"")});
+ var L=THREADS.filter(function(t){return !f||t.d===f});
+ $("threads").innerHTML=L.length?L.map(function(t){return '<div class="o th'+(t.au?' new':'')+'" data-uid="'+esc(t.uid)+'" data-d="'+esc(t.d)+'"><h3><span class="tag dv">'+esc(DIVN[t.d]||t.d)+'</span>'+esc(t.n||t.uid)+(t.au?'<span class="tag">'+t.au+' new</span>':'')+(String(t.uid).indexOf("g-")===0?'<span class="tag">guest</span>':'<span class="tag">Pi</span>')+'<span class="mut" style="font-size:.85rem;margin-left:auto">'+dt(t.t)+'</span></h3><p class="mut">'+esc(t.last)+'</p></div>'}).join(""):'<p class="empty">No messages yet'+(f?" for "+esc(DIVN[f]):"")+'. Clients write from the Contact us page.</p>'}
+function drawConv(j){var th=j.thread||{};$("cname").textContent=(th.n||th.uid||"")+" → "+(DIVN[CD]||CD);$("csend").textContent="Send as "+(DIVN[CD]||CD);
+ var c=$("cchat");c.innerHTML=(j.msgs||[]).map(function(m){return '<div class="bub '+(m.f==="a"?"a":"c")+'">'+esc(m.x)+'<small>'+(m.f==="a"?esc(DIVN[CD])+" · ":"")+dt(m.t)+'</small></div>'}).join("")||'<p class="empty">No messages.</p>';c.scrollTop=c.scrollHeight}
+function thq(){return "/admin/thread?uid="+encodeURIComponent(CONV)+"&d="+encodeURIComponent(CD)}
+function openConv(uid,d){CONV=uid;CD=d||"bjg";$("threads").hidden=true;$("tbar").hidden=true;$("conv").hidden=false;$("cmsg2").textContent="";$("cchat").innerHTML='<p class="empty">Loading…</p>';
+ get(thq()).then(function(j){if(j.error)throw j;drawConv(j);THREADS.forEach(function(t){if(t.uid===uid&&t.d===CD)t.au=0});drawThreads();drawFeed()}).catch(function(x){$("cmsg2").textContent="Error: "+(x&&x.error||"")})}
+function closeConv(){CONV="";$("conv").hidden=true;$("threads").hidden=false;$("tbar").hidden=false;loadThreads()}
+$("tdiv").onchange=drawThreads;
+$("threads").addEventListener("click",function(e){var c=e.target.closest(".th");if(c)openConv(c.dataset.uid,c.dataset.d)});
 $("cback").onclick=closeConv;
 $("ctxt").addEventListener("input",function(){$("ccnt").textContent=$("ctxt").value.length+" / 400"});
 $("cform").addEventListener("submit",function(e){e.preventDefault();var x=$("ctxt").value.trim();if(!x||!CONV)return;$("csend").disabled=true;$("cmsg2").textContent="Sending…";
- post("/admin/reply",{uid:CONV,text:x}).then(function(j){$("ctxt").value="";$("ccnt").textContent="0 / 400";$("cmsg2").textContent="Sent ✓ The client also gets a notification.";drawConv({thread:THREADS.filter(function(t){return t.uid===CONV})[0]||{uid:CONV},msgs:j.msgs})})
+ post("/admin/reply",{uid:CONV,d:CD,text:x}).then(function(j){$("ctxt").value="";$("ccnt").textContent="0 / 400";$("cmsg2").textContent="Sent ✓ as "+DIVN[CD]+". The client also gets a notification.";drawConv({thread:THREADS.filter(function(t){return t.uid===CONV&&t.d===CD})[0]||{uid:CONV},msgs:j.msgs})})
  .catch(function(x){$("cmsg2").textContent="Not sent: "+(x&&x.error||"error")}).then(function(){$("csend").disabled=false})});
-$("cdel").onclick=function(){if(!CONV||!confirm("Delete this whole conversation?"))return;post("/admin/thread-delete",{uid:CONV}).then(closeConv).catch(function(x){$("cmsg2").textContent="Error: "+(x&&x.error||"")})};
-setInterval(function(){if(!KEY||document.hidden)return;loadFeed();loadThreads();if(CONV&&location.hash==="#s-msg")get("/admin/thread?uid="+encodeURIComponent(CONV)).then(function(j){if(!j.error)drawConv(j)}).catch(function(){})},45000);
+$("cdel").onclick=function(){if(!CONV||!confirm("Delete this whole conversation?"))return;post("/admin/thread-delete",{uid:CONV,d:CD}).then(closeConv).catch(function(x){$("cmsg2").textContent="Error: "+(x&&x.error||"")})};
+setInterval(function(){if(!KEY||document.hidden)return;loadFeed();loadThreads();if(CONV&&location.hash==="#s-msg")get(thq()).then(function(j){if(!j.error)drawConv(j)}).catch(function(){})},45000);
 /* quick replies: tap to put the text in the answer box (you can still change it before sending) */
 var QR0=["Thank you! We received your message.","Your booking is confirmed ✓","Sorry, this time is full. Can you choose another one?","Your order is ready.","Your order is on the way.","Please send us your phone number.","We will call you soon.","Here is your quote: ","You can send us photos on WhatsApp: wa.me/21628334316","Merci ! Nous avons bien reçu votre message.","شكرا! وصلتنا رسالتك."];
 function qrMine(){try{return JSON.parse(localStorage.getItem("adm-qr")||"[]")}catch(e){return[]}}

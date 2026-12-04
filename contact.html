@@ -46,6 +46,11 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .gate{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;gap:10px;justify-items:start}
 #cmsg{color:var(--gold);min-height:1.4em;margin:4px 0}
 .alt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.divs{display:flex;flex-wrap:wrap;gap:6px}
+.divs button{display:inline-flex;align-items:center;gap:6px;font:600 .86rem "Source Sans 3",system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;text-shadow:none}
+.divs button:hover{border-color:var(--gold)}
+.divs button.on{background:var(--gold);border-color:var(--gold);color:#0c2218}
+.divs i{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:#e8705f;color:#fff;font:700 .7rem/18px sans-serif;text-align:center;padding:0 4px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -53,7 +58,7 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
 <h1>Contact us</h1>
-<p class="mute">Write your message to BEN JEMAA GROUPE. We answer here and you get a notification.</p>
+<p class="mute">Choose who you want to talk to and write your message. Each division answers about its own products and activity, here in the app, and you get a notification.</p>
 
 <div class="gate" id="gate" hidden>
 <p style="margin:0">To send a message, sign in with Pi or continue as a guest.</p>
@@ -61,6 +66,8 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 </div>
 
 <div id="box" hidden>
+<p class="mute" style="margin:18px 0 8px;font-size:.95rem">Who do you want to talk to?</p>
+<div class="divs notr" id="divs" role="tablist" aria-label="Divisions"></div>
 <div class="chat" id="chat" aria-live="polite"><p class="empty">No messages yet. Say hello!</p></div>
 <form class="send" id="form">
 <label for="txt" class="mute" style="font-size:.9rem">Your message</label>
@@ -76,7 +83,7 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 </div>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="bjg.js?v=9" defer></script>
+<script src="bjg.js?v=10" defer></script>
 <script src="pi-rate.js?v=4" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -85,10 +92,19 @@ document.addEventListener("DOMContentLoaded",function(){
  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
  function when(t){var d=new Date(t);return isNaN(d)?"":d.toLocaleString([], {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
  function msg(s){$("cmsg").textContent=s?T(s):""}
- function draw(list){var k=JSON.stringify(list);if(k===last)return;last=k;var c=$("chat");
-  c.innerHTML=list.length?list.map(function(m){return '<div class="bub '+(m.f==="a"?"a":"c")+'">'+(m.f==="a"?"<b>BEN JEMAA GROUPE</b>":"")+esc(m.x)+'<small>'+when(m.t)+'</small></div>'}).join(""):'<p class="empty">'+esc(T("No messages yet. Say hello!"))+'</p>';
+ /* one conversation per division: the division answers about its own products and activity */
+ var DV=[["bjg","BEN JEMAA GROUPE"],["design","Ben Jemaa Design"],["tat","The Authentic Taste"],["explore","Explore with Friis"],["gwb","Glo Wline Beauty"],["rania","Rania Coffee Shop"],["mig","MiG Gaming Club"],["nfp","nefzawAPay"],["bgb","BricoGB"],["aes","Advanced Elevators Services"],["nfa","NFAcademy"]],DN={},UNR={};
+ DV.forEach(function(x){DN[x[0]]=x[1]});
+ var cur=(new URLSearchParams(location.search).get("d")||"").toLowerCase();if(!DN[cur])cur="bjg";
+ function chips(){$("divs").innerHTML=DV.map(function(x){return '<button type="button" role="tab" data-d="'+x[0]+'" aria-selected="'+(x[0]===cur)+'"'+(x[0]===cur?' class="on"':'')+'>'+esc(x[1])+(UNR[x[0]]?'<i>'+UNR[x[0]]+'</i>':'')+'</button>'}).join("");
+  $("txt").placeholder=T("Write your message here")+" · "+DN[cur]}
+ $("divs").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b||b.dataset.d===cur)return;cur=b.dataset.d;last="";msg("");
+  try{history.replaceState(null,"","contact.html"+(cur==="bjg"?"":"?d="+cur))}catch(x){}chips();$("chat").innerHTML='<p class="empty">…</p>';load()});
+ function draw(list){var k=cur+JSON.stringify(list);if(k===last)return;last=k;var c=$("chat");
+  c.innerHTML=list.length?list.map(function(m){return '<div class="bub '+(m.f==="a"?"a":"c")+'">'+(m.f==="a"?"<b class=\"notr\">"+esc(DN[cur])+"</b>":"")+esc(m.x)+'<small>'+when(m.t)+'</small></div>'}).join(""):'<p class="empty">'+esc(T("No messages yet. Say hello!"))+' · <span class="notr">'+esc(DN[cur])+'</span></p>';
   c.scrollTop=c.scrollHeight}
- function load(){return B.api("/msgs").then(function(j){draw(j.msgs||[]);if(B.drawBar)B.drawBar()}).catch(function(e){if(e&&e.error==="login")show();else if(e&&e.error==="blocked")msg("Your account is blocked. Write to us on WhatsApp.")})}
+ function load(){var d=cur;return B.api("/msgs?d="+d).then(function(j){if(d!==cur)return;UNR={};(j.threads||[]).forEach(function(t){if(t.cu)UNR[t.d]=t.cu});chips();draw(j.msgs||[]);if(B.drawBar)B.drawBar()}).catch(function(e){if(e&&e.error==="login")show();else if(e&&e.error==="blocked")msg("Your account is blocked. Write to us on WhatsApp.")})}
+ chips();
  function show(){var on=B&&B.signed();$("gate").hidden=on;$("box").hidden=!on;$("gpi").hidden=!inPi;
   clearInterval(timer);if(on){load();timer=setInterval(function(){if(!document.hidden)load()},20000)}}
  if(!B){msg("Could not load. Please refresh the page.");return}
@@ -97,7 +113,7 @@ document.addEventListener("DOMContentLoaded",function(){
  $("txt").addEventListener("input",function(){$("cnt").textContent=$("txt").value.length+" / 400"});
  $("form").addEventListener("submit",function(e){e.preventDefault();var x=$("txt").value.trim();if(!x){$("txt").focus();return}
   $("sendb").disabled=true;msg("Sending…");
-  B.api("/msg",{method:"POST",body:{text:x}}).then(function(j){$("txt").value="";$("cnt").textContent="0 / 400";msg("Message sent ✓");draw(j.msgs||[])})
+  B.api("/msg",{method:"POST",body:{text:x,d:cur}}).then(function(j){$("txt").value="";$("cnt").textContent="0 / 400";msg("Message sent ✓");draw(j.msgs||[])})
    .catch(function(e){msg(e&&e.error==="too many"?"Too many messages. Please wait a little.":e&&e.error==="login"?"Please sign in with Pi again.":"Could not send. Try again.");if(e&&e.error==="login")show()})
    .then(function(){$("sendb").disabled=false})});
  window.addEventListener("bjglogin",show);
