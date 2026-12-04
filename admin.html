@@ -101,6 +101,7 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div id="conv" hidden>
 <div class="row" style="margin:8px 0"><button class="ghost" id="cback" type="button">← All conversations</button><b id="cname" style="color:var(--gold);flex:1;min-width:0"></b><button class="danger" id="cdel" type="button">Delete</button></div>
 <div class="chat" id="cchat"></div>
+<div class="qm qr" id="qr" aria-label="Quick replies"></div>
 <form id="cform" style="margin-top:10px"><textarea id="ctxt" maxlength="400" rows="3" placeholder="Your answer" aria-label="Your answer"></textarea>
 <div class="row" style="margin-top:8px"><span class="mut" id="ccnt" style="font-size:.85rem">0 / 400</span><button id="csend" type="submit">Send</button></div></form>
 <p class="msg" id="cmsg2" role="status"></p>
@@ -329,6 +330,17 @@ $("cform").addEventListener("submit",function(e){e.preventDefault();var x=$("ctx
  .catch(function(x){$("cmsg2").textContent="Not sent: "+(x&&x.error||"error")}).then(function(){$("csend").disabled=false})});
 $("cdel").onclick=function(){if(!CONV||!confirm("Delete this whole conversation?"))return;post("/admin/thread-delete",{uid:CONV}).then(closeConv).catch(function(x){$("cmsg2").textContent="Error: "+(x&&x.error||"")})};
 setInterval(function(){if(!KEY||document.hidden)return;loadFeed();loadThreads();if(CONV&&location.hash==="#s-msg")get("/admin/thread?uid="+encodeURIComponent(CONV)).then(function(j){if(!j.error)drawConv(j)}).catch(function(){})},45000);
+/* quick replies: tap to put the text in the answer box (you can still change it before sending) */
+var QR0=["Thank you! We received your message.","Your booking is confirmed ✓","Sorry, this time is full. Can you choose another one?","Your order is ready.","Your order is on the way.","Please send us your phone number.","We will call you soon.","Here is your quote: ","You can send us photos on WhatsApp: wa.me/21628334316","Merci ! Nous avons bien reçu votre message.","شكرا! وصلتنا رسالتك."];
+function qrMine(){try{return JSON.parse(localStorage.getItem("adm-qr")||"[]")}catch(e){return[]}}
+function drawQr(){var mine=qrMine();$("qr").innerHTML=QR0.map(function(t,i){return '<button type="button" class="ghost" data-q="'+esc(t)+'">'+esc(t.length>34?t.slice(0,32)+"…":t)+'</button>'}).join("")
+ +mine.map(function(t,i){return '<button type="button" class="ghost mine" data-q="'+esc(t)+'" data-i="'+i+'">'+esc(t.length>34?t.slice(0,32)+"…":t)+' <span data-del="'+i+'" title="Remove" aria-label="Remove this quick reply">×</span></button>'}).join("")
+ +'<button type="button" id="qsave" title="Save the text in the box as a quick reply">+ Save as quick reply</button>'}
+$("qr").addEventListener("click",function(e){var del=e.target.getAttribute("data-del");
+ if(del!==null){var m=qrMine();m.splice(+del,1);try{localStorage.setItem("adm-qr",JSON.stringify(m))}catch(x){}drawQr();return}
+ if(e.target.id==="qsave"){var t=$("ctxt").value.trim();if(!t){$("cmsg2").textContent="Write the text in the box first, then save it.";return}var m2=qrMine();if(m2.indexOf(t)<0)m2.push(t);try{localStorage.setItem("adm-qr",JSON.stringify(m2.slice(-30)))}catch(x){}drawQr();$("cmsg2").textContent="Saved as a quick reply ✓";return}
+ var b=e.target.closest("[data-q]");if(!b)return;var x=$("ctxt");x.value=(x.value.trim()?x.value.trim()+" ":"")+b.getAttribute("data-q");x.value=x.value.slice(0,400);x.focus();$("ccnt").textContent=x.value.length+" / 400"});
+drawQr();
 window.__adminMore=function(){return Promise.all([loadFeed(),loadThreads()])};
 })();
 </script>
