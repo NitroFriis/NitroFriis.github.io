@@ -48,6 +48,17 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 .tip{position:fixed;z-index:30;pointer-events:none;background:#0a1c14;border:1px solid var(--gold);border-radius:8px;padding:4px 8px;font-size:.82rem;color:#fff;white-space:nowrap}
 .empty{color:var(--mute);font-size:.88rem;padding:20px 0;text-align:center}
 [hidden]{display:none!important}
+/* tiles */
+nav.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+nav.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:128px;padding:14px 8px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#1c4a30,#12301f);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,transform .15s}
+nav.tiles a:hover,nav.tiles a:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+nav.tiles i{font-style:normal;font-size:1.9rem;line-height:1;color:var(--gold)}
+nav.tiles b{font:700 1.05rem Georgia,serif;color:var(--gold);overflow-wrap:anywhere}
+nav.tiles small{color:var(--mute);font-size:.78rem;line-height:1.3}
+@media(max-width:520px){nav.tiles{gap:7px}nav.tiles a{min-height:112px;padding:10px 4px}nav.tiles b{font-size:.9rem}nav.tiles i{font-size:1.6rem}nav.tiles small{font-size:.7rem}}
+.back{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.back a{display:inline-block;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:600 .9rem system-ui,sans-serif}
+#panel .sec{margin-top:14px}
 </style>
 </head>
 <body>
@@ -58,9 +69,18 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 <div class="row"><input id="key" type="password" placeholder="Admin key" autocomplete="off" aria-label="Admin key"><button id="load">Open</button></div>
 <p class="msg" id="msg" role="status"></p>
 <div id="panel" hidden>
-<nav class="tabs" aria-label="Sections">
-<a href="#s-dash">Dashboard</a><a href="#s-stats">Statistics</a><a href="#s-orders">Orders</a><a href="#s-users">Pi accounts</a><a href="#s-guests">Guests</a><a href="#s-pay">Send Pi</a><a href="#s-bgb">BricoGB &amp; shops</a><a href="#s-rev">Reviews</a><a href="#s-news">News &amp; promos</a>
+<nav class="tiles" id="tiles" aria-label="Sections">
+<a href="#s-dash"><i>📊</i><b>Dashboard</b><small>Today at a glance</small></a>
+<a href="#s-stats"><i>📈</i><b>Statistics</b><small>Sales and charts</small></a>
+<a href="#s-orders"><i>🧾</i><b>Orders</b><small><span data-c="c-orders">0</span> orders</small></a>
+<a href="#s-users"><i>π</i><b>Pi accounts</b><small><span data-c="c-users">0</span> accounts</small></a>
+<a href="#s-guests"><i>👤</i><b>Guests</b><small><span data-c="c-guests">0</span> guests</small></a>
+<a href="#s-pay"><i>💸</i><b>Send Pi</b><small>Refund or gift</small></a>
+<a href="#s-bgb"><i>🔧</i><b>BricoGB &amp; shops</b><small><span data-c="c-bw">0</span> workers · <span data-c="c-bj">0</span> requests · <span data-c="c-sh">0</span> shops</small></a>
+<a href="#s-rev"><i>★</i><b>Reviews</b><small><span data-c="c-rev">0</span> reviews</small></a>
+<a href="#s-news"><i>📣</i><b>News &amp; promos</b><small>Messages and codes</small></a>
 </nav>
+<div class="back" id="back" hidden><a href="#">← All sections</a></div>
 
 <section class="sec" id="s-dash"><h2>Dashboard <button class="ghost" id="reload" style="margin-left:auto">Refresh all</button></h2>
 <div class="kpis" id="kpis"></div></section>
@@ -252,6 +272,16 @@ $("payouts").addEventListener("click",function(e){var c=e.target.closest(".o");i
  if(e.target.classList.contains("pretry")){pmsg("Checking…");post("/admin/payout-retry",{}).then(function(){pmsg("Checked.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}
  if(e.target.classList.contains("pdel")){if(!confirm("Remove this payout from the list? The Pi already sent stays sent."))return;post("/admin/delete",{k:"a2u:"+c.dataset.id}).then(function(){pmsg("Removed from the list.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}
  if(e.target.classList.contains("pcancel")){if(!confirm("Cancel this payout?"))return;post("/admin/payout-cancel",{id:c.dataset.id}).then(function(){pmsg("Cancelled.")}).catch(function(x){pmsg("Error: "+(x&&x.error||""))}).then(again)}});
+})();
+</script>
+<script>
+/* tiles: one section at a time */
+(function(){
+var S=[].slice.call(document.querySelectorAll("#panel section.sec")),T=document.getElementById("tiles"),B=document.getElementById("back");
+function route(){var id=location.hash.slice(1),one=S.some(function(s){return s.id===id});
+ S.forEach(function(s){s.hidden=one?s.id!==id:true});T.hidden=one;B.hidden=!one;window.scrollTo(0,0)}
+function counts(){[].forEach.call(T.querySelectorAll("[data-c]"),function(x){var e=document.getElementById(x.dataset.c);if(e&&x.textContent!==e.textContent)x.textContent=e.textContent})}
+window.addEventListener("hashchange",route);route();counts();setInterval(counts,1000);
 })();
 </script>
 </body>
