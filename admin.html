@@ -36,6 +36,17 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 .kpi span{display:block;color:var(--mute);font-size:.82rem}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts input{flex:1;min-width:90px;padding:7px 9px}.acts button{padding:7px 10px}
 .w{font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+.qm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qm button{padding:5px 10px;font-size:.82rem}
+.charts{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:760px){.charts{grid-template-columns:1fr 1fr}.charts .wide{grid-column:1/-1}}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.chart h3{margin:0 0 10px;font:700 1rem Georgia,serif;color:var(--ink)}
+.vb{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--line);padding-top:16px}.vb .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;cursor:default}
+.vb .b{background:var(--gold);border-radius:4px 4px 0 0;min-height:0}.vb .c:hover .b{filter:brightness(1.15)}
+.vl{display:flex;gap:2px;margin-top:4px}.vl span{flex:1;text-align:center;font-size:.7rem;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:6px 10px;align-items:center;font-size:.86rem}.hb .l{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t{display:flex;align-items:center;gap:6px}.hb .b{height:14px;background:var(--gold);border-radius:0 4px 4px 0;min-width:2px}.hb .v{color:var(--mute);font-size:.8rem;white-space:nowrap}
+.chart details{margin-top:8px}.chart summary{cursor:pointer;color:var(--mute);font-size:.82rem}.chart table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:6px}.chart td{padding:3px 4px;border-bottom:1px solid var(--line)}.chart td:last-child{text-align:right}
+.tip{position:fixed;z-index:30;pointer-events:none;background:#0a1c14;border:1px solid var(--gold);border-radius:8px;padding:4px 8px;font-size:.82rem;color:#fff;white-space:nowrap}
+.empty{color:var(--mute);font-size:.88rem;padding:20px 0;text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -48,12 +59,23 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 <p class="msg" id="msg" role="status"></p>
 <div id="panel" hidden>
 <nav class="tabs" aria-label="Sections">
-<a href="#s-dash">Dashboard</a><a href="#s-orders">Orders</a><a href="#s-users">Pi accounts</a><a href="#s-guests">Guests</a><a href="#s-pay">Send Pi</a><a href="#s-bgb">BricoGB &amp; shops</a><a href="#s-rev">Reviews</a><a href="#s-news">News &amp; promos</a>
+<a href="#s-dash">Dashboard</a><a href="#s-stats">Statistics</a><a href="#s-orders">Orders</a><a href="#s-users">Pi accounts</a><a href="#s-guests">Guests</a><a href="#s-pay">Send Pi</a><a href="#s-bgb">BricoGB &amp; shops</a><a href="#s-rev">Reviews</a><a href="#s-news">News &amp; promos</a>
 </nav>
 
 <section class="sec" id="s-dash"><h2>Dashboard <button class="ghost" id="reload" style="margin-left:auto">Refresh all</button></h2>
 <div class="kpis" id="kpis"></div></section>
 
+<section class="sec" id="s-stats"><h2>Statistics</h2>
+<p class="sub">Paid orders only (Pi orders, and cash orders once collected). Amounts in dollars.</p>
+<div class="row" style="margin-bottom:10px"><select id="per" aria-label="Period"><option value="m">This month</option><option value="30">Last 30 days</option><option value="y">This year</option><option value="all" selected>All time</option></select></div>
+<div class="kpis" id="skpis" style="margin-bottom:12px"></div>
+<div class="charts">
+<div class="chart wide"><h3>Sales per month · last 12 months</h3><div id="ch-month"></div></div>
+<div class="chart"><h3>Sales by division</h3><div id="ch-div"></div></div>
+<div class="chart"><h3>Top products</h3><div id="ch-prod"></div></div>
+<div class="chart"><h3>Top cities · orders</h3><div id="ch-city"></div></div>
+<div class="chart"><h3>Best customers</h3><div id="ch-cust"></div></div>
+</div></section>
 <section class="sec" id="s-orders"><h2>Orders <span class="c" id="c-orders">0</span></h2>
 <p class="sub">Pi orders and cash on delivery orders. Change the status and the client gets a notification. For cash orders, choose "delivered" (or "paid") when you get the money: the client then gets the points.</p>
 <div class="row"><select id="flt" aria-label="Show"><option value="">All orders</option><option value="todo">To do (not delivered)</option><option value="cash">Cash on delivery</option><option value="approved">Waiting for Pi payment</option><option>ordered</option><option>paid</option><option>preparing</option><option>on the way</option><option>delivered</option><option>cancelled</option></select><input id="oq" placeholder="Search name, phone, order #" aria-label="Search orders"></div>
@@ -97,6 +119,7 @@ nav.tabs a:hover{border-color:var(--gold);color:var(--gold)}
 <div id="promos"></div></section>
 </div>
 </main>
+<script src="names.js"></script>
 <script>
 (function(){
 var API=(location.hostname.indexOf("benjemaa-staging")>=0?"https://benjemaa-pay.kratosfiras.workers.dev":"https://benjemaa-pay-main.kratosfiras.workers.dev"),KEY="";
@@ -134,11 +157,11 @@ function dash(){now=Date.now();var paid=ORD.filter(function(o){return o.status!=
 /* orders */
 function drawOrders(){var f=$("flt").value,q=$("oq").value.trim(),l=ORD.filter(function(o){return (!f||(f==="todo"?["ordered","paid","preparing","on the way"].indexOf(o.status)>=0:f==="cash"?o.pay==="cash":o.status===f))&&has([o.paymentId,o.name,o.phone,o.address,o.who],q)});
  $("c-orders").textContent=ORD.length;
- $("orders").innerHTML=l.length?l.map(function(o){var it=(o.items||[]).map(function(x){return esc(x[0])+" × "+esc(x[1])}).join(", "),cash=o.pay==="cash";
+ $("orders").innerHTML=l.length?l.map(function(o){var it=(o.items||[]).map(function(x){return esc(BJG_NAME(x[0]))+" × "+esc(x[1])}).join(", "),cash=o.pay==="cash";
   return '<div class="o" data-id="'+esc(o.paymentId)+'"><h3>#'+esc(String(o.paymentId).slice(-6))+'<span class="tag">'+esc(o.status==="approved"?"waiting for payment":o.status)+'</span>'+(cash?'<span class="tag cash">cash on delivery</span>':'<span class="tag">Pi</span>')+'<span class="mut" style="font-size:.85rem">'+esc(o.who||uname(o.piUser))+'</span></h3>'
   +'<p>'+it+'</p><p>'+esc(o.name)+' · <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a> · '+esc(o.address)+'</p>'
   +'<p class="mut">'+dt(o.created)+' · $'+esc(o.usd)+(o.off?' (−$'+esc(o.off)+(o.promo?' '+esc(o.promo):'')+(o.usePts?' '+esc(o.usePts)+' pts':'')+')':'')+' · '+(cash?'to collect $'+((Number(o.usd)||0)-(Number(o.off)||0)).toFixed(2)+(o.counted?' (collected)':''):esc(o.amountPi)+' Pi')+(o.refs?' · BricoGB '+esc(o.refs):'')+'</p>'
-  +'<div class="row" style="margin-top:6px"><select aria-label="New status">'+ST.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select><input placeholder="Message to the client (optional)" maxlength="200" value="'+esc(o.msg||"")+'"><button class="save">Save</button></div></div>'}).join(""):'<p class="mut">No orders.</p>'}
+  +'<div class="row" style="margin-top:6px"><select aria-label="New status">'+ST.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join("")+'</select><input placeholder="Message to the client (optional)" maxlength="200" value="'+esc(o.msg||"")+'"><button class="save">Save</button></div>'+qmRow()+'</div>'}).join(""):'<p class="mut">No orders.</p>'}
 /* accounts */
 function acts(id,guest,blocked,u){return '<div class="acts" data-id="'+esc(id)+'" data-u="'+esc(u||"")+'"><input type="number" placeholder="± points" class="pv"><button class="ghost" data-a="points">Points</button><input placeholder="Message" maxlength="200" class="nv"><button class="ghost" data-a="note">Notify</button>'
  +(guest?'':'<button class="ghost" data-a="pay">Send Pi</button>')+'<button class="'+(blocked?'':'danger')+'" data-a="'+(blocked?'unblock':'block')+'">'+(blocked?'Unblock':'Block')+'</button>'+(guest?'<button class="danger" data-a="delete">Delete</button>':'')+'</div>'}
@@ -172,18 +195,49 @@ function stars(n){return "★★★★★".slice(0,n)+'<span style="opacity:.3">
 function drawRevs(){$("c-rev").textContent=REVS.length;
  $("revs").innerHTML=REVS.map(function(r){return '<div class="o"><h3><span style="color:var(--gold)">'+stars(r.s||0)+'</span> '+esc(r.item)+'</h3><p>'+(r.x?esc(r.x):'<span class="mut">No text</span>')+'</p><p class="mut">'+esc(/^Guest /.test(r.u)?r.u:"@"+r.u)+' · '+dt(r.t)+'</p><div class="acts">'+del(r.key,"this review")+'</div></div>'}).join("")||'<p class="mut">No reviews yet.</p>'}
 function promos(){return get("/admin/promos").then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,10)):"No end date")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
+/* quick messages, invoices, statistics */
+var QM=[["Confirmed","preparing","Your order is confirmed and being prepared."],["On the way","on the way","Our driver is on the way. Please keep your phone close."],["Delivered","delivered","Delivered. Thank you for your order!"],["Cash received","paid","We received your payment. Thank you!"],["Out of stock","cancelled","Sorry, an item is out of stock. We will call you."]];
+function qmRow(){return '<div class="qm">'+QM.map(function(q,i){return '<button type="button" class="ghost qmb" data-i="'+i+'">'+esc(q[0])+'</button>'}).join("")+'<button type="button" class="ghost inv">Invoice</button></div>'}
+var INVQ={};
+window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||e.data.type!=="bjg-invoice-ready")return;var o=INVQ[e.data.id];if(o&&e.source)e.source.postMessage({type:"bjg-invoice",order:o},location.origin)});
+function paidList(){return ORD.filter(function(o){return o.status!=="approved"&&o.status!=="cancelled"&&(o.pay!=="cash"||o.counted)})}
+function net(o){return (Number(o.usd)||0)-(Number(o.off)||0)}
+function inPer(o){var p=$("per").value,d=new Date(o.paid||o.created),n=new Date();if(p==="all")return true;if(p==="m")return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();if(p==="y")return d.getFullYear()===n.getFullYear();return n-d<30*DAY}
+var CITIES=["Douz","Kebili","Souk Lahad","Jemna","Faouar","Golaa","Zaafrane","Tozeur","Nefta","Gabes","Gafsa","Medenine","Djerba","Zarzis","Tataouine","Sfax","Sousse","Monastir","Mahdia","Kairouan","Nabeul","Hammamet","Bizerte","Ariana","Ben Arous","La Marsa","Manouba","Tunis","Beja","Jendouba","Kef","Siliana","Kasserine","Sidi Bouzid","Zaghouan"];
+function city(a){a=String(a||"");var l=a.toLowerCase();for(var i=0;i<CITIES.length;i++)if(l.indexOf(CITIES[i].toLowerCase())>=0)return CITIES[i];var f=a.split(/[,\n]/)[0].trim();return f?f.charAt(0).toUpperCase()+f.slice(1,24):"Unknown"}
+function hbars(el,rows,fmt){rows=rows.filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);if(!rows.length){$(el).innerHTML='<p class="empty">No sales in this period.</p>';return}
+ var mx=rows[0][1];$(el).innerHTML='<div class="hb">'+rows.map(function(r){return '<span class="l" title="'+esc(r[0])+'">'+esc(r[0])+'</span><span class="t" data-tip="'+esc(r[0]+": "+fmt(r[1]))+'"><span class="b" style="width:'+Math.max(1,r[1]/mx*78)+'%"></span><span class="v">'+esc(fmt(r[1]))+'</span></span>'}).join("")+'</div>'
+ +'<details><summary>Table</summary><table>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(fmt(r[1]))+'</td></tr>'}).join("")+'</table></details>'}
+function usd(v){return "$"+(Math.round(v*100)/100).toFixed(2)}
+function stats(){var all=paidList(),L=all.filter(inPer),tot=L.reduce(function(s,o){return s+net(o)},0),pi=L.filter(function(o){return o.pay!=="cash"}),cash=L.filter(function(o){return o.pay==="cash"});
+ $("skpis").innerHTML=kpi("Sales",usd(tot),L.length+" paid orders")+kpi("Average order",L.length?usd(tot/L.length):"–","per paid order")+kpi("Paid with Pi",usd(pi.reduce(function(s,o){return s+net(o)},0)),pi.length+" orders")+kpi("Paid cash",usd(cash.reduce(function(s,o){return s+net(o)},0)),cash.length+" orders");
+ var n=new Date(),ms=[];for(var i=11;i>=0;i--){var d=new Date(n.getFullYear(),n.getMonth()-i,1);ms.push({y:d.getFullYear(),m:d.getMonth(),v:0,k:d.toLocaleString("en",{month:"short"})+(d.getMonth()===0||i===11?" "+String(d.getFullYear()).slice(2):"")})}
+ all.forEach(function(o){var d=new Date(o.paid||o.created);ms.forEach(function(x){if(x.y===d.getFullYear()&&x.m===d.getMonth())x.v+=net(o)})});
+ var mx=Math.max.apply(null,ms.map(function(x){return x.v}))||1;
+ $("ch-month").innerHTML='<div class="vb">'+ms.map(function(x){return '<div class="c" data-tip="'+esc(x.k+": "+usd(x.v))+'"><div class="b" style="height:'+(x.v/mx*100)+'%"></div></div>'}).join("")+'</div><div class="vl">'+ms.map(function(x){return '<span>'+esc(x.k.split(" ")[0])+'</span>'}).join("")+'</div>'
+  +'<details><summary>Table</summary><table>'+ms.map(function(x){return '<tr><td>'+esc(x.k)+'</td><td>'+usd(x.v)+'</td></tr>'}).join("")+'</table></details>';
+ var dv={},pr={},ct={},cu={};
+ L.forEach(function(o){var f=net(o)/((Number(o.usd)||1));(o.items||[]).forEach(function(it){var p=(window.PRICES&&PRICES[it[0]])||0,v=p*it[1]*f,dn=BJG_DIV(it[0]),nm=BJG_NAME(it[0]);dv[dn]=(dv[dn]||0)+v;pr[nm]=(pr[nm]||0)+v});
+  var c=city(o.address);ct[c]=(ct[c]||0)+1;var w=o.who||uname(o.piUser)||o.name||"?";cu[w]=(cu[w]||0)+net(o)});
+ var ob=function(m){return Object.keys(m).map(function(k){return [k,m[k]]})};
+ hbars("ch-div",ob(dv),usd);hbars("ch-prod",ob(pr),usd);hbars("ch-city",ob(ct),function(v){return v+(v>1?" orders":" order")});hbars("ch-cust",ob(cu),usd)}
+var tipEl=null;
+document.addEventListener("pointerover",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(!t){if(tipEl)tipEl.hidden=true;return}if(!tipEl){tipEl=document.createElement("div");tipEl.className="tip";document.body.appendChild(tipEl)}tipEl.textContent=t.getAttribute("data-tip");tipEl.hidden=false;var r=t.getBoundingClientRect();tipEl.style.left=Math.max(6,Math.min(innerWidth-tipEl.offsetWidth-6,r.left+r.width/2-tipEl.offsetWidth/2))+"px";tipEl.style.top=Math.max(6,r.top-34)+"px"});
+document.addEventListener("scroll",function(){if(tipEl)tipEl.hidden=true},true);
 /* loading */
 function loadAccounts(){return Promise.all([get("/admin/users"),get("/admin/guests")]).then(function(a){USERS=a[0].users||[];GUESTS=a[1].guests||[];drawUsers();drawGuests();drawOrders();dash()})}
 function loadAll(){msg("Loading…");now=Date.now();
  get("/orders").then(function(l){ORD=l;$("panel").hidden=false;drawOrders();
   return Promise.all([loadAccounts(),get("/admin/payouts").then(drawPayouts),get("/bgb/all").then(function(j){BGB={workers:j.workers||[],jobs:j.jobs||[],merchants:j.merchants||[]};drawBgb()}),get("/admin/reviews").then(function(j){REVS=j.reviews||[];drawRevs()}),promos()])})
- .then(function(){dash();msg("Up to date · "+new Date().toLocaleTimeString().slice(0,5))})
+ .then(function(){return fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){window.PRICES=j.usd||{}}).catch(function(){})}).then(function(){dash();stats();msg("Up to date · "+new Date().toLocaleTimeString().slice(0,5))})
  .catch(function(e){msg(e&&e.error==="forbidden"?"Wrong admin key.":"Could not load everything. Is the worker updated?");dash()})}
 $("load").onclick=function(){KEY=$("key").value.trim();if(KEY)loadAll()};
 $("key").addEventListener("keydown",function(e){if(e.key==="Enter")$("load").click()});
-$("reload").onclick=loadAll;$("flt").onchange=drawOrders;$("oq").oninput=drawOrders;$("uq").oninput=drawUsers;$("gq").oninput=drawGuests;
-$("orders").addEventListener("click",function(e){if(!e.target.classList.contains("save"))return;var c=e.target.closest(".o"),id=c.dataset.id;
- e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
+$("reload").onclick=loadAll;$("per").onchange=stats;$("flt").onchange=drawOrders;$("oq").oninput=drawOrders;$("uq").oninput=drawUsers;$("gq").oninput=drawGuests;
+$("orders").addEventListener("click",function(e){var c0=e.target.closest(".o");if(c0&&e.target.classList.contains("qmb")){var q=QM[+e.target.dataset.i];c0.querySelector("select").value=q[1];c0.querySelector("input").value=q[2];c0.querySelector(".save").focus();msg("Message ready. Tap Save to send it.");return}
+ if(c0&&e.target.classList.contains("inv")){var oid=c0.dataset.id;INVQ[oid]=ORD.filter(function(o){return o.paymentId===oid})[0];window.open("invoice.html#admin=1&id="+encodeURIComponent(oid),"_blank");return}
+ if(!e.target.classList.contains("save"))return;var c=e.target.closest(".o"),id=c.dataset.id;
+ e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash();stats()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
 $("users").addEventListener("click",function(e){var c=e.target.closest(".cw");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.w).then(function(){msg("Wallet copied.")});return}onActs(e)});
 $("guests").addEventListener("click",onActs);
 document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;

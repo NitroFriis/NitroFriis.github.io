@@ -295,7 +295,7 @@ var STEPS=["paid","preparing","on the way","delivered"],CSTEPS=["ordered","prepa
 function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
  if(o.status!=="cancelled"){bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+(cash?"Ordered":"Paid")+'</span><span>Preparing</span><span>On the way</span><span>Delivered</span></div>'}
  var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return esc(iname(a[0]))+" × "+esc(a[1])}).join("<br>");
- return '<li class="rc"><h3>Order #'+esc(String(o.id).slice(-6))+' <span>'+esc(st)+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?"Pay on delivery":esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+'</li>'}
+ return '<li class="rc"><h3>Order #'+esc(String(o.id).slice(-6))+' <span>'+esc(st)+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?"Pay on delivery":esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">Invoice</a></p>':'')+'</li>'}
 function accDraw(){var B=window.bjg;if(!B)return;var on=B.signed(),gu=B.isGuest();$("a-out").hidden=on;$("a-in").hidden=!on;$("a-gnote").hidden=!gu;$("a-shr").hidden=gu;$("a-logout").textContent=gu?"Leave guest mode":"Sign out";if(!on){ACC=null;gRender();return}
  $("a-user").textContent=gu?B.gname():"@"+B.user();B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;
   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(2),"pi");$("a-pts").style.gridTemplateColumns="1fr 1fr";
@@ -345,7 +345,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="bjg.js?v=6" defer></script>
+<script src="bjg.js?v=7" defer></script>
 <script src="pi-rate.js?v=4" defer></script>
 </body>
 </html>
