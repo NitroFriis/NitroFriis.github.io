@@ -93,9 +93,14 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 /* gwbprice */.gp{margin:8px 0 0!important;color:var(--gold)!important;font-weight:600;font-size:.85rem!important;line-height:1.4}
 .ctot{display:grid;gap:6px;margin:0 0 12px}.ctot:empty{display:none}.ctot span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.ctot small{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.ctot b{font-size:.85rem;color:#fff}.ctot .pi{border-color:var(--gold)}
+/* 3 per row (user 2026-12-04) */.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.pcard div{padding:6px 7px 9px!important}
+.pcard h3{font-size:.92rem!important;line-height:1.15!important}
+.pcard p{font-size:.7rem!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard p.gp{-webkit-line-clamp:1;font-weight:700;color:var(--gold)!important}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=6">
+<link rel="stylesheet" href="look.css?v=7">
 </head>
 <body data-hero="hero/6.jpg,hero/10.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>

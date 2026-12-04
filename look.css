@@ -171,3 +171,4 @@ img.sk{background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,228,
 @keyframes skel{from{background-position:150% 0}to{background-position:-150% 0}}
 html[data-theme=light] img.sk{background-image:linear-gradient(100deg,rgba(184,134,43,.06) 20%,rgba(184,134,43,.18) 40%,rgba(184,134,43,.06) 60%)}
 @media (prefers-reduced-motion:reduce){body::before,body::after,main,#splash,#splash *,.spark,img.sk{animation:none!important}#splash{display:none}}
+/* no sideways scrolling on phones */html,body{overflow-x:clip}
