@@ -1,0 +1,79 @@
+/* BEN JEMAA GROUPE shared look (all pages except admin). Page hero, gold titles, glass cards. */
+main{position:relative}
+.phero{position:relative;margin:0 calc(50% - 50vw) 8px;min-height:300px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 78px) 20px 22px;isolation:isolate}
+.phero.photo{min-height:min(62vh,460px)}
+.phero .pslides,.phero .pslides i{position:absolute;inset:0;z-index:-2}
+.phero .pslides i{background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease,transform 7s linear}
+.phero .pslides i.on{opacity:1;transform:scale(1)}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,34,24,.6) 0%,rgba(12,34,24,.1) 30%,rgba(12,34,24,.35) 60%,rgba(12,34,24,.92) 88%,#0c2218 100%)}
+.phero.amb{background:radial-gradient(120% 80% at 50% 0%,#1f5a3b 0%,#0c2218 70%)}
+.phero.amb::after{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(2px 2px at 12% 30%,rgba(255,224,150,.9),transparent 60%),radial-gradient(1.5px 1.5px at 28% 62%,rgba(255,224,150,.7),transparent 60%),radial-gradient(2px 2px at 46% 22%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.5px 1.5px at 64% 48%,rgba(255,224,150,.8),transparent 60%),radial-gradient(2px 2px at 82% 28%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.5px 1.5px at 90% 70%,rgba(255,224,150,.7),transparent 60%),radial-gradient(1.5px 1.5px at 8% 80%,rgba(255,255,255,.6),transparent 60%),radial-gradient(2px 2px at 56% 82%,rgba(255,224,150,.6),transparent 60%),radial-gradient(40% 35% at 50% 35%,rgba(224,180,74,.22),transparent 70%);animation:pdust 14s ease-in-out infinite alternate}
+@keyframes pdust{0%{transform:translateY(0) scale(1);opacity:.75}100%{transform:translateY(-4%) scale(1.06);opacity:1}}
+.phero .pin{position:relative;max-width:640px}
+.phero .dlogo{width:118px!important;height:118px!important;margin:0 auto 10px!important;animation:pglow 3.5s ease-in-out infinite}
+@keyframes pglow{0%,100%{filter:brightness(1.2) drop-shadow(0 0 2px rgba(255,220,130,.9)) drop-shadow(0 0 7px rgba(224,180,74,.75)) drop-shadow(0 0 18px rgba(224,180,74,.35))}50%{filter:brightness(1.35) drop-shadow(0 0 3px rgba(255,230,160,1)) drop-shadow(0 0 14px rgba(255,214,120,.9)) drop-shadow(0 0 36px rgba(224,180,74,.55))}}
+.phero .plogo{animation:pglow 3.5s ease-in-out infinite}
+.phero h1{margin:4px 0 0!important;font-size:2.5rem;letter-spacing:.04em;background:linear-gradient(100deg,#b8862b 0%,#e0b44a 30%,#fff1c4 45%,#e0b44a 60%,#b8862b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(224,180,74,.4));animation:pshine 5s linear infinite}
+@keyframes pshine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.phero .tag,.phero .lead{margin:8px auto 0!important;font:italic 600 1.3rem/1.3 "Cormorant Garamond",Georgia,serif!important;color:var(--ink)!important;text-shadow:0 2px 10px rgba(0,0,0,.8)!important;max-width:30em}
+.phero .pbadge{margin:0 auto 6px}
+a.back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:20px;z-index:5;margin:0}
+html[dir=rtl] a.back{left:auto;right:20px}
+/* section titles: gold with a soft line under */
+main>section>h2,main>h2{position:relative;padding-bottom:10px}
+main>section>h2::after,main>h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff1c4,#e0b44a,transparent)}
+html[dir=rtl] main>section>h2::after,html[dir=rtl] main>h2::after{left:auto;right:0;background:linear-gradient(270deg,#fff1c4,#e0b44a,transparent)}
+main>section{border-top:0!important;background:linear-gradient(90deg,transparent,rgba(224,180,74,.35),transparent) top/100% 1px no-repeat}
+/* glass cards */
+.card,.ocard,.prod,.pcard,.trip,.post,.tips li,.gate,.box,.panel,.tcard,.mcard,.wcard,.jcard{background:linear-gradient(160deg,rgba(30,74,49,.72),rgba(12,34,24,.6))!important;border-color:rgba(224,180,74,.28)!important;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,230,160,.1);transition:transform .25s,border-color .25s,box-shadow .25s}
+a.card:hover,a.card:active,.pcard:hover{transform:translateY(-2px);border-color:rgba(224,180,74,.65)!important;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 18px rgba(224,180,74,.18)}
+@media (prefers-reduced-motion:reduce){.phero .pslides i{transform:none!important}.phero .dlogo,.phero .plogo,.phero h1,.phero.amb::after{animation:none}}
+
+/* step 1: gold shine sweep on gold buttons (class added by look.js) */
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;top:-10%;left:-70%;width:45%;height:120%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:bshine 4.8s ease-in-out infinite}
+@keyframes bshine{0%{left:-70%}28%{left:135%}100%{left:135%}}
+.shine:active{transform:scale(.97)}
+/* step 6: scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.shine::after{animation:none;display:none}.rv{opacity:1;transform:none;transition:none}}
+/* ===== GOLD MAIN THEME: all light text is gold ===== */
+:root{--ink:#f4e1ad;--mute:#e3c98a;--gold:#e0b44a;--glow:0 0 1px rgba(255,226,150,.6),0 0 8px rgba(224,180,74,.32),0 0 18px rgba(224,180,74,.12)}
+body{color:var(--ink);text-shadow:var(--glow)}
+#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm,.ocard p,.tips li,.lead,p{text-shadow:var(--glow)}
+.card p,.ocard p,.pcard p,.mute,.soon,footer,.pcat,.project>p{color:var(--mute)}
+input,select,textarea,.bjgsearch input,.bjgrev textarea,.bjgbd,.bjgbd input,.bjgbd select,.bjgbd textarea,.bjgbd .x,.bjgtoast,.bjgres a,.bjgc,.bjglang button:not(.on),.galp,.m2 .m2v,.tot b,.ctot b,#ptot b,.divs button:not(.on){color:var(--ink)!important}
+input::placeholder,textarea::placeholder{color:rgba(227,201,138,.6)}
+.tips b,main p>b,main li>b,main p>strong{color:#f7d488}
+/* ===== LIGHT MODE (html[data-theme=light]) = main theme, lighter ===== */
+html[data-theme=light]{--bg:#f8f1df;--card:#fffaf0;--ink:#4e3a12;--mute:#76592a;--line:#e3cf9e;--gold:#b8862b;--btn:#c99a3a;--btnt:#fffdf6;--glow:none;color-scheme:light}
+html[data-theme=light] body{background:radial-gradient(circle at 50% 12%,#fffcf3 0%,#f8f1df 55%,#efe2c2 100%)!important;color:var(--ink)}
+html[data-theme=light] *{text-shadow:none!important}
+html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3,html[data-theme=light] .tips b,html[data-theme=light] main p>b,html[data-theme=light] main li>b{color:#94681a}
+html[data-theme=light] .card,html[data-theme=light] .ocard,html[data-theme=light] .prod,html[data-theme=light] .pcard,html[data-theme=light] .trip,html[data-theme=light] .post,html[data-theme=light] .tips li,html[data-theme=light] .gate,html[data-theme=light] .box,html[data-theme=light] .panel,html[data-theme=light] .intro{background:linear-gradient(160deg,#fffdf7,#f7ecd0)!important;border-color:rgba(184,134,43,.35)!important;box-shadow:0 8px 22px rgba(120,90,30,.12),inset 0 1px 0 #fff!important}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fffdf7!important;border-color:#e3cf9e!important;color:var(--ink)!important}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#a98d55}
+html[data-theme=light] .dlogo{filter:drop-shadow(0 0 3px rgba(184,134,43,.45)) drop-shadow(0 4px 10px rgba(120,90,30,.25))!important}
+html[data-theme=light] .dlogo>circle:first-of-type,html[data-theme=light] .divs .card.has-logo .dlogo{fill:#fffaf0;background:radial-gradient(circle,#fffaf0 62%,transparent 64%)!important}
+html[data-theme=light] .dlogo>:not(circle):not(text),html[data-theme=light] .dlogo>text{filter:none!important}
+html[data-theme=light] .dlogo [fill="#e0b44a"]{fill:#b8862b}html[data-theme=light] .dlogo [stroke="#e0b44a"]{stroke:#b8862b}
+html[data-theme=light] .phero::before,html[data-theme=light] .hero::after{background:linear-gradient(180deg,rgba(248,241,223,.45) 0%,rgba(248,241,223,0) 28%,rgba(248,241,223,.15) 55%,rgba(248,241,223,.9) 86%,#f8f1df 100%)!important}
+html[data-theme=light] .phero.amb{background:radial-gradient(120% 80% at 50% 0%,#fff3cf 0%,#f8f1df 70%)!important}
+html[data-theme=light] .phero .tag,html[data-theme=light] .phero .lead{color:#4e3a12!important}
+html[data-theme=light] .phero h1,html[data-theme=light] .iname{background-image:linear-gradient(100deg,#7d5510 0%,#b8862b 30%,#e9c46a 45%,#b8862b 60%,#7d5510 100%);filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))!important}
+html[data-theme=light] .hsub{color:#94681a!important}
+html[data-theme=light] .hcap{background:rgba(255,250,240,.8)!important;color:var(--ink)!important}
+html[data-theme=light] .ilead{color:#4e3a12!important}
+html[data-theme=light] .ichips a{background:rgba(184,134,43,.08)!important;border-color:rgba(184,134,43,.4)!important}
+html[data-theme=light] .divs .card.has-logo::before{background:radial-gradient(60% 90% at 50% 0%,rgba(224,180,74,.35),transparent 70%),linear-gradient(180deg,#f2dfac,rgba(255,250,240,0))}
+html[data-theme=light] .divs .card.cov::before{background:var(--cover) center/cover}
+html[data-theme=light] .divs .card.cov::after{background:linear-gradient(180deg,rgba(255,250,240,0),rgba(255,250,240,.4) 70%,rgba(255,250,240,.95))}
+html[data-theme=light] .back img,html[data-theme=light] header img{box-shadow:0 0 0 2px rgba(184,134,43,.5),0 4px 14px rgba(120,90,30,.3)!important}
+html[data-theme=light] main>section{background:linear-gradient(90deg,transparent,rgba(184,134,43,.4),transparent) top/100% 1px no-repeat}
+/* theme switch */
+.bjgtheme{position:fixed;left:12px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:21;width:38px!important;height:38px;padding:0!important;border-radius:50%!important;border:1px solid #e0b44a!important;background:rgba(18,48,31,.95)!important;color:#f4e1ad!important;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.bjgtheme svg{width:20px;height:20px}
+html[data-theme=light] .bjgtheme{background:#fffaf0!important;color:#94681a!important;border-color:#c99a3a!important;box-shadow:0 4px 14px rgba(120,90,30,.25)}
+html[data-theme=light] .phero .tag,html[data-theme=light] .phero .lead,html[data-theme=light] .ione,html[data-theme=light] .iname{text-shadow:none!important}
+html[data-theme=light] .bjgb{color:#94681a!important;border-color:#c99a3a!important}
