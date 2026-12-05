@@ -58,7 +58,7 @@ ready(function(){
  if(divs&&page==="index"){
   var s=document.createElement("section");s.id="search";s.setAttribute("aria-labelledby","searcht");
   s.innerHTML='<h2 id="searcht">Search</h2><div class="bjgsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="bjgq" type="search" placeholder="Products, projects, divisions…" aria-label="Search the app" autocomplete="off"></div><ul class="bjgres" id="bjgres"></ul><p class="bjgnone" id="bjgnone" hidden>Nothing found. Try another word.</p>';
-  divs.parentNode.insertBefore(s,divs);
+  var anc=document.getElementById("bjglive")||document.getElementById("partners");if(anc)anc.parentNode.insertBefore(s,anc.nextSibling);else divs.parentNode.insertBefore(s,divs);
   var q=document.getElementById("bjgq"),out=document.getElementById("bjgres"),none=document.getElementById("bjgnone");
   var item=function(e){return '<li><a href="'+e[1]+'">'+(e[3]?'<img src="'+e[3]+'" alt="" loading="lazy">':'<i></i>')+'<span><b>'+e[0]+'</b><small>'+e[2]+'</small></span></a></li>'};
   q.addEventListener("input",function(){var w=norm(q.value).trim().split(" ").filter(Boolean);if(!w.length){out.innerHTML="";none.hidden=true;return}

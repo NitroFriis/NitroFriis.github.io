@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BEN JEMAA GROUPE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 :root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -100,6 +100,19 @@ header.hafter{padding:10px 0 8px}
 .divs .card.has-logo .dlogo{position:relative;background:radial-gradient(circle,#12301f 62%,transparent 64%);border-radius:50%}
 main>section>h2::after{left:50%!important;right:auto!important;transform:translateX(-50%);width:90px!important;background:linear-gradient(90deg,transparent,#fff1c4,#e0b44a,transparent)!important}
 .divs .card.has-logo:hover::before,.divs .card.has-logo:active::before{transform:scale(1.08)}.divs .card.has-logo::before{transition:transform .6s ease}
+/* big title like the logo: "Ben Jemaa" in bold metallic gold, "GROUPE" between two lines */
+.iname{background:none!important;animation:none!important;filter:none!important;-webkit-text-fill-color:initial;color:inherit;display:flex;flex-direction:column;align-items:center;margin:2px 0 4px!important;letter-spacing:0!important}
+.iname .in1{display:block;font:800 clamp(3rem,13.5vw,4.6rem)/1.02 "Playfair Display",Georgia,serif;letter-spacing:.005em;padding:0 .06em .08em;
+ background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,250,225,.95) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff6cf 0%,#f6d97f 26%,#e2b552 48%,#b9862c 62%,#f3d68a 78%,#a8772a 100%);
+ background-size:260% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 0 #5b3d0c) drop-shadow(0 4px 6px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(224,180,74,.45));animation:tshine 5.5s ease-in-out infinite}
+@keyframes tshine{0%,35%{background-position:140% 0,0 0}75%,100%{background-position:-60% 0,0 0}}
+.iname .in2{display:flex;align-items:center;gap:14px;width:min(100%,330px);margin-top:4px;font:700 clamp(.95rem,4vw,1.25rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.55em;text-transform:uppercase;padding-left:.55em;color:#e9c46a;text-shadow:0 0 10px rgba(224,180,74,.55)}
+.iname .in2::before,.iname .in2::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(224,180,74,0),#e0b44a 70%,#f6df98)}
+.iname .in2::after{background:linear-gradient(270deg,rgba(224,180,74,0),#e0b44a 70%,#f6df98)}
+html[data-theme=light] .iname .in1{filter:drop-shadow(0 2px 0 #7a5418) drop-shadow(0 3px 6px rgba(120,90,30,.35))!important;background:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,248,220,.9) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#e9c46a 0%,#c99a3e 30%,#9c6d1f 55%,#d4a84f 75%,#7d5510 100%);background-size:260% 100%,100% 100%;-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .iname .in2{color:#94681a;text-shadow:none}
+@media (prefers-reduced-motion:reduce){.iname .in1{animation:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=13">
@@ -119,10 +132,9 @@ main>section>h2::after{left:50%!important;right:auto!important;transform:transla
 <div class="hdots" aria-hidden="true"></div>
 </div>
 </header>
-<div id="bjglive" class="bjglive notr" hidden></div>
 <header class="hafter">
 <div class="intro">
-<p class="iname">BEN JEMAA GROUPE</p>
+<p class="iname notr" aria-label="BEN JEMAA GROUPE"><span class="in1" aria-hidden="true">Ben Jemaa</span><span class="in2" aria-hidden="true">Groupe</span></p>
 <p class="ilead">brings together brothers who build, grow and create.</p>
 <p class="ione">One app for</p>
 <div class="ichips"><a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Architecture and interior design</a><a href="aes.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M12 3v18M9 9l-1.5 2h3zM15 13l1.5-2h-3z"/></svg>Elevators</a><a href="authentic-taste.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c-3-4-7-4-9-2 3 0 5 1 9 2zM12 11c3-4 7-4 9-2-3 0-5 1-9 2zM12 11c-1-4 1-7 3-8-1 3-2 5-3 8z"/></svg>Dates and olive oil</a><a href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-6 12-3-5-5-2z"/></svg>Travel and adventures</a><a href="beauty.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9z"/><path d="M7 7h10l1 14H6z"/></svg>Beauty products</a><a href="rania.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>Coffee shop</a><a href="mig.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Gaming club</a><a href="bricogb.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/></svg>Service workers and clients</a></div>
@@ -148,6 +160,7 @@ main>section>h2::after{left:50%!important;right:auto!important;transform:transla
 <h2>Our partners</h2>
 <div class="grid divs"><a class="card has-logo" href="vvsion-studio.html"><div><h3>Vvsion Studio</h3><p>Professional photography studio.</p></div><img class="plogo-sm" src="partners/vvsion-studio.png?v=1" alt="" width="64" height="64"></a></div>
 </section>
+<div id="bjglive" class="bjglive notr" hidden></div>
 <p style="text-align:center;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:.95rem"><a href="about.html">About the app</a><a href="news.html">News</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
