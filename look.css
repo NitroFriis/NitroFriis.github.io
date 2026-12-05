@@ -290,3 +290,6 @@ html[data-theme=light] .gic{color:#f6df98}
 .bjgwho .wp svg{width:13px!important;height:13px!important;color:#e0b44a;display:block!important}
 html[data-theme=light] .bjgwho .wp{color:#7d5510;background:rgba(224,180,74,.18)}
 .bjgbar{pointer-events:none}.bjgbar>*{pointer-events:auto}
+/* user 2026-12-05: everything stacked one under the other on the right: @name, light/dark, languages, notifications, messages */
+.bjgbar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-end!important;gap:6px!important}
+.bjgbar .bjgbr{display:none}
