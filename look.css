@@ -293,3 +293,7 @@ html[data-theme=light] .bjgwho .wp{color:#7d5510;background:rgba(224,180,74,.18)
 /* user 2026-12-05: everything stacked one under the other on the right: @name, light/dark, languages, notifications, messages */
 .bjgbar{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-end!important;gap:6px!important}
 .bjgbar .bjgbr{display:none}
+/* language switch: only the chosen language shows; a tap opens the choices */
+.bjglang:not(.open) button:not(.on){display:none!important}
+.bjglang button.on::after{content:"▾";margin-left:3px;font-size:.7em;opacity:.8}
+.bjglang.open button.on::after{content:"▴"}

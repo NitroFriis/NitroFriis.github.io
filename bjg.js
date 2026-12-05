@@ -140,11 +140,11 @@ ready(function(){
  var inPi=function(){return !!window.Pi||/PiBrowser/i.test(navigator.userAgent)};
  who.addEventListener("click",function(e){if(signed()||!inPi())return;e.preventDefault();who.querySelector(".n").textContent="Signing in…";login().catch(function(){drawWho();toast("Sign in did not work. Try again.")})});
  var drawWho=function(){var on=signed(),nm=tok()?"@"+(user()||"me"):gname()||"Guest";who.classList.toggle("out",!on);who.querySelector(".n").textContent=on?nm:"Sign in";who.setAttribute("aria-label",on?"My account "+nm:"Sign in");
-  cBal.hidden=cPts.hidden=!on||isGuest();who.querySelector(".wp").hidden=!on||isGuest();cNtf.hidden=!on;[cNtf,cMsg].forEach(function(c){c.querySelector("i").textContent=""});
+  cBal.hidden=cPts.hidden=!on||isGuest();if(!on||isGuest())who.querySelector(".wp").hidden=true;cNtf.hidden=!on;[cNtf,cMsg].forEach(function(c){c.querySelector("i").textContent=""});
   cMsg.setAttribute("aria-label",T("Contact us"));
   if(on)me().then(function(j){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}var n=(j.notes||[]).filter(function(x){return x.t>seen}).length,p=j.points||0,bal=p*(j.pointValue||0.001),m=j.msgs||0;
    cBal.querySelector(".v").textContent="$"+bal.toFixed(bal<1?3:2);cBal.setAttribute("aria-label",T("Balance")+" $"+bal.toFixed(bal<1?3:2));cBal.title=T("Balance");
-   cPts.querySelector(".v").textContent=String(p);who.querySelector(".wp").innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'+String(p).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" pts";who.setAttribute("aria-label",T("My account")+" "+(tok()?"@"+user():gname())+", "+p+" "+T("points"));cPts.setAttribute("aria-label",p+" "+T("points"));cPts.title=T("Points");
+   cPts.querySelector(".v").textContent=String(p);who.querySelector(".wp").hidden=isGuest();who.querySelector(".wp").innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'+String(p).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" pts";who.setAttribute("aria-label",T("My account")+" "+(tok()?"@"+user():gname())+", "+p+" "+T("points"));cPts.setAttribute("aria-label",p+" "+T("points"));cPts.title=T("Points");
    cNtf.querySelector("i").textContent=n?String(n):"";cNtf.setAttribute("aria-label",T("Notifications")+(n?" "+n:""));cNtf.title=T("Notifications");
    cMsg.querySelector("i").textContent=m?String(m):"";if(m)cMsg.setAttribute("aria-label",T("Contact us")+" "+m)}).catch(function(){})};
  window.bjg.drawBar=function(){meCache=null;drawWho()};
@@ -173,9 +173,9 @@ document.head.appendChild(st3);setDir();
 ready(function(){
  var sw=document.createElement("div");sw.className="bjglang";sw.setAttribute("role","group");sw.setAttribute("aria-label","Language");
  [["en","EN","English"],["fr","FR","Français"],["ar","عر","العربية"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.title=x[2];b.setAttribute("aria-label",x[2]);b.dataset.l=x[0];sw.appendChild(b)});
- document.body.appendChild(sw);window.bjgDock();
+ document.body.appendChild(sw);window.bjgDock();document.addEventListener("click",function(e){if(!sw.contains(e.target))sw.classList.remove("open")});
  var mark=function(){sw.querySelectorAll("button").forEach(function(b){var on=b.dataset.l===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})};mark();
- sw.addEventListener("click",function(e){var l=e.target.dataset&&e.target.dataset.l;if(!l||l===LANG)return;LANG=l;try{localStorage.setItem(LK,l)}catch(err){}setDir();mark();trAll(document.body)});
+ sw.addEventListener("click",function(e){var l=e.target.dataset&&e.target.dataset.l;if(!l)return;if(l===LANG){sw.classList.toggle("open");return}sw.classList.remove("open");LANG=l;try{localStorage.setItem(LK,l)}catch(err){}setDir();mark();trAll(document.body)});
  trAll(document.body);
  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")trNode(m.target);else m.addedNodes.forEach(function(x){if(x.nodeType===3)trNode(x);else if(x.nodeType===1&&!(x.closest&&x.closest(SKIP)))trAll(x)})})}).observe(document.body,{childList:true,characterData:true,subtree:true});
 });
