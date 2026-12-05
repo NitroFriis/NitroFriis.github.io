@@ -163,6 +163,7 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div class="row" style="margin-top:8px"><input id="nlink" placeholder="Link (optional), example: beauty.html"><button id="nsend">Send</button></div>
 <h3 class="sm">Promo codes</h3>
 <div class="row"><input id="pcode" placeholder="CODE" maxlength="20"><input id="ppct" type="number" min="0" max="50" placeholder="% off (0 = delete)"><input id="pdays" type="number" min="0" placeholder="Days (0 = no end)"><button id="padd">Save</button></div>
+<label class="sub" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="ppub"> Show on the home page with a countdown (everyone sees the code)</label>
 <div id="promos"></div></section>
 </div>
 </main>
@@ -241,7 +242,7 @@ function drawBgb(){$("c-bw").textContent=BGB.workers.length;$("c-bj").textConten
 function stars(n){return "★★★★★".slice(0,n)+'<span style="opacity:.3">'+"★★★★★".slice(n)+'</span>'}
 function drawRevs(){$("c-rev").textContent=REVS.length;
  $("revs").innerHTML=REVS.map(function(r){return '<div class="o"><h3><span style="color:var(--gold)">'+stars(r.s||0)+'</span> '+esc(r.item)+'</h3><p>'+(r.x?esc(r.x):'<span class="mut">No text</span>')+'</p><p class="mut">'+esc(/^Guest /.test(r.u)?r.u:"@"+r.u)+' · '+dt(r.t)+'</p><div class="acts">'+del(r.key,"this review")+'</div></div>'}).join("")||'<p class="mut">No reviews yet.</p>'}
-function promos(){return get("/admin/promos").then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,10)):"No end date")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
+function promos(){return get("/admin/promos").then(function(j){$("promos").innerHTML=(j.promos||[]).map(function(p){return '<div class="o"><h3>'+esc(p.code)+'<span class="tag">−'+esc(p.pct)+'%</span></h3><p class="mut">'+(p.until?"Until "+esc(p.until.slice(0,16).replace("T"," "))+" UTC":"No end date")+(p.pub?" · 🏠 On the home page":"")+'</p></div>'}).join("")||'<p class="mut">No promo codes yet.</p>'})}
 /* quick messages, invoices, statistics */
 var QM=[["Confirmed","preparing","Your order is confirmed and being prepared."],["On the way","on the way","Our driver is on the way. Please keep your phone close."],["Delivered","delivered","Delivered. Thank you for your order!"],["Cash received","paid","We received your payment. Thank you!"],["Out of stock","cancelled","Sorry, an item is out of stock. We will call you."]];
 function qmRow(){return '<div class="qm">'+QM.map(function(q,i){return '<button type="button" class="ghost qmb" data-i="'+i+'">'+esc(q[0])+'</button>'}).join("")+'<button type="button" class="ghost inv">Invoice</button><button type="button" class="danger odel">Delete</button></div>'}
@@ -292,7 +293,7 @@ $("gpurge").addEventListener("click",function(){if(!confirm("Delete all old gues
 document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;
  post("/admin/delete",{k:b.dataset.k}).then(function(){msg("Deleted.");var k=b.dataset.k;BGB.workers=BGB.workers.filter(function(x){return "bgbw:"+x.id!==k});BGB.jobs=BGB.jobs.filter(function(x){return "bgbj:"+x.id!==k});BGB.merchants=BGB.merchants.filter(function(x){return "nfpm:"+x.id!==k});REVS=REVS.filter(function(x){return x.key!==k});drawBgb();drawRevs();dash()}).catch(function(x){msg("Error: "+(x&&x.error||""));b.disabled=false})});
 $("nsend").onclick=function(){var t=$("news").value.trim();if(!t)return;post("/admin/news",{text:t,link:$("nlink").value.trim()}).then(function(){$("news").value="";msg("News sent ✓")}).catch(function(){msg("Could not send.")})};
-$("padd").onclick=function(){post("/admin/promo",{code:$("pcode").value,pct:$("ppct").value,days:$("pdays").value}).then(function(j){msg(j.deleted?"Code deleted.":"Code "+j.promo.code+" saved ✓");promos()}).catch(function(e){msg(e&&e.error==="bad code"?"The code must be 3 to 20 letters or numbers.":"Could not save.")})};
+$("padd").onclick=function(){post("/admin/promo",{code:$("pcode").value,pct:$("ppct").value,days:$("pdays").value,pub:$("ppub").checked}).then(function(j){msg(j.deleted?"Code deleted.":"Code "+j.promo.code+" saved ✓");promos()}).catch(function(e){msg(e&&e.error==="bad code"?"The code must be 3 to 20 letters or numbers.":"Could not save.")})};
 $("psend").onclick=function(){var u=$("puser").value.trim(),a=$("pamt").value;if(!u||!a)return pmsg("Write the @username and the amount.");
  if(!confirm("Send "+a+" Pi to "+(u[0]==="@"?u:"@"+u)+"?"))return;$("psend").disabled=true;pmsg("Sending Pi…");
  post("/admin/payout",{username:u,amount:a,memo:$("pmemo").value}).then(function(j){pmsg("Sent ✓ "+j.payout.amt+" Pi to @"+j.payout.u);$("puser").value=$("pamt").value=$("pmemo").value=""}).catch(function(e){pmsg("Not sent: "+(e&&e.error||"error")+(e&&e.detail?" "+JSON.stringify(e.detail):""))}).then(function(){$("psend").disabled=false;get("/admin/payouts").then(function(j){drawPayouts(j);dash()})})};

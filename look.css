@@ -241,3 +241,30 @@ html[dir=rtl] .bjgnew{right:auto;left:14px}
 @keyframes newpulse{0%{box-shadow:0 0 0 0 rgba(255,107,74,.7);transform:scale(1)}50%{transform:scale(1.07)}70%{box-shadow:0 0 0 10px rgba(255,107,74,0)}100%{box-shadow:0 0 0 0 rgba(255,107,74,0);transform:scale(1)}}
 @keyframes newbye{to{opacity:0;transform:scale(.4)}}
 @media (prefers-reduced-motion:reduce){.bjgnew{animation:none}}
+/* dyn 14: promo countdown */
+.bjgpromo{display:grid;gap:10px;margin:14px 0 4px}
+.bjgpromo .pcard{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;text-decoration:none;color:#fff;overflow:hidden;
+ background:linear-gradient(135deg,#123522,#1d4a32);border:1.5px dashed #e0b44a;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 22px rgba(224,180,74,.12)}
+.bjgpromo .pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,241,196,.18) 50%,transparent 60%);background-size:250% 100%;animation:psweep 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes psweep{0%,40%{background-position:130% 0}100%{background-position:-30% 0}}
+.bjgpromo .pgift{font-size:1.7rem;animation:pgift 2.4s ease-in-out infinite}
+@keyframes pgift{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg) scale(1.1)}84%{transform:rotate(10deg) scale(1.1)}92%{transform:rotate(-5deg)}}
+.bjgpromo .ptxt{flex:1;min-width:0;line-height:1.35}
+.bjgpromo .ptxt b{color:#f6d97f;font-size:1.15rem}
+.bjgpromo code{font:800 .95rem/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.08em;padding:2px 7px;border-radius:6px;background:#e0b44a;color:#2a1c05}
+.bjgpromo small{display:block;margin-top:3px;color:#cfe3d6;font-size:.85rem}
+.bjgpromo .pcd{font-variant-numeric:tabular-nums;font-weight:800;color:#ffd77a}
+.bjgpromo .puse{flex:none;padding:8px 12px;border-radius:999px;background:linear-gradient(180deg,#f6d97f,#c9963a);color:#2a1c05;font-weight:800;font-size:.85rem}
+html[data-theme=light] .bjgpromo .pcard{background:linear-gradient(135deg,#fff8e6,#f6ead0);color:#3a2a0c}
+html[data-theme=light] .bjgpromo .ptxt b{color:#94681a}html[data-theme=light] .bjgpromo small{color:#6b5a3a}html[data-theme=light] .bjgpromo .pcd{color:#a8641a}
+.g-cd{font-variant-numeric:tabular-nums;font-weight:700;color:#ffd77a}
+@media (prefers-reduced-motion:reduce){.bjgpromo .pcard::after,.bjgpromo .pgift{animation:none}}
+/* dyn 15: pull to refresh */
+html{overscroll-behavior-y:contain}
+.bjgptr{position:fixed;left:50%;top:0;z-index:2147483000;transform:translate(-50%,-60px);opacity:0;pointer-events:none;will-change:transform}
+.bjgptr.back{transition:transform .28s ease,opacity .28s ease}
+.bjgptr .pr{display:block;width:46px;height:46px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#b8862b,#fff1c4,#e0b44a,#7d5510,#b8862b);box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 14px rgba(224,180,74,.5)}
+.bjgptr img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bjgptr.ready .pr{box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 24px rgba(255,220,120,.95)}
+.bjgptr.spin .pr{animation:ptrspin .6s linear infinite}
+@keyframes ptrspin{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1)}}

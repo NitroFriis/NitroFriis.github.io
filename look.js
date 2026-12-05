@@ -626,3 +626,63 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+
+/* dyn 15: pull to refresh with the BJG logo turning (touch screens, from the top of the page) */
+(function(){
+  if (!("ontouchstart" in window)) return;
+  var MAX = 120, GO = 80, y0 = null, x0 = 0, d = 0, on = false, busy = false, el = null;
+  function ui(){
+    if (el) return el;
+    el = document.createElement("div"); el.className = "bjgptr"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<span class="pr"><img src="bjg-logo-sm-glow.jpg" alt=""></span>';
+    document.body.appendChild(el); return el;
+  }
+  function skip(t){
+    if (document.querySelector("dialog[open]")) return true;
+    if (t.closest && t.closest("input,textarea,select,[contenteditable],.tstrip,.picard,#tview,.wheelbox")) return true;
+    for (var n = t; n && n !== document.body && n.nodeType === 1; n = n.parentNode) {
+      if (n.scrollHeight > n.clientHeight + 2 && n.scrollTop > 0 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return true;
+    }
+    return false;
+  }
+  function set(v){
+    var e = ui(), k = Math.min(1, v / GO);
+    e.style.transform = "translate(-50%," + (v - 60) + "px)";
+    e.style.opacity = String(Math.min(1, v / 40));
+    e.querySelector(".pr").style.transform = "rotate(" + (v * 3) + "deg) scale(" + (.6 + .4 * k) + ")";
+    e.classList.toggle("ready", v >= GO);
+  }
+  function reset(){
+    if (!el) return;
+    el.classList.add("back"); el.style.transform = "translate(-50%,-60px)"; el.style.opacity = "0";
+    setTimeout(function(){ if (el) el.classList.remove("back", "ready"); }, 300);
+  }
+  document.addEventListener("touchstart", function(e){
+    if (busy || e.touches.length !== 1 || (window.scrollY || document.documentElement.scrollTop) > 0 || skip(e.target)) { y0 = null; return; }
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0; on = false;
+  }, { passive: true });
+  document.addEventListener("touchmove", function(e){
+    if (y0 == null) return;
+    var dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+    if (!on) {
+      if (dy > 10 && dy > dx * 1.5 && (window.scrollY || 0) <= 0) on = true;
+      else if (dy < 0 || dx > 12) { y0 = null; return; }
+      else return;
+    }
+    d = Math.min(MAX, Math.max(0, (dy - 10) * .55));
+    if (e.cancelable) e.preventDefault();
+    set(d);
+  }, { passive: false });
+  function end(){
+    if (y0 == null) return; y0 = null;
+    if (!on) return; on = false;
+    if (d >= GO) {
+      busy = true; set(GO); el.classList.add("spin");
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      setTimeout(function(){ location.reload(); }, 650);
+    } else reset();
+    d = 0;
+  }
+  document.addEventListener("touchend", end, { passive: true });
+  document.addEventListener("touchcancel", function(){ y0 = null; on = false; reset(); }, { passive: true });
+})();

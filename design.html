@@ -87,7 +87,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 /* m2add */:root{--btnt:#0c2218}.m2row input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c2218;color:var(--ink)}.m2row input:focus{outline:2px solid var(--gold);outline-offset:1px}.m2row button{font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--gold);color:#0c2218;cursor:pointer}.m2add{margin-top:12px;text-align:left;display:grid;gap:6px}.m2add label{font-weight:600;font-size:.9rem}.m2row{display:flex;gap:8px}.m2row input{flex:1;min-width:0}.m2row button{flex:0 0 auto;padding:10px 14px}.m2msg{margin:0;font-size:.9rem;color:var(--gold);text-align:center}.m2msg .nfplink{margin-top:8px}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=15">
+<link rel="stylesheet" href="look.css?v=17">
 </head>
 <body data-hero="hero/2.jpg,hero/5.jpg,hero/9.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
@@ -1118,7 +1118,7 @@ window.addEventListener("resize",function(){if(g.classList.contains("open"))upd(
 </script>
 <script>(function(){var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll(".project").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c)});document.getElementById("projects").scrollIntoView({behavior:"smooth"})})})();</script>
 
-<script src="look.js?v=15" defer></script>
+<script src="look.js?v=16" defer></script>
 <script src="bjg.js?v=16" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 </body>
