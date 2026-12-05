@@ -180,3 +180,13 @@ svg.dlogo>circle:nth-of-type(2){stroke-opacity:.55!important}
 svg.dlogo .bjgsw{pointer-events:none;mix-blend-mode:screen;filter:none!important}
 html[data-theme=light] .divs .card.has-logo .dlogo{background:none!important}
 html[data-theme=light] .dlogo{filter:drop-shadow(0 0 3px rgba(224,180,74,.6)) drop-shadow(0 4px 10px rgba(80,60,20,.35))!important}
+/* dyn 1: fly to cart */
+.bjgfly{position:fixed;z-index:310;pointer-events:none;object-fit:cover;border-radius:14px;box-shadow:0 0 0 2px #e0b44a,0 8px 26px rgba(0,0,0,.5),0 0 22px rgba(224,180,74,.6);will-change:transform}
+.bjgfly.dot{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#f3d27a 40%,#b8862b);box-shadow:0 0 18px rgba(224,180,74,.9)}
+/* dyn 2: living bottom bar */
+.bjgnav a.on::after{display:none}
+.bjgind{position:absolute;top:0;left:-40px;width:26px;height:3px;margin-left:-13px;border-radius:0 0 3px 3px;background:#e0b44a;box-shadow:0 0 10px rgba(224,180,74,.95),0 0 22px rgba(224,180,74,.5);transition:left .32s cubic-bezier(.3,1.4,.5,1),opacity .2s;pointer-events:none}
+.bjgnav a.tap svg{animation:navtap .42s cubic-bezier(.3,1.6,.5,1)}
+.bjgnav a.mid.tap .ring{animation:bump .45s ease}
+@keyframes navtap{0%{transform:scale(1)}35%{transform:scale(.78) translateY(2px)}70%{transform:scale(1.18) translateY(-4px)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bjgind{transition:none}.bjgnav a.tap svg,.bjgnav a.mid.tap .ring{animation:none}}
