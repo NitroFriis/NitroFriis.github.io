@@ -285,10 +285,10 @@ $("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;calc()}
 $("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".grm");if(!b)return;var d=DIVS.filter(function(v){return v.id===b.dataset.div})[0],c=ls(d.key);delete c[b.dataset.k];try{localStorage.setItem(d.key,JSON.stringify(c))}catch(e){}gRender()});
 window.addEventListener("storage",gRender);
 /* promo code and points */
-var PROMO={code:"",pct:0},ACC=null,PV=0.05;
+var PROMO={code:"",pct:0},ACC=null,PV=0.001;
 function disc(u){var po=Math.min(u*PROMO.pct/100,u/2),pts=0;if(ACC&&$("g-pts").checked)pts=Math.min(ACC.points,Math.floor((u/2-po)/PV+1e-9));return{off:Math.round((po+pts*PV)*100)/100,pts:pts}}
 function offNote(dc,u){var o=$("g-off"),a=[];if(PROMO.pct)a.push("code "+PROMO.code+" −"+PROMO.pct+"%");if(dc.pts)a.push(dc.pts+" points");o.hidden=!dc.off;o.textContent=dc.off?"Discount: −$"+dc.off.toFixed(2)+" ("+a.join(" + ")+"), from $"+u.toFixed(2):"";
- if(ACC&&ACC.points>0){$("g-ptsl").hidden=false;$("g-ptst").textContent="Use my points ("+ACC.points+" points = $"+(ACC.points*PV).toFixed(2)+")"}else $("g-ptsl").hidden=true}
+ if(ACC&&ACC.points>0){$("g-ptsl").hidden=false;$("g-ptst").textContent="Use my points ("+ACC.points+" points = $"+(ACC.points*PV).toFixed(ACC.points*PV<1?3:2)+")"}else $("g-ptsl").hidden=true}
 $("g-pa").addEventListener("click",function(){var c=$("g-promo").value.trim().toUpperCase(),m=$("g-msg");if(!c){PROMO={code:"",pct:0};gRender();return}
  m.textContent="Checking the code…";fetch(API+"/promo?code="+encodeURIComponent(c)).then(function(x){return x.json()}).then(function(j){PROMO=j.pct?{code:c,pct:j.pct}:{code:"",pct:0};m.textContent=j.pct?"Code "+c+": −"+j.pct+"% ✓":"This code is not valid.";gRender()}).catch(function(){m.textContent="Could not check the code."})});
 $("g-pts").addEventListener("change",gRender);
@@ -326,7 +326,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=15" defer></script>
-<script src="bjg.js?v=15" defer></script>
+<script src="bjg.js?v=16" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 <script>
 (function(){

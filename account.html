@@ -44,6 +44,20 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .note{font-size:.9rem;color:var(--mute)}
 #amsg{color:var(--gold);min-height:1.4em;margin:4px 0}
 [hidden]{display:none!important}
+.wheelbox{position:relative;width:min(78vw,280px);aspect-ratio:1;margin:8px auto 14px}
+.wheel{position:absolute;inset:0;border-radius:50%;transition:transform 4.6s cubic-bezier(.12,.72,.1,1);box-shadow:0 0 0 5px #b8862b,0 0 0 8px #f3d68a,0 0 26px rgba(224,180,74,.55),0 10px 26px rgba(0,0,0,.45)}
+.wheel svg{width:100%;height:100%;display:block}
+.wheel text{font:800 15px "Source Sans 3",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}
+.wheel text.g{fill:#3a2606;stroke:rgba(255,246,207,.5)}
+.whub{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 3px #e0b44a,0 2px 8px rgba(0,0,0,.5);object-fit:cover}
+.wptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #f3d68a;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:2}
+.wptr::after{content:"";position:absolute;left:-5px;top:-24px;width:10px;height:10px;border-radius:50%;background:#b8862b}
+#a-spin{display:block;margin:0 auto}
+#a-spin:disabled{opacity:.55;cursor:default}
+.wnote{text-align:center}
+.wheelbox.win .wheel{animation:wglow 1s ease 2}
+@keyframes wglow{50%{box-shadow:0 0 0 5px #b8862b,0 0 0 8px #fff1c4,0 0 46px rgba(255,220,120,.95),0 10px 26px rgba(0,0,0,.45)}}
+@media (prefers-reduced-motion:reduce){.wheel{transition-duration:.6s}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=15">
@@ -74,7 +88,14 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div id="a-in" hidden>
 <p class="ahi"><span>Hello</span> <b id="a-user" class="notr"></b> <button type="button" class="linkbtn" id="a-logout">Sign out</button></p>
 <div class="tot" id="a-pts"></div>
-<p class="note">You get 1 point for each dollar you pay. 100 points = $5 off your next order.</p>
+<p class="note">You get 1 point for each dollar you pay, 1 point when you open the app each day and 2 points for a review. 1000 points = $1 off your next order.</p>
+<h2>Daily wheel</h2>
+<div class="wheelbox">
+<div class="wheel" id="a-wheel" aria-hidden="true"><svg id="a-wsvg" viewBox="-110 -110 220 220"></svg><img src="bjg-logo-sm-glow.jpg" alt="" class="whub"></div>
+<i class="wptr" aria-hidden="true"></i>
+</div>
+<button type="button" class="btn" id="a-spin">Spin the wheel</button>
+<p class="note wnote" id="a-wnote" role="status">Spin once a day and win points.</p>
 <h2>Share and earn</h2>
 <p class="note">When a friend makes a first order with your link, you both get 50 points.</p>
 <button type="button" class="btn" id="a-share">Share my link</button>
@@ -87,7 +108,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=15" defer></script>
-<script src="bjg.js?v=15" defer></script>
+<script src="bjg.js?v=16" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
@@ -113,11 +134,31 @@ document.addEventListener("DOMContentLoaded",function(){
   if(gu){$("g-name").textContent=B.gname();B.me(true).then(function(j){$("g-notes").innerHTML=notes(j.notes)}).catch(function(e){if(e&&e.error==="login")draw()});return}
   if(!pi)return;
   $("a-user").textContent="@"+B.user();
-  B.me(true).then(function(j){var PV=j.pointValue||0.05;
-   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(2),"pi");
-   $("a-notes").innerHTML=notes(j.notes);
+  B.me(true).then(function(j){var PV=j.pointValue||0.001;
+   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(j.points*PV<1?3:2),"pi");
+   $("a-notes").innerHTML=notes(j.notes);wState(j.spin);
    $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="note">'+esc(T("No orders yet. Your Pi orders will show here."))+'</li>'})
   .catch(function(e){msg(e&&e.error==="login"?"Please sign in again.":"Could not load your account.");if(e&&e.error==="login")draw()})}
+ /* daily wheel: the prize is chosen by the server; the wheel only shows it */
+ var WSEG=[],WROT=0,WNEXT=0,wtick=null,WWIN="";
+ function wDraw(pr){if(WSEG.length)return;WSEG=pr.concat(pr);var n=WSEG.length,a=360/n,h="",i,r=104;
+  function pt(d){var t=(d-90)*Math.PI/180;return (r*Math.cos(t)).toFixed(2)+" "+(r*Math.sin(t)).toFixed(2)}
+  for(i=0;i<n;i++){var c=i%2?"url(#wg)":"url(#wd)";h+='<path d="M0 0 L'+pt(i*a)+' A'+r+' '+r+' 0 0 1 '+pt((i+1)*a)+' Z" fill="'+c+'" stroke="#e0b44a" stroke-width="1.5"/>';
+   h+='<text class="'+(i%2?"g":"")+'" transform="rotate('+(i*a+a/2)+') translate(0 -70)" text-anchor="middle" dominant-baseline="middle">'+WSEG[i]+'</text>'}
+  $("a-wsvg").innerHTML='<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#e0b44a"/><stop offset="1" stop-color="#b8862b"/></linearGradient><radialGradient id="wd"><stop offset="0" stop-color="#2c6b4a"/><stop offset="1" stop-color="#123522"/></radialGradient></defs>'+h+'<circle r="104" fill="none" stroke="#f3d68a" stroke-width="2"/>'}
+ function hms(ms){var s=Math.max(0,Math.round(ms/1000)),p=function(x){return (x<10?"0":"")+x};return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+ function wWait(next){WNEXT=Date.now()+next;$("a-spin").disabled=true;clearInterval(wtick);
+  var f=function(){var l=WNEXT-Date.now();if(l<=0){clearInterval(wtick);$("a-spin").disabled=false;$("a-wnote").textContent=T("Spin once a day and win points.");return}$("a-wnote").textContent=(WWIN?WWIN+" · ":"")+T("Come back tomorrow for a new spin")+" · "+hms(l)};f();wtick=setInterval(f,1000)}
+ function wState(sp){if(!sp)return;wDraw(sp.prizes||[1,2,3,5,10]);if(sp.done)wWait(sp.next);else{clearInterval(wtick);$("a-spin").disabled=false;$("a-wnote").textContent=T("Spin once a day and win points.")}}
+ function spin(){var b=$("a-spin");b.disabled=true;$("a-wnote").textContent=T("Good luck…");
+  B.api("/spin",{method:"POST",body:{}}).then(function(j){var n=WSEG.length,a=360/n,idx=j.slot+(Math.random()<.5?0:n/2),jit=(Math.random()-.5)*a*.6;
+   var tgt=360-(idx*a+a/2)+jit,cur=((WROT%360)+360)%360;WROT+=5*360+((tgt-cur+360)%360);$("a-wheel").style.transform="rotate("+WROT+"deg)";
+   setTimeout(function(){var box=document.querySelector(".wheelbox");box.classList.remove("win");void box.offsetWidth;box.classList.add("win");
+    if(window.bjgConfetti)bjgConfetti();if(B.toast)B.toast("+"+j.prize+" "+T("points")+" 🎉");
+    $("a-pts").querySelector("b").textContent=String(j.points);WWIN="+"+j.prize+" "+T("points")+" 🎉";wWait(j.next);
+    setTimeout(draw,2500)},4700)})
+  .catch(function(e){if(e&&e.error==="done"){wWait(e.next||0);return}b.disabled=false;$("a-wnote").textContent=T(e&&e.error==="login"?"Please sign in again.":"Could not spin. Try again.")})}
+ $("a-spin").addEventListener("click",spin);
  if(!B){msg("Could not load. Please refresh the page.");return}
  function signin(){if(!inPi){msg("Open this app in Pi Browser to sign in with Pi.");return}msg("Signing in…");B.login().then(function(){if(B.isGuest())B.leaveGuest();draw()}).catch(function(){msg("Sign in did not work. Try again in Pi Browser.")})}
  $("a-login").addEventListener("click",signin);$("g-login").addEventListener("click",signin);
