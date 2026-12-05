@@ -497,3 +497,132 @@
     else g.d.style.transform = "";
   });
 })();
+
+/* dyn 6: numbers roll to their new value (cart totals, balance, points, calculator, Pi price) */
+(function(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SEL = ".tot b,.bjgc .v,#c-out,#t-cn,#pi-usd,#pi-eur,#pi-tnd,.picard .big";
+  var last = {}, RX = /^([^\d-]*?)(-?\d[\d\s]*(?:[.,]\d+)?)(.*)$/;
+  function key(el){
+    var t = el.closest(".tot");
+    if (t) { var s = el.parentNode && el.parentNode.querySelector("small"); return "tot:" + (t.id || "") + ":" + (s ? s.textContent : ""); }
+    return el.id || (el.className || el.tagName) + ":" + [].indexOf.call(document.querySelectorAll(SEL), el);
+  }
+  function parse(s){
+    var m = RX.exec(String(s).trim()); if (!m) return null;
+    var num = m[2].replace(/\s/g, ""), comma = num.indexOf(",") >= 0 && num.indexOf(".") < 0;
+    var v = parseFloat(num.replace(",", ".")); if (isNaN(v)) return null;
+    var d = (num.split(/[.,]/)[1] || "").length;
+    return { pre: m[1], v: v, d: d, post: m[3], comma: comma };
+  }
+  function fmt(p, v){ var s = v.toFixed(p.d); if (p.comma) s = s.replace(".", ","); return p.pre + s + p.post; }
+  function roll(el, from, to){
+    var t0 = performance.now(), dur = 650, id = (el.__rid || 0) + 1;
+    el.__rid = id; el.__rolling = true;
+    (function step(t){
+      if (el.__rid !== id) return;
+      if (el.__w != null && el.textContent !== el.__w) { el.__rolling = false; el.__w = null; check(el); return; } // the page wrote a newer value: follow it
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from + (to.v - from) * e;
+      el.__cur = v; el.__w = k < 1 ? fmt(to, v) : fmt(to, to.v); el.textContent = el.__w;
+      if (k < 1) requestAnimationFrame(step); else { el.__rolling = false; el.__w = null; }
+    })(t0);
+  }
+  function check(el){
+    if (el.__rolling || el.children.length) return;
+    var p = parse(el.textContent); if (!p) return;
+    var k = key(el), old = el.__cur != null ? el.__cur : last[k]; last[k] = p.v; el.__cur = null;
+    if (old != null && old !== p.v && Math.abs(old - p.v) > 1e-12) roll(el, old, p);
+  }
+  function scan(root){
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches && root.matches(SEL)) check(root);
+    if (root.querySelectorAll) root.querySelectorAll(SEL).forEach(check);
+  }
+  function start(){
+    scan(document.body);
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        var n = m.type === "characterData" ? m.target.parentNode : m.target;
+        if (!n || n.nodeType !== 1) return;
+        if (n.matches && n.matches(SEL)) check(n); else if (n.closest && n.closest(SEL)) check(n.closest(SEL));
+        else m.addedNodes && [].forEach.call(m.addedNodes, scan);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* dyn 10: greeting on the home page by time of day, with the name of the person when signed in */
+(function(){
+  function draw(){
+    var intro = document.querySelector(".intro"); if (!intro) return;
+    var g = intro.querySelector(".bjghi");
+    if (!g) { g = document.createElement("p"); g.className = "bjghi notr"; g.setAttribute("aria-live", "polite"); intro.insertBefore(g, intro.firstChild); }
+    var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
+    var h = new Date().getHours(), p = h >= 5 && h < 12 ? 0 : h >= 12 && h < 18 ? 1 : h >= 18 && h < 22 ? 2 : 3;
+    var W = { en: ["Good morning", "Good afternoon", "Good evening", "Good night"], fr: ["Bonjour", "Bon après-midi", "Bonsoir", "Bonne nuit"], ar: ["صباح الخير", "نهارك سعيد", "مساء الخير", "ليلة سعيدة"] }[lang] || ["Good morning", "Good afternoon", "Good evening", "Good night"];
+    var I = ["☀️", "🌤️", "🌆", "🌙"];
+    var n = ""; try { var u = localStorage.getItem("bjg-tok") && localStorage.getItem("bjg-user"); n = u ? "@" + u : (localStorage.getItem("bjg-guest") && localStorage.getItem("bjg-gname")) || ""; } catch (e) {}
+    var txt = W[p] + (n ? ", " + n : "");
+    if (g.dataset.t === txt) return; g.dataset.t = txt;
+    g.innerHTML = '<span class="ic" aria-hidden="true">' + I[p] + '</span><span class="tx"></span>';
+    g.querySelector(".tx").textContent = txt;
+    g.classList.remove("on"); void g.offsetWidth; g.classList.add("on");
+  }
+  function start(){ draw(); window.addEventListener("bjglogin", function(){ setTimeout(draw, 50); }); setInterval(draw, 60000); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* dyn 12: pulsing "New" badge on new things, until the person has seen them (or 30 days after they were added).
+   To mark something new later, add a line to NEW: page, CSS selector (or text of its title), id, date added. */
+(function(){
+  var NEW = [
+    { p: "explore.html", s: '.trip[data-dir="explore/desert-trip"]', id: "trip-desert", d: "2026-12-04" },
+    { p: "index.html", s: '.divs a[href="explore.html"]', id: "trip-desert", d: "2026-12-04" },
+    { p: "authentic-taste.html", t: ".prod h2", x: "Zit El Cheikh", id: "zit", d: "2026-12-02" },
+    { p: "index.html", s: '.divs a[href="authentic-taste.html"]', id: "zit", d: "2026-12-02" },
+    { p: "index.html", s: '.divs a[href="nefzawapay.html"]', id: "nfp", d: "2026-12-03" },
+    { p: "index.html", s: 'a[href="vvsion-studio.html"]', id: "vvsion", d: "2026-12-03" }
+  ];
+  var DAYS = 30, KEY = "bjg-newseen";
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
+  var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
+  var LB = { fr: "Nouveau", ar: "جديد" }[lang] || "New";
+  function seen(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function see(id){ var s = seen(); if (s[id]) return; s[id] = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} document.querySelectorAll('.bjgnew[data-id="' + id + '"]').forEach(function(b){ b.classList.add("bye"); setTimeout(function(){ b.remove(); }, 400); }); }
+  function fresh(d){ return (Date.now() - Date.parse(d)) / 864e5 <= DAYS; }
+  function badge(el, id){
+    if (!el || el.querySelector('.bjgnew[data-id="' + id + '"]')) return;
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    var b = document.createElement("span"); b.className = "bjgnew notr"; if (getComputedStyle(el).overflow !== "visible") b.classList.add("inside"); b.dataset.id = id; b.textContent = LB;
+    el.appendChild(b);
+    el.addEventListener("click", function(){ see(id); });
+    return b;
+  }
+  function own(el, id){ /* on the item's own page: seen after it stays on screen for 3 seconds */
+    if (!("IntersectionObserver" in window)) return;
+    var t; new IntersectionObserver(function(es){ es.forEach(function(e){ clearTimeout(t); if (e.isIntersecting) t = setTimeout(function(){ see(id); }, 3000); }); }, { threshold: .5 }).observe(el);
+  }
+  function run(){
+    var s = seen();
+    NEW.forEach(function(n){
+      if (n.p !== page || s[n.id] || !fresh(n.d)) return;
+      var el = n.s ? document.querySelector(n.s) : [].filter.call(document.querySelectorAll(n.t), function(h){ return h.textContent.trim() === n.x; }).map(function(h){ return h.closest(".prod,.card,.trip,article,li") || h.parentNode; })[0];
+      if (!el) return;
+      badge(el, n.id);
+      if (!/index\.html$/.test(page)) own(el, n.id);
+    });
+    /* news: the newest post in the last 30 days is new until news.html is opened */
+    if (page === "news.html") {
+      var top = document.querySelector("article.post time[datetime]");
+      if (top) { var id = "news-" + top.getAttribute("datetime"); document.querySelectorAll('article.post time[datetime="' + top.getAttribute("datetime") + '"]').forEach(function(tm){ if (!s[id] && fresh(top.getAttribute("datetime"))) badge(tm.closest("article"), id); }); setTimeout(function(){ document.querySelectorAll("article.post time[datetime]").forEach(function(tm){ see("news-" + tm.getAttribute("datetime")); }); }, 4000); }
+    } else if (page === "index.html") {
+      var a = document.querySelector('a[href="news.html"]');
+      if (a) fetch("news.html", { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(h){
+        var m = /<time datetime="(\d{4}-\d\d-\d\d)"/.exec(h); if (!m) return; var id = "news-" + m[1];
+        if (!seen()[id] && fresh(m[1])) { var b = badge(a, id); if (b) b.classList.add("mini"); }
+      }).catch(function(){});
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
