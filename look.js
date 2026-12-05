@@ -1,3 +1,11 @@
+/* top bar: the light/dark switch and the language switch sit in the bar with notifications and messages; the @name pill is alone above them */
+window.bjgDock = function(){
+  var bar = document.querySelector(".bjgbar"); if (!bar) return;
+  var first = bar.firstChild;
+  [".bjgtheme", ".bjglang"].forEach(function(s){ var e = document.querySelector(s); if (e && e.parentNode !== bar) bar.insertBefore(e, first); });
+  var th = bar.querySelector(".bjgtheme"), lg = bar.querySelector(".bjglang");
+  if (th && lg && th.nextSibling !== lg) bar.insertBefore(th, lg);
+};
 /* Gold line icons in a green circle with a gold ring (the app theme). window.bjgIcon(name) gives the SVG; <i class="gic" data-ic="name"> is filled on load. */
 (function(){
   var P = {
@@ -140,7 +148,7 @@
     var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = light() ? "#f8f1df" : "#0c2218";
   };
   paint();
-  function start(){ document.body.appendChild(btn); remap(); }
+  function start(){ document.body.appendChild(btn); window.bjgDock(); remap(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   window.addEventListener("load", remap);
   var t; new MutationObserver(function(){ if (!light()) return; clearTimeout(t); t = setTimeout(remap, 250); }).observe(document.documentElement, { childList: true, subtree: true });
