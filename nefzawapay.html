@@ -88,6 +88,10 @@ nav.tiles small{color:var(--mute);font-size:.82rem;line-height:1.3}
 #t-join{grid-column:1/-1}
 nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(224,180,74,.35)}
 .back[hidden],main>section[hidden]{display:none!important}
+.secdots{display:flex;justify-content:center;gap:8px;margin:18px 0 0}.secdots[hidden]{display:none}.secdots a{width:9px;height:9px;border-radius:5px;background:var(--line);transition:width .3s,background .3s}.secdots a.on{width:26px;background:var(--gold);box-shadow:0 0 8px rgba(224,180,74,.7)}
+main>section.swl{animation:swl .32s ease}main>section.swr{animation:swr .32s ease}
+@keyframes swl{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main>section.swl,main>section.swr{animation:none}}
 .secb .dlogo{display:block;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;filter:drop-shadow(0 0 6px rgba(224,180,74,.8)) drop-shadow(0 0 14px rgba(224,180,74,.4))!important}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
@@ -328,8 +332,19 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 (function(){
 if(/^#account/.test(location.hash)){location.replace("account.html");return}
 var S=[].slice.call(document.querySelectorAll("main>section[aria-labelledby]")).filter(function(x){return x.id!=="s-what"}),W=document.getElementById("s-what"),B=document.getElementById("secback"),H=document.querySelector("main>a.back:not(.secb)");
+/* dyn 5: swipe left or right to go to the next or previous section, dots show where you are */
+var ORD=[].map.call(document.querySelectorAll("#tiles a"),function(a){return a.getAttribute("href").slice(1)}),NAMES={},DIR=0;
+[].forEach.call(document.querySelectorAll("#tiles a"),function(a){var b=a.querySelector("b");NAMES[a.getAttribute("href").slice(1)]=b?b.textContent:""});
+var D=document.createElement("nav");D.className="secdots";D.setAttribute("aria-label","Sections");
+D.innerHTML=ORD.map(function(k){return '<a href="#'+k+'" aria-label="'+NAMES[k]+'"></a>'}).join("");W.parentNode.insertBefore(D,W.nextSibling);
+function go(step){var i=ORD.indexOf(location.hash.slice(1));if(i<0)return;var j=i+step;if(j<0||j>=ORD.length)return;DIR=step;location.hash=ORD[j];try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+var tx=null;
+document.addEventListener("touchstart",function(e){if(!D.offsetParent||e.touches.length>1||e.target.closest("input,select,textarea,dialog,.tstrip,.qr")){tx=null;return}tx={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener("touchend",function(e){if(!tx)return;var t=e.changedTouches[0],dx=t.clientX-tx.x,dy=t.clientY-tx.y,dt=Date.now()-tx.t;tx=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||dt>700)return;var rtl=document.documentElement.dir==="rtl";go((dx<0)!==rtl?1:-1)},{passive:true});
 function route(){var id=location.hash.slice(1),one=S.some(function(x){return x.getAttribute("aria-labelledby")===id});
- S.forEach(function(x){x.hidden=!one||x.getAttribute("aria-labelledby")!==id});W.hidden=one;B.hidden=!one;H.hidden=one;
+ S.forEach(function(x){var on=one&&x.getAttribute("aria-labelledby")===id;x.hidden=!on;x.classList.remove("swl","swr");if(on)x.classList.add("in");if(on&&DIR){void x.offsetWidth;x.classList.add(DIR>0?"swl":"swr")}});DIR=0;
+ W.hidden=one;B.hidden=!one;H.hidden=one;D.hidden=!one;[].forEach.call(D.querySelectorAll("a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)});
  setTimeout(function(){window.scrollTo(0,0)},0)}
 function count(){var n=0;["tat-cart","design-cart","gwb-cart","bgb-cart"].forEach(function(k){try{n+=Object.keys(JSON.parse(localStorage.getItem(k)||"{}")||{}).length}catch(e){}});
  var e=document.getElementById("t-cn");if(e.textContent!==String(n))e.textContent=n;document.getElementById("t-cart").classList.toggle("hot",n>0)}
