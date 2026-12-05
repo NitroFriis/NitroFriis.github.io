@@ -133,7 +133,8 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div id="users"></div></section>
 
 <section class="sec" id="s-guests"><h2>Guests <span class="c" id="c-guests">0</span></h2>
-<p class="sub">People without a Pi account. They get a guest code on their phone and pay cash on delivery. Name and phone come from their last order.</p>
+<p class="sub">People without a Pi account. They write their name and can only send messages (no orders, no payments, no reviews).</p>
+<p><button class="danger" id="gpurge" type="button">Delete old guests (no name)</button> <span class="mut" id="gpm"></span></p>
 <input id="gq" placeholder="Search name, phone or code" aria-label="Search guests">
 <div id="guests"></div></section>
 
@@ -216,7 +217,7 @@ function drawUsers(){var q=$("uq").value.trim(),l=USERS.filter(function(u){retur
   +'<p>'+(u.w?'Wallet <span class="w" title="'+esc(u.w)+'">'+esc(short(u.w))+'</span> <button class="ghost cw" data-w="'+esc(u.w)+'" style="padding:2px 8px">Copy</button>':'<span class="mut">No wallet shared yet</span>')+'</p>'
   +'<p class="mut">'+esc(u.points)+' points · '+esc(u.orders)+' orders · first '+esc(u.first||"before the list")+' · last '+esc(u.last||"–")+'</p>'+acts(u.uid,false,u.blocked,u.u)+'</div>'}).join(""):'<p class="mut">No Pi accounts yet.</p>'}
 function drawGuests(){var q=$("gq").value.trim(),l=GUESTS.filter(function(g){return has([g.gid,g.name,g.phone],q)});$("c-guests").textContent=GUESTS.length;
- $("guests").innerHTML=l.length?l.map(function(g){return '<div class="o'+(g.blocked?' blk':'')+'"><h3>Guest #'+esc(String(g.gid).slice(-4))+(g.blocked?'<span class="tag red">blocked</span>':'')+'<span class="mut w">'+esc(g.gid)+'</span></h3>'
+ $("guests").innerHTML=l.length?l.map(function(g){return '<div class="o'+(g.blocked?' blk':'')+'"><h3>'+esc(g.name||"Old guest (no name)")+(g.blocked?'<span class="tag red">blocked</span>':'')+'<span class="mut w">'+esc(g.gid)+'</span></h3>'
   +'<p>'+(g.name?esc(g.name)+' · <a href="tel:'+esc(g.phone)+'">'+esc(g.phone)+'</a>':'<span class="mut">No order yet</span>')+'</p>'
   +'<p class="mut">'+esc(g.points)+' points · '+esc(g.orders)+' orders · first '+esc(g.first)+' · last '+esc(g.last)+'</p>'+acts("g-"+g.gid,true,g.blocked)+'</div>'}).join(""):'<p class="mut">No guests yet.</p>'}
 function onActs(e){var b=e.target.closest("button[data-a]");if(!b)return;var box=b.closest(".acts"),id=box.dataset.id,a=b.dataset.a,v="";
@@ -287,6 +288,7 @@ $("orders").addEventListener("click",function(e){var c0=e.target.closest(".o");i
  e.target.disabled=true;post("/admin/status",{id:id,status:c.querySelector("select").value,msg:c.querySelector("input").value}).then(function(j){ORD=ORD.map(function(o){return o.paymentId===id?j.order:o});msg("Saved. The client gets a notification.");drawOrders();dash();stats()}).catch(function(){msg("Could not save.");e.target.disabled=false})});
 $("users").addEventListener("click",function(e){var c=e.target.closest(".cw");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.w).then(function(){msg("Wallet copied.")});return}onActs(e)});
 $("guests").addEventListener("click",onActs);
+$("gpurge").addEventListener("click",function(){if(!confirm("Delete all old guests that have no name? Their messages are deleted too."))return;$("gpm").textContent="Deleting…";post("/admin/guests-purge",{}).then(function(r){return r.json?r.json():r}).then(function(j){$("gpm").textContent="Deleted: "+(j&&j.deleted!=null?j.deleted:"?");loadAccounts()}).catch(function(){$("gpm").textContent="Could not delete."})});
 document.addEventListener("click",function(e){var b=e.target.closest(".dl");if(!b)return;if(!confirm("Delete "+b.dataset.l+"?"))return;b.disabled=true;
  post("/admin/delete",{k:b.dataset.k}).then(function(){msg("Deleted.");var k=b.dataset.k;BGB.workers=BGB.workers.filter(function(x){return "bgbw:"+x.id!==k});BGB.jobs=BGB.jobs.filter(function(x){return "bgbj:"+x.id!==k});BGB.merchants=BGB.merchants.filter(function(x){return "nfpm:"+x.id!==k});REVS=REVS.filter(function(x){return x.key!==k});drawBgb();drawRevs();dash()}).catch(function(x){msg("Error: "+(x&&x.error||""));b.disabled=false})});
 $("nsend").onclick=function(){var t=$("news").value.trim();if(!t)return;post("/admin/news",{text:t,link:$("nlink").value.trim()}).then(function(){$("news").value="";msg("News sent ✓")}).catch(function(){msg("Could not send.")})};

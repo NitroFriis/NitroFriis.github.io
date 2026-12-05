@@ -85,6 +85,7 @@ nav.tiles a:hover,nav.tiles a:focus-visible{border-color:var(--gold);transform:t
 nav.tiles i{font-style:normal;font-size:2rem;line-height:1;color:var(--gold)}
 nav.tiles b{font:700 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--gold)}
 nav.tiles small{color:var(--mute);font-size:.82rem;line-height:1.3}
+#t-join{grid-column:1/-1}
 nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(224,180,74,.35)}
 .back[hidden],main>section[hidden]{display:none!important}
 .secb .dlogo{display:block;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;filter:drop-shadow(0 0 6px rgba(224,180,74,.8)) drop-shadow(0 0 14px rgba(224,180,74,.4))!important}
@@ -105,30 +106,10 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <p>nefzawAPay brings Pi payments to everyday life across Nefzaoua: find the shops that accept Pi, convert any price to Pi in one tap, and pay BEN JEMAA GROUPE services in one checkout.</p>
 <nav class="tiles" id="tiles" aria-label="nefzawAPay sections">
 <a href="#group" class="wide" id="t-cart"><i aria-hidden="true">🛒</i><span><b>Your cart</b><small><span id="t-cn">0</span> <span>in your cart</span> · <span>pay together</span></small></span></a>
-<a href="#account"><i aria-hidden="true">👤</i><b>My account</b><small>Orders, points, notifications</small></a>
 <a href="#shops"><i aria-hidden="true">🏪</i><b>Pi shops</b><small>Shops that accept Pi</small></a>
 <a href="#calc"><i aria-hidden="true">🧮</i><b>Calculator</b><small>Any price in Pi</small></a>
-<a href="#join"><i aria-hidden="true">➕</i><b>Add your shop</b><small>Accept Pi in your shop</small></a>
+<a href="#join" id="t-join"><i aria-hidden="true">➕</i><b>Add your shop</b><small>Accept Pi in your shop</small></a>
 </nav>
-</section>
-<section aria-labelledby="account">
-<h2 id="account">My account</h2>
-<div id="a-out" class="bform"><p class="note">Sign in with your Pi account to follow your orders, collect points, share your link and get notifications.</p><button type="button" id="a-login">Sign in with Pi</button><p class="note gnote">No Pi account? Continue as a guest: no sign-up, you get a guest code on this phone to follow your orders and pay on delivery.</p><button type="button" id="a-guest" class="gbtn">Continue as a guest</button><p class="fmsg" id="a-msg" role="status"></p></div>
-<div id="a-in" hidden>
-<p class="ahi">Hello <b id="a-user"></b> <button type="button" class="linkbtn" id="a-logout">Sign out</button></p>
-<div class="tot" id="a-pts"></div>
-<p class="note">You get 1 point for each dollar you pay. 100 points = $5 off your next order.</p>
-<p class="note" id="a-gnote" hidden>Your guest code is saved only on this phone. If you clear the app data, you lose it.</p>
-<div id="a-shr">
-<h3 class="ah">Share and earn</h3>
-<p class="note">When a friend makes a first order with your link, you both get 50 points.</p>
-<button type="button" id="a-share">Share my link</button>
-</div>
-<h3 class="ah">Notifications</h3>
-<ul id="a-notes" class="slist"></ul>
-<h3 class="ah">My orders</h3>
-<ul id="a-orders" class="slist"></ul>
-</div>
 </section>
 <section aria-labelledby="shops">
 <h2 id="shops">Shops that accept Pi</h2>
@@ -175,7 +156,7 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div><label for="g-p">Phone</label><input id="g-p" type="tel" required maxlength="40" autocomplete="tel"></div>
 <div><label for="g-a">Address</label><input id="g-a" required maxlength="200" autocomplete="street-address"></div>
 <button type="button" id="g-pay">Pay with Pi</button>
-<button type="button" id="g-cod" class="gbtn" hidden>Order · pay on delivery</button>
+<p class="note">Payments are only in Pi, with your Pi account.</p>
 <button type="button" id="g-wa" class="wabtn">Order on WhatsApp</button>
 </div>
 <p class="fmsg" id="g-msg" role="status"></p>
@@ -296,7 +277,7 @@ $("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;
 var it=items(),k2=Object.keys(it),x=r(),t="";
 if(k2.length&&USD){var u0=k2.reduce(function(s,k){return s+USD[k]*it[k]},0),p0=PI?k2.reduce(function(s,k){return s+PI[k]*it[k]},0):null,dc=disc(u0),f=u0>0?(u0-dc.off)/u0:1,u=u0-dc.off,p=p0!=null?Math.ceil(p0*f*100)/100:null;offNote(dc,u0);
 t+=x.tnd?cell("Dinar",(u*x.tnd).toFixed(3)+" D"):"";t+=x.eur?cell("Euro",(u*x.eur).toFixed(2)+" €"):"";t+=cell("Dollar","$"+u.toFixed(2));t+=p!=null?cell("Pi",(Math.round(p*100)/100)+" Pi","pi"):""}
-$("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;$("g-cod").hidden=!k2.length||!!(window.bjg&&window.bjg.token());calc()}
+$("g-tot").innerHTML=t;$("g-pay").hidden=!k2.length;calc()}
 $("g-list").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".grm");if(!b)return;var d=DIVS.filter(function(v){return v.id===b.dataset.div})[0],c=ls(d.key);delete c[b.dataset.k];try{localStorage.setItem(d.key,JSON.stringify(c))}catch(e){}gRender()});
 window.addEventListener("storage",gRender);
 /* promo code and points */
@@ -307,28 +288,9 @@ function offNote(dc,u){var o=$("g-off"),a=[];if(PROMO.pct)a.push("code "+PROMO.c
 $("g-pa").addEventListener("click",function(){var c=$("g-promo").value.trim().toUpperCase(),m=$("g-msg");if(!c){PROMO={code:"",pct:0};gRender();return}
  m.textContent="Checking the code…";fetch(API+"/promo?code="+encodeURIComponent(c)).then(function(x){return x.json()}).then(function(j){PROMO=j.pct?{code:c,pct:j.pct}:{code:"",pct:0};m.textContent=j.pct?"Code "+c+": −"+j.pct+"% ✓":"This code is not valid.";gRender()}).catch(function(){m.textContent="Could not check the code."})});
 $("g-pts").addEventListener("change",gRender);
-/* my account */
-var NM={"design-m2":"Ben Jemaa Design project file (m²)","bgb-match":"BricoGB match fee"};
-function iname(k){if(TAT[k])return TAT[k];if(NM[k])return NM[k];if(k.indexOf("gwb-")===0){var g=ls("gwb-names");return g[k.slice(4)]||k.slice(4).replace(/-/g," ")}return k}
-var STEPS=["paid","preparing","on the way","delivered"],CSTEPS=["ordered","preparing","on the way","delivered"];
-function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
- if(o.status!=="cancelled"){bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+(cash?"Ordered":"Paid")+'</span><span>Preparing</span><span>On the way</span><span>Delivered</span></div>'}
- var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return esc(iname(a[0]))+" × "+esc(a[1])}).join("<br>");
- return '<li class="rc"><h3>Order #'+esc(String(o.id).slice(-6))+' <span>'+esc(st)+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?"Pay on delivery":esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">Invoice</a></p>':'')+'</li>'}
-function accDraw(){var B=window.bjg;if(!B)return;var on=B.signed(),gu=B.isGuest();$("a-out").hidden=on;$("a-in").hidden=!on;$("a-gnote").hidden=!gu;$("a-shr").hidden=gu;$("a-logout").textContent=gu?"Leave guest mode":"Sign out";if(!on){ACC=null;gRender();return}
- $("a-user").textContent=gu?B.gname():"@"+B.user();B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;
-  $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(2),"pi");$("a-pts").style.gridTemplateColumns="1fr 1fr";
-  var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
-  $("a-notes").innerHTML=(j.notes||[]).length?j.notes.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="note">No notifications yet.</li>';
-  if(j.notes&&j.notes[0])try{localStorage.setItem("bjg-seen",j.notes[0].t)}catch(e){}
-  $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="note">No orders yet. Your Pi orders will show here.</li>';gRender()})
- .catch(function(e){$("a-msg").textContent=e&&e.error==="login"?"Please sign in again.":"Could not load your account.";if(e&&e.error==="login")accDraw()})}
-document.addEventListener("DOMContentLoaded",function(){var B=window.bjg;if(!B)return;
- $("a-login").addEventListener("click",function(){if(!window.Pi&&!/PiBrowser/i.test(navigator.userAgent)){$("a-msg").textContent="Open this app in Pi Browser to sign in with Pi.";return}$("a-msg").textContent="Signing in…";B.login().then(function(){$("a-msg").textContent="";accDraw()}).catch(function(){$("a-msg").textContent="Sign in did not work. Try again in Pi Browser."})});
- $("a-logout").addEventListener("click",function(){if(B.isGuest()){if(!confirm(B.t("Leave guest mode? Your orders will not show on this phone any more.")))return;B.leaveGuest()}else B.logout();accDraw()});
- $("a-guest").addEventListener("click",function(){$("a-msg").textContent=B.t("Loading…");B.guest().then(function(){$("a-msg").textContent="";accDraw()}).catch(function(){$("a-msg").textContent=B.t("Could not start guest mode. Try again.")})});
- $("a-share").addEventListener("click",function(){B.share("Join me on BEN JEMAA GROUPE","index.html")});
- window.addEventListener("bjglogin",accDraw);accDraw()});
+/* points of the signed-in Pi account, for the checkout */
+function accDraw(){var B=window.bjg;if(!B||!B.token()){ACC=null;gRender();return}B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;gRender()}).catch(function(){ACC=null;gRender()})}
+document.addEventListener("DOMContentLoaded",function(){window.addEventListener("bjglogin",accDraw);accDraw()});
 function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
 function label(k,q){return k==="design-m2"?"Ben Jemaa Design: complete project file "+q+" m²":"The Authentic Taste: "+TAT[k]+" × "+q}
 $("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gl=allLines();if(!gl.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
@@ -348,11 +310,6 @@ onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(funct
 onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart");localStorage.removeItem("gwb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";window.bjgConfetti&&bjgConfetti();setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
 onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
 catch(e){m.textContent="Could not start the payment."}});
-$("g-cod").addEventListener("click",function(){var m=$("g-msg"),it=items(),ks=Object.keys(it),B=window.bjg,btn=this;if(!ks.length){m.textContent="Add something first.";return}if(!B)return;var d=det();if(!d)return;
-var u0=ks.reduce(function(s,k){return s+USD[k]*it[k]},0),dc=disc(u0);btn.disabled=true;m.textContent="Sending your order…";
-B.guest().then(function(){return B.api("/order",{method:"POST",body:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address,promo:PROMO.pct?PROMO.code:"",pts:dc.pts,ref:(function(){try{return localStorage.getItem("bjg-ref")||""}catch(e){return""}})()}})})
-.then(function(){try{["tat-cart","design-cart","bgb-cart","gwb-cart"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}gRender();m.textContent="Order received. You pay on delivery. We will call you.";window.bjgConfetti&&bjgConfetti();setTimeout(accDraw,600)})
-.catch(function(e){m.textContent=e&&e.error==="blocked"?"This account is blocked. Contact us.":e&&e.error==="too many"?"Too many requests. Please try again later.":"Could not send the order. Try again."}).then(function(){btn.disabled=false})});
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});
 window.addEventListener("pirate",function(){gRender();if(pd.open)pdCalc()});
 gRender();loadShops();
@@ -364,11 +321,12 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="look.js?v=11" defer></script>
-<script src="bjg.js?v=12" defer></script>
+<script src="look.js?v=12" defer></script>
+<script src="bjg.js?v=13" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 <script>
 (function(){
+if(/^#account/.test(location.hash)){location.replace("account.html");return}
 var S=[].slice.call(document.querySelectorAll("main>section[aria-labelledby]")).filter(function(x){return x.id!=="s-what"}),W=document.getElementById("s-what"),B=document.getElementById("secback"),H=document.querySelector("main>a.back:not(.secb)");
 function route(){var id=location.hash.slice(1),one=S.some(function(x){return x.getAttribute("aria-labelledby")===id});
  S.forEach(function(x){x.hidden=!one||x.getAttribute("aria-labelledby")!==id});W.hidden=one;B.hidden=!one;H.hidden=one;

@@ -31,7 +31,7 @@
     else if (x.k === "rev") {
       var p = String(x.i || "").split(":"), stars = new Array(Math.max(1, Math.min(5, x.s || 5)) + 1).join("★");
       txt = T.rev + " " + stars + (p[1] ? " · " + name(p[1]) : ""); href = PAGE[p[0]] || href;
-    } else if (x.k === "user") { txt = T.user; href = "nefzawapay.html#account"; }
+    } else if (x.k === "user") { txt = T.user; href = "account.html"; }
     else return null;
     return { i: ICON[x.k] || "•", txt: txt, t: x.t, href: href };
   }

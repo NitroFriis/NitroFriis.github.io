@@ -131,7 +131,7 @@
   function ic(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (page === "") page = "index.html";
-  var acc = page === "nefzawapay.html" && /account/.test(location.hash), cartp = page === "nefzawapay.html" && !acc;
+  var acc = page === "account.html", cartp = page === "nefzawapay.html";
   var nav = document.createElement("nav");
   nav.className = "bjgnav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML =
@@ -139,7 +139,7 @@
     '<a href="index.html#searcht" data-k="search">' + ic("search") + '<span>' + T[1] + '</span></a>' +
     '<a href="nefzawapay.html#group" class="mid' + (cartp ? " on" : "") + '"><span class="ring">' + ic("cart") + '</span><span>' + T[2] + '</span><b id="bjgncart"></b></a>' +
     '<a href="contact.html" class="' + (page === "contact.html" ? "on" : "") + '">' + ic("msg") + '<span>' + T[3] + '</span><b id="bjgnmsg"></b></a>' +
-    '<a href="nefzawapay.html#account" class="' + (acc ? "on" : "") + '">' + ic("acc") + '<span>' + T[4] + '</span></a>';
+    '<a href="account.html" class="' + (acc ? "on" : "") + '">' + ic("acc") + '<span>' + T[4] + '</span></a>';
   function focusSearch(){ var q = document.getElementById("bjgq"); if (q) { q.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function(){ q.focus(); }, 400); return true; } return false; }
   nav.querySelector('[data-k="search"]').addEventListener("click", function(e){ if (page === "index.html" && focusSearch()) e.preventDefault(); });
   function cartCount(){
@@ -174,7 +174,7 @@
   });
   window.addEventListener("hashchange", function(){
     if (page !== "nefzawapay.html") return;
-    var k = /account/.test(location.hash) ? 4 : 2, links = nav.querySelectorAll("a");
+    var k = 2, links = nav.querySelectorAll("a");
     links.forEach(function(x, i){ x.classList.toggle("on", i === k); }); place(links[k]);
   });
   function start(){

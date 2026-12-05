@@ -51,6 +51,7 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .divs button:hover{border-color:var(--gold)}
 .divs button.on{background:var(--gold);border-color:var(--gold);color:#0c2218}
 .divs i{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:#e8705f;color:#fff;font:700 .7rem/18px sans-serif;text-align:center;padding:0 4px}
+.gname input{flex:1 1 180px;min-width:0;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0a1c14;color:#fff}.gname input:focus{outline:2px solid var(--gold);outline-offset:1px}
 [hidden]{display:none!important}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
@@ -63,8 +64,10 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 <p class="mute">Choose who you want to talk to and write your message. Each division answers about its own products and activity, here in the app, and you get a notification.</p>
 
 <div class="gate" id="gate" hidden>
-<p style="margin:0">To send a message, sign in with Pi or continue as a guest.</p>
-<div class="row" style="justify-content:flex-start"><button class="btn" id="gpi" type="button">Sign in with Pi</button><button class="btn ghost" id="ggu" type="button">Continue as guest</button></div>
+<p style="margin:0">To send a message, sign in with Pi, or write your name to continue as a guest.</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" id="gpi" type="button">Sign in with Pi</button></div>
+<label for="gname" class="mute" style="font-size:.9rem">Your name</label>
+<div class="row gname" style="justify-content:flex-start;width:100%"><input id="gname" maxlength="40" autocomplete="name"><button class="btn ghost" id="ggu" type="button">Continue as guest</button></div>
 </div>
 
 <div id="box" hidden>
@@ -85,8 +88,8 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 </div>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="look.js?v=11" defer></script>
-<script src="bjg.js?v=12" defer></script>
+<script src="look.js?v=12" defer></script>
+<script src="bjg.js?v=13" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -112,7 +115,7 @@ document.addEventListener("DOMContentLoaded",function(){
   clearInterval(timer);if(on){load();timer=setInterval(function(){if(!document.hidden)load()},20000)}}
  if(!B){msg("Could not load. Please refresh the page.");return}
  $("gpi").addEventListener("click",function(){msg("Signing in…");B.login().then(function(){msg("");show()}).catch(function(){msg("Sign in did not work. Try again.")})});
- $("ggu").addEventListener("click",function(){msg("");B.guest().then(show).catch(function(){msg("Could not send. Try again.")})});
+ $("ggu").addEventListener("click",function(){var n=$("gname").value.trim();if(n.length<2){msg("Please write your name first.");$("gname").focus();return}msg("");B.guest(n).then(show).catch(function(e){msg(e&&e.error==="name"?"Please write your name first.":"Could not send. Try again.")})});
  $("txt").addEventListener("input",function(){$("cnt").textContent=$("txt").value.length+" / 400"});
  $("form").addEventListener("submit",function(e){e.preventDefault();var x=$("txt").value.trim();if(!x){$("txt").focus();return}
   $("sendb").disabled=true;msg("Sending…");

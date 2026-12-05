@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My account · BEN JEMAA GROUPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 15%,#163b29 0%,var(--bg) 70%);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:0 20px 48px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:2.4rem;margin:12px 0 4px}
+h2{font-size:1.6rem;color:var(--gold);margin:28px 0 6px;padding-top:22px;border-top:1px solid var(--line)}
+p,li{margin:6px 0}
+.mute{color:var(--mute)}
+a{color:var(--gold);font-weight:600}
+.back{display:inline-block;margin:18px 0 0;text-decoration:none}
+footer{text-align:center;color:var(--mute);font-size:.9rem;padding-top:24px;margin-top:30px;border-top:1px solid var(--line)}
+.back img{display:block;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.4)}.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:50%}
+/* led-white */:root{--ink:#ffffff}
+body{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}
+h1,h2,h3,a,button,.btn,.chip,.cartl .x,.dlgx,[style*="color"],#msg,.card p,.cartl .rm,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer{text-shadow:none}
+/* led-gold */h1,h2,h3,.iglink,.linkbtn,.cartl .x,.back,[style*="color:var(--gold)"]{text-shadow:0 0 1px rgba(255,214,120,.75),0 0 8px rgba(224,180,74,.55),0 0 20px rgba(224,180,74,.25)}
+.dlogo{filter:brightness(1.2) drop-shadow(0 0 2px rgba(255,220,130,.9)) drop-shadow(0 0 7px rgba(224,180,74,.75)) drop-shadow(0 0 18px rgba(224,180,74,.35))}
+header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px rgba(224,180,74,.55),0 0 42px rgba(224,180,74,.25)}
+.back img{box-shadow:0 0 6px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.4)}
+/* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
+/* account */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 1rem "Source Sans 3",system-ui,sans-serif;padding:11px 18px;border:0;border-radius:999px;background:var(--gold);color:#0c2218;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn:disabled{opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:grid;gap:10px}
+.box p{margin:0}
+.ahi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 10px;font-size:1.1rem}
+.ahi b{color:var(--gold)}
+.linkbtn{background:none;border:0;color:var(--gold);padding:4px 6px;font:600 .95rem "Source Sans 3",system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tot span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tot small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.tot b{font-size:1.1rem;color:#fff}.tot .pi{border-color:var(--gold)}
+.slist{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}.rc h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;margin:0 0 4px;color:var(--gold);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rc h3 span{font:600 .8rem "Source Sans 3",sans-serif;color:#fff;background:rgba(224,180,74,.18);border-radius:999px;padding:2px 10px}.rc p{margin:0 0 4px}.rc .mut{font-size:.88rem;opacity:.85}.rc .new{color:var(--gold);font-weight:700}
+.ostep{display:flex;gap:4px;margin:8px 0 2px}.ostep span{flex:1;height:6px;border-radius:3px;background:var(--line)}.ostep span.on{background:var(--gold)}.osl{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85}
+.note{font-size:.9rem;color:var(--mute)}
+#amsg{color:var(--gold);min-height:1.4em;margin:4px 0}
+[hidden]{display:none!important}
+</style>
+<script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="look.css?v=13">
+</head>
+<body>
+<main>
+<a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
+<h1>My account</h1>
+<p class="tag">Your orders, points and notifications</p>
+
+<div id="a-out" class="box" hidden>
+<p>Sign in with your Pi account to order and pay in Pi, follow your orders, collect points and get notifications.</p>
+<div class="row"><button type="button" class="btn" id="a-login">Sign in with Pi</button></div>
+<p class="note">No Pi account? You can still write to us as a guest in <a href="contact.html">Contact us</a>.</p>
+</div>
+
+<div id="a-guest" hidden>
+<p class="ahi"><span>Hello</span> <b id="g-name" class="notr"></b></p>
+<div class="box">
+<p>You are a guest. Guests can only send us messages. To order and pay in Pi, sign in with your Pi account.</p>
+<div class="row"><a class="btn" href="contact.html">Contact us</a><button type="button" class="btn ghost" id="g-login">Sign in with Pi</button></div>
+<p><button type="button" class="linkbtn" id="g-leave">Leave guest mode</button></p>
+</div>
+<h2>Notifications</h2>
+<ul id="g-notes" class="slist"></ul>
+</div>
+
+<div id="a-in" hidden>
+<p class="ahi"><span>Hello</span> <b id="a-user" class="notr"></b> <button type="button" class="linkbtn" id="a-logout">Sign out</button></p>
+<div class="tot" id="a-pts"></div>
+<p class="note">You get 1 point for each dollar you pay. 100 points = $5 off your next order.</p>
+<h2>Share and earn</h2>
+<p class="note">When a friend makes a first order with your link, you both get 50 points.</p>
+<button type="button" class="btn" id="a-share">Share my link</button>
+<h2>Notifications</h2>
+<ul id="a-notes" class="slist"></ul>
+<h2>My orders</h2>
+<ul id="a-orders" class="slist"></ul>
+</div>
+<p id="amsg" role="status"></p>
+<footer>BEN JEMAA GROUPE</footer>
+</main>
+<script src="look.js?v=12" defer></script>
+<script src="bjg.js?v=13" defer></script>
+<script src="pi-rate.js?v=5" defer></script>
+<script src="names.js?v=1" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ var B=window.bjg,$=function(i){return document.getElementById(i)},T=function(s){return B&&B.t?B.t(s):s};
+ var inPi=!!window.Pi||/PiBrowser/i.test(navigator.userAgent);
+ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function msg(s){$("amsg").textContent=s?T(s):""}
+ function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+esc(T(l))+"</small><b>"+esc(v)+"</b></span>"}
+ function gwb(k){try{var g=JSON.parse(localStorage.getItem("gwb-names")||"{}");return g[k.slice(4)]}catch(e){return""}}
+ function iname(k){return (k.indexOf("gwb-")===0&&gwb(k))||(window.BJG_NAME?BJG_NAME(k):k)}
+ var STEPS=["paid","preparing","on the way","delivered"],CSTEPS=["ordered","preparing","on the way","delivered"];
+ function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
+  if(o.status!=="cancelled")bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+T(cash?"Ordered":"Paid")+'</span><span>'+T("Preparing")+'</span><span>'+T("On the way")+'</span><span>'+T("Delivered")+'</span></div>';
+  var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return '<span class="notr">'+esc(iname(a[0]))+"</span> × "+esc(a[1])}).join("<br>");
+  return '<li class="rc"><h3>'+esc(T("Order"))+' #'+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
+ function notes(list){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
+  var h=(list||[]).length?list.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="note">'+esc(T("No notifications yet."))+'</li>';
+  if(list&&list[0])try{localStorage.setItem("bjg-seen",list[0].t)}catch(e){}
+  if(B.drawBar)setTimeout(B.drawBar,300);return h}
+ function draw(){var pi=!!B.token(),gu=B.isGuest();msg("");
+  $("a-out").hidden=pi||gu;$("a-in").hidden=!pi;$("a-guest").hidden=!gu;$("g-login").hidden=!inPi;
+  if(gu){$("g-name").textContent=B.gname();B.me(true).then(function(j){$("g-notes").innerHTML=notes(j.notes)}).catch(function(e){if(e&&e.error==="login")draw()});return}
+  if(!pi)return;
+  $("a-user").textContent="@"+B.user();
+  B.me(true).then(function(j){var PV=j.pointValue||0.05;
+   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(2),"pi");
+   $("a-notes").innerHTML=notes(j.notes);
+   $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="note">'+esc(T("No orders yet. Your Pi orders will show here."))+'</li>'})
+  .catch(function(e){msg(e&&e.error==="login"?"Please sign in again.":"Could not load your account.");if(e&&e.error==="login")draw()})}
+ if(!B){msg("Could not load. Please refresh the page.");return}
+ function signin(){if(!inPi){msg("Open this app in Pi Browser to sign in with Pi.");return}msg("Signing in…");B.login().then(function(){if(B.isGuest())B.leaveGuest();draw()}).catch(function(){msg("Sign in did not work. Try again in Pi Browser.")})}
+ $("a-login").addEventListener("click",signin);$("g-login").addEventListener("click",signin);
+ $("a-logout").addEventListener("click",function(){B.logout();draw()});
+ $("g-leave").addEventListener("click",function(){if(!confirm(T("Leave guest mode? Your messages will not show on this phone any more.")))return;B.leaveGuest();draw()});
+ $("a-share").addEventListener("click",function(){B.share("Join me on BEN JEMAA GROUPE","index.html")});
+ window.addEventListener("bjglogin",draw);draw();
+});
+</script>
+</body>
+</html>
