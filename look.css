@@ -213,3 +213,15 @@ html[data-theme=light] .bjglive a.lv{color:#4e3a12}html[data-theme=light] .bjgli
 .divs .card.cov:hover::before,.divs .card.cov:active::before{transform:translate3d(0,var(--py,0px),0) scale(1.26)}
 .tstrip img{transform:translate3d(0,var(--ty,0px),0) scale(1.1)}
 @media (prefers-reduced-motion:reduce){.divs .card.cov::before,.tstrip img{transform:none!important}}
+/* dyn 4: bottom sheets on phones */
+@media (max-width:700px){
+dialog.dlg[open],dialog.bjgbd[open]{position:fixed!important;inset:auto 0 0 0!important;margin:0 auto!important;width:100%!important;box-sizing:border-box!important;max-width:560px!important;max-height:88vh!important;border-radius:22px 22px 0 0!important;border-bottom:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;animation:sheetin .34s cubic-bezier(.2,.9,.25,1);transition:transform .25s cubic-bezier(.2,.9,.25,1);box-shadow:0 -10px 40px rgba(0,0,0,.55),0 -1px 0 rgba(224,180,74,.6)!important}
+dialog.dlg[open]::before,dialog.bjgbd[open]::before{content:"";display:block;width:46px;height:5px;margin:9px auto 2px;border-radius:3px;background:linear-gradient(90deg,#b8862b,#f3d27a,#b8862b);opacity:.85}
+dialog.dlg.sheetdrag,dialog.bjgbd.sheetdrag{transition:none!important}
+dialog.dlg.sheetout,dialog.bjgbd.sheetout{animation:sheetout .23s ease-in forwards!important}
+dialog.dlg[open]::backdrop,dialog.bjgbd[open]::backdrop{animation:sheetfade .3s ease}
+}
+@keyframes sheetin{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetout{to{transform:translateY(100%)}}
+@keyframes sheetfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){dialog.dlg[open],dialog.bjgbd[open],dialog.dlg[open]::backdrop,dialog.bjgbd[open]::backdrop{animation:none!important}}

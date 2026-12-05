@@ -459,3 +459,41 @@
   function start(){ collect(); frame(); window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on); }
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);
 })();
+
+/* dyn 4: on phones, pop-up windows become bottom sheets: they slide up, and a swipe down closes them */
+(function(){
+  var SEL = "dialog.dlg,dialog.bjgbd";
+  var mq = window.matchMedia ? matchMedia("(max-width: 700px)") : { matches: false };
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function isSheet(d){ return mq.matches && d && d.matches && d.matches(SEL); }
+  try {
+    var close0 = HTMLDialogElement.prototype.close;
+    HTMLDialogElement.prototype.close = function(){
+      var d = this, args = arguments;
+      if (!isSheet(d) || calm || !d.open || d.__closing) return close0.apply(d, args);
+      d.__closing = true; if (d.style.transform) d.style.transform = "translateY(100%)"; else d.classList.add("sheetout");
+      setTimeout(function(){ d.classList.remove("sheetout"); d.style.transform = ""; d.__closing = false; close0.apply(d, args); }, 230);
+    };
+  } catch (e) {}
+  var drag = null;
+  document.addEventListener("touchstart", function(e){
+    var d = e.target.closest && e.target.closest(SEL);
+    if (!isSheet(d) || !d.open || d.scrollTop > 0 || e.target.closest("input,select,textarea,.tstrip,.pgal")) return;
+    drag = { d: d, y0: e.touches[0].clientY, y: 0, t0: Date.now(), on: false };
+  }, { passive: true });
+  document.addEventListener("touchmove", function(e){
+    if (!drag) return;
+    var dy = e.touches[0].clientY - drag.y0;
+    if (!drag.on) { if (dy > 8 && drag.d.scrollTop <= 0) { drag.on = true; drag.d.classList.add("sheetdrag"); } else if (dy < -4) { drag = null; return; } else return; }
+    drag.y = Math.max(0, dy - 8); drag.d.style.transform = "translateY(" + drag.y + "px)";
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("touchend", function(){
+    if (!drag) return;
+    var g = drag; drag = null; if (!g.on) return;
+    g.d.classList.remove("sheetdrag");
+    var fast = g.y / Math.max(1, Date.now() - g.t0) > .5;
+    if (g.y > 110 || (fast && g.y > 40)) { g.d.close(); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
+    else g.d.style.transform = "";
+  });
+})();
