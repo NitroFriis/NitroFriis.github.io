@@ -131,6 +131,7 @@
   function ic(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (page === "") page = "index.html";
+  if (page.indexOf(".") < 0) page += ".html"; // the testnet serves pages without .html
   var acc = page === "account.html", cartp = page === "nefzawapay.html";
   var nav = document.createElement("nav");
   nav.className = "bjgnav"; nav.setAttribute("aria-label", "Main");
@@ -586,6 +587,7 @@
   ];
   var DAYS = 30, KEY = "bjg-newseen";
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase() || "index.html";
+  if (page.indexOf(".") < 0) page += ".html"; // the testnet serves pages without .html
   var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
   var LB = { fr: "Nouveau", ar: "جديد" }[lang] || "New";
   function seen(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
