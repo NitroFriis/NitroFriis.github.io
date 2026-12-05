@@ -389,3 +389,73 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+
+/* dyn 7: gold confetti when a payment or an order is done (window.bjgConfetti) */
+(function(){
+  window.bjgConfetti = function(){
+    try { navigator.vibrate && navigator.vibrate([30, 40, 30, 40, 80]); } catch (e) {}
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cv = document.createElement("canvas"), dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    cv.className = "bjgconf"; cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var g = cv.getContext("2d"); g.scale(dpr, dpr);
+    var C = ["#fff3c4", "#f3d27a", "#e0b44a", "#c9953c", "#b07e2c", "#ffffff", "#2f7d55"], P = [];
+    function burst(x, dir){
+      for (var i = 0; i < 70; i++) {
+        var a = (-90 + dir * (15 + Math.random() * 40)) * Math.PI / 180, v = 9 + Math.random() * 9;
+        P.push({ x: x, y: H + 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.35, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35,
+          w: 6 + Math.random() * 7, h: 4 + Math.random() * 5, c: C[i % C.length], s: Math.random() < .25 ? "o" : Math.random() < .12 ? "p" : "r", f: Math.random() * 6.28 });
+      }
+    }
+    burst(0, 1); burst(W, -1);
+    setTimeout(function(){ burst(W * .5, Math.random() < .5 ? 1 : -1); }, 260);
+    var t0 = performance.now();
+    (function step(t){
+      var k = t - t0; g.clearRect(0, 0, W, H);
+      P.forEach(function(p){
+        p.vy += .32; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.f += .15;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.globalAlpha = k > 2600 ? Math.max(0, 1 - (k - 2600) / 700) : 1;
+        g.fillStyle = p.c; g.shadowColor = "rgba(224,180,74,.7)"; g.shadowBlur = 6;
+        if (p.s === "o") { g.beginPath(); g.arc(0, 0, p.h / 1.6, 0, 6.28); g.fill(); }
+        else if (p.s === "p") { g.font = "700 " + (p.w + 8) + "px Georgia,serif"; g.fillText("π", -p.w / 2, p.h / 2); }
+        else g.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.f)), p.w, p.h * Math.abs(Math.cos(p.f)) + .5);
+        g.restore();
+      });
+      if (k < 3300) requestAnimationFrame(step); else cv.remove();
+    })(t0);
+  };
+})();
+
+/* dyn 3: parallax (hero photos move slower than the page, division covers and trip photos move a little inside their frame) */
+(function(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ticking = false, heroes = [], covers = [], trips = [];
+  function collect(){
+    heroes = [].map.call(document.querySelectorAll("header.hero,header.phero"), function(h){
+      return { h: h, bg: h.querySelector(".hslides,.pslides") || null, amb: h.classList.contains("amb"), fg: h.querySelector(".hin,.pin") };
+    });
+    covers = [].slice.call(document.querySelectorAll(".divs .card.cov"));
+    trips = [].slice.call(document.querySelectorAll(".tstrip"));
+  }
+  function frame(){
+    ticking = false;
+    var y = window.scrollY || 0, vh = innerHeight;
+    heroes.forEach(function(o){
+      var hh = o.h.offsetHeight || 1, k = Math.min(y, hh);
+      if (o.bg) o.bg.style.transform = "translate3d(0," + (k * .4).toFixed(1) + "px,0)";
+      else if (o.amb) o.h.style.backgroundPosition = "50% " + (k * .3).toFixed(1) + "px";
+      if (o.fg) { o.fg.style.transform = "translate3d(0," + (-k * .12).toFixed(1) + "px,0)"; o.fg.style.opacity = Math.max(0, 1 - k / (hh * .85)).toFixed(3); }
+    });
+    covers.forEach(function(c){
+      var r = c.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh; c.style.setProperty("--py", (p * -16).toFixed(1) + "px");
+    });
+    trips.forEach(function(t){
+      var r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh; t.style.setProperty("--ty", (p * -18).toFixed(1) + "px");
+    });
+  }
+  function on(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function start(){ collect(); frame(); window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on); }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();

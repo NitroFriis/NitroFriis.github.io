@@ -190,3 +190,26 @@ html[data-theme=light] .dlogo{filter:drop-shadow(0 0 3px rgba(224,180,74,.6)) dr
 .bjgnav a.mid.tap .ring{animation:bump .45s ease}
 @keyframes navtap{0%{transform:scale(1)}35%{transform:scale(.78) translateY(2px)}70%{transform:scale(1.18) translateY(-4px)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.bjgind{transition:none}.bjgnav a.tap svg,.bjgnav a.mid.tap .ring{animation:none}}
+/* dyn 7: confetti */
+.bjgconf{position:fixed;inset:0;width:100vw;height:100vh;z-index:400;pointer-events:none}
+/* dyn 8: live activity strip (index) */
+.bjglive{display:flex;align-items:center;gap:8px;max-width:600px;margin:14px auto 0;padding:7px 8px 7px 8px;width:calc(100% - 40px);border:1px solid rgba(224,180,74,.55);border-radius:999px;background:linear-gradient(90deg,rgba(28,74,48,.92),rgba(12,34,24,.92));box-shadow:0 0 16px rgba(224,180,74,.18);overflow:hidden;box-sizing:border-box}
+.bjglive[hidden]{display:none}
+.bjglive .lb{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(232,112,95,.16);color:#ffb3a6;font:700 .7rem/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
+.bjglive .lb i{width:8px;height:8px;border-radius:50%;background:#ff5a45;box-shadow:0 0 0 0 rgba(255,90,69,.7);animation:livedot 1.6s infinite}
+@keyframes livedot{0%{box-shadow:0 0 0 0 rgba(255,90,69,.7)}70%{box-shadow:0 0 0 8px rgba(255,90,69,0)}100%{box-shadow:0 0 0 0 rgba(255,90,69,0)}}
+.bjglive a.lv{flex:1;min-width:0;display:flex;align-items:center;gap:7px;color:#f4e1ad;text-decoration:none;font:600 .86rem/1.25 "Source Sans 3",system-ui,sans-serif;text-shadow:none}
+.bjglive .lt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bjglive .la{flex:none;color:#e3c98a;opacity:.8;font-size:.76rem;padding-right:6px}
+.bjglive a.in{animation:livein .38s ease both}.bjglive a.out{animation:liveout .3s ease both}
+@keyframes livein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes liveout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px)}}
+html[data-theme=light] .bjglive{background:linear-gradient(90deg,#fffaf0,#f6ead0);border-color:rgba(184,134,43,.5);box-shadow:0 4px 14px rgba(120,90,30,.12)}
+html[data-theme=light] .bjglive a.lv{color:#4e3a12}html[data-theme=light] .bjglive .la{color:#94681a}html[data-theme=light] .bjglive .lb{color:#c0392b}
+@media (prefers-reduced-motion:reduce){.bjglive .lb i,.bjglive a.in,.bjglive a.out{animation:none}}
+/* dyn 3: parallax */
+.hslides,.pslides,.hin,.pin{will-change:transform}
+.divs .card.cov::before{transform:translate3d(0,var(--py,0px),0) scale(1.18);transition:none}
+.divs .card.cov:hover::before,.divs .card.cov:active::before{transform:translate3d(0,var(--py,0px),0) scale(1.26)}
+.tstrip img{transform:translate3d(0,var(--ty,0px),0) scale(1.1)}
+@media (prefers-reduced-motion:reduce){.divs .card.cov::before,.tstrip img{transform:none!important}}
