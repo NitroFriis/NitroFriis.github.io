@@ -10,7 +10,8 @@
     ar: { live: "مباشر", order: "طلب جديد", pi: "مدفوع بـ Pi", cash: "الدفع عند الاستلام", bgbj: "طلب BricoGB جديد", bgbw: "حرفي جديد في BricoGB", in: "في", shop: "متجر جديد يقبل Pi", rev: "تقييم جديد", user: "عضو جديد انضم إلى التطبيق", m: "د", h: "س", d: "ي", now: "الآن", more: "أخرى" }
   };
   var T = L[lang] || L.en;
-  var ICON = { order: "🛒", bgbj: "🔧", bgbw: "🧰", shop: "🏪", rev: "⭐", user: "👋" };
+  var ICON = { order: "cart", bgbj: "wrench", bgbw: "toolbox", shop: "shop", rev: "star", user: "user" }; // gold icons from look.js (window.bjgIcon)
+  function icon(k){ return window.bjgIcon ? '<i class="gic sm">' + window.bjgIcon(ICON[k] || "star") + "</i>" : ""; }
   var PAGE = { tat: "authentic-taste.html", deglet: "authentic-taste.html", zit: "authentic-taste.html", gwb: "beauty.html", design: "design.html", bgb: "bricogb.html" };
   function name(id){ return window.BJG_NAME ? BJG_NAME(id) : String(id); }
   function ago(t){
@@ -33,7 +34,7 @@
       txt = T.rev + " " + stars + (p[1] ? " · " + name(p[1]) : ""); href = PAGE[p[0]] || href;
     } else if (x.k === "user") { txt = T.user; href = "account.html"; }
     else return null;
-    return { i: ICON[x.k] || "•", txt: txt, t: x.t, href: href };
+    return { i: icon(x.k), txt: txt, t: x.t, href: href };
   }
   var items = [], at = 0, timer;
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

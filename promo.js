@@ -29,7 +29,7 @@
     if (!list.length) { box.hidden = true; clearInterval(tick); return; }
     box.innerHTML = list.slice(0, 2).map(function(p){
       return '<a class="pcard" href="nefzawapay.html?promo=' + encodeURIComponent(p.code) + '#group">'
-        + '<span class="pgift" aria-hidden="true">🎁</span>'
+        + '<i class="gic md pgift" aria-hidden="true">' + (window.bjgIcon ? window.bjgIcon("gift") : "") + '</i>'
         + '<span class="ptxt"><b>−' + esc(p.pct) + '%</b> ' + esc(T.off) + ' <code>' + esc(p.code) + '</code>'
         + '<small>' + (p.until ? esc(T.ends) + ' <span class="pcd" data-u="' + esc(p.until) + '">' + esc(left(p.until)) + '</span>' : esc(T.nc)) + '</small></span>'
         + '<span class="puse">' + esc(T.use) + '</span></a>';

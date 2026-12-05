@@ -247,7 +247,7 @@ html[dir=rtl] .bjgnew{right:auto;left:14px}
  background:linear-gradient(135deg,#123522,#1d4a32);border:1.5px dashed #e0b44a;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 22px rgba(224,180,74,.12)}
 .bjgpromo .pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,241,196,.18) 50%,transparent 60%);background-size:250% 100%;animation:psweep 3.8s ease-in-out infinite;pointer-events:none}
 @keyframes psweep{0%,40%{background-position:130% 0}100%{background-position:-30% 0}}
-.bjgpromo .pgift{font-size:1.7rem;animation:pgift 2.4s ease-in-out infinite}
+.bjgpromo .pgift{animation:pgift 2.4s ease-in-out infinite}
 @keyframes pgift{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg) scale(1.1)}84%{transform:rotate(10deg) scale(1.1)}92%{transform:rotate(-5deg)}}
 .bjgpromo .ptxt{flex:1;min-width:0;line-height:1.35}
 .bjgpromo .ptxt b{color:#f6d97f;font-size:1.15rem}
@@ -270,3 +270,11 @@ html{overscroll-behavior-y:contain}
 @keyframes ptrspin{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1)}}
 /* the small floating "Cart 0" button is removed: the cart in the bottom nav does the job */
 .cartfab{display:none!important}
+/* gold icons in a green circle with a gold ring (app theme) */
+.gic{display:inline-grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;font-style:normal;color:#f3d68a;
+ background:radial-gradient(circle at 35% 28%,#2f7350 0%,#173f2a 55%,#0c2617 100%);
+ box-shadow:inset 0 0 0 1.5px #e0b44a,inset 0 1px 6px rgba(255,241,196,.18),0 0 0 3px rgba(224,180,74,.14),0 4px 12px rgba(0,0,0,.35)}
+.gic svg{width:54%;height:54%;filter:drop-shadow(0 0 3px rgba(224,180,74,.55))}
+.gic.sm{width:26px;height:26px;box-shadow:inset 0 0 0 1px #e0b44a}
+.gic.md{width:38px;height:38px}
+html[data-theme=light] .gic{color:#f6df98}
