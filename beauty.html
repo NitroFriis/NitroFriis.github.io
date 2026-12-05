@@ -65,6 +65,7 @@ main>h1,main>h1+.tag{text-align:center}main>h1{color:var(--gold)}
 .addbtn{width:100%}
 .dmsg{min-height:1.4em;margin:10px 0 0;color:var(--mute);text-align:center}
 .linkbtn{background:none;color:var(--gold);padding:8px;font-weight:600;text-decoration:underline}
+button.opencart{width:100%;border:0;font:inherit;font-weight:600;cursor:pointer}
 .cartfab{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:20;display:flex;align-items:center;gap:6px;border-radius:999px;padding:9px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 .cartfab b{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:var(--bg);color:var(--gold);text-align:center}
 .pfilter{margin-right:92px}
@@ -100,7 +101,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .pcard p.gp{-webkit-line-clamp:1;font-weight:700;color:var(--gold)!important}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=17">
+<link rel="stylesheet" href="look.css?v=18">
 </head>
 <body data-hero="hero/6.jpg,hero/10.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
@@ -206,7 +207,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section id="order">
 <h2>Order</h2>
-<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart (top right) and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, contact us on Instagram. We deliver across Tunisia.</p>
+<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, contact us on Instagram. We deliver across Tunisia.</p>
+<button type="button" class="btn opencart" id="opencart">Open my cart</button>
 <a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Contact us on Instagram</a>
 <a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
 </section>
@@ -285,7 +287,7 @@ prod.addEventListener("keydown",function(e){var c=e.target.closest(".pcard");if(
 $("pvadd").onclick=function(){cart[cur]=(cart[cur]||0)+1;save();$("pvadd").textContent="Add one more";$("pvmsg").innerHTML='Added to your cart ✓ <button type="button" class="linkbtn" id="pvgo">View cart ('+count()+')</button>'};
 pv.addEventListener("click",function(e){if(e.target.id==="pvgo"){pv.close();openCart()}});
 function openCart(){$("cartmsg").textContent="";$("carttext").hidden=true;render();cd.showModal()}
-$("cartfab").onclick=openCart;
+$("cartfab").onclick=openCart;$("opencart").onclick=openCart;
 $("cartl").addEventListener("click",function(e){var b=e.target.closest(".rm");if(!b)return;delete cart[b.closest("li").dataset.id];save()});
 $("cartclear").onclick=function(){cart={};save();$("cartmsg").textContent="Your cart is now empty."};
 $("cartorder").onclick=function(){
@@ -303,7 +305,7 @@ document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function
 render();
 })();</script>
 <script src="look.js?v=17" defer></script>
-<script src="bjg.js?v=16" defer></script>
+<script src="bjg.js?v=17" defer></script>
 <script src="pi-rate.js?v=5" defer></script>
 </body>
 </html>

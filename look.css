@@ -268,3 +268,5 @@ html{overscroll-behavior-y:contain}
 .bjgptr.ready .pr{box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 24px rgba(255,220,120,.95)}
 .bjgptr.spin .pr{animation:ptrspin .6s linear infinite}
 @keyframes ptrspin{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1)}}
+/* the small floating "Cart 0" button is removed: the cart in the bottom nav does the job */
+.cartfab{display:none!important}
