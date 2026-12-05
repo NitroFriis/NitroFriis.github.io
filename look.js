@@ -302,3 +302,37 @@
   function go(){ skAll(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+/* gold logos: metallic gold like the big BJG logo + shine sweep */
+(function(){
+  function run(){
+    var logos = document.querySelectorAll("svg.dlogo");
+    if (!logos.length || document.getElementById("bjgGold")) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var defs = document.createElementNS(NS, "svg");
+    defs.setAttribute("width", "0"); defs.setAttribute("height", "0"); defs.setAttribute("aria-hidden", "true");
+    defs.style.position = "absolute";
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    defs.innerHTML =
+      '<defs>' +
+      '<linearGradient id="bjgGold" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="140" y2="170">' +
+        '<stop offset="0" stop-color="#fff3c4"/><stop offset=".28" stop-color="#f3d27a"/><stop offset=".5" stop-color="#d9aa4c"/>' +
+        '<stop offset=".68" stop-color="#f6df98"/><stop offset="1" stop-color="#b07e2c"/></linearGradient>' +
+      '<radialGradient id="bjgGreen" gradientUnits="userSpaceOnUse" cx="100" cy="80" r="110">' +
+        '<stop offset="0" stop-color="#1f5038"/><stop offset=".6" stop-color="#12301f"/><stop offset="1" stop-color="#081a11"/></radialGradient>' +
+      '<linearGradient id="bjgSweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200">' +
+        '<stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d6" stop-opacity=".55"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/>' +
+        (calm ? '' : '<animateTransform attributeName="gradientTransform" type="translate" values="-260 -260;-260 -260;260 260" keyTimes="0;.55;1" dur="4.5s" repeatCount="indefinite"/>') +
+      '</linearGradient>' +
+      '<clipPath id="bjgDisc" clipPathUnits="userSpaceOnUse"><circle cx="100" cy="100" r="97"/></clipPath>' +
+      '</defs>';
+    document.body.insertBefore(defs, document.body.firstChild);
+    logos.forEach(function(s){
+      if (calm || s.querySelector(".bjgsw")) return;
+      var c = document.createElementNS(NS, "rect");
+      c.setAttribute("class", "bjgsw"); c.setAttribute("width", "200"); c.setAttribute("height", "200");
+      c.setAttribute("fill", "url(#bjgSweep)"); c.setAttribute("clip-path", "url(#bjgDisc)");
+      s.appendChild(c);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();

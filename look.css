@@ -172,3 +172,11 @@ img.sk{background:linear-gradient(100deg,rgba(255,255,255,.04) 20%,rgba(255,228,
 html[data-theme=light] img.sk{background-image:linear-gradient(100deg,rgba(184,134,43,.06) 20%,rgba(184,134,43,.18) 40%,rgba(184,134,43,.06) 60%)}
 @media (prefers-reduced-motion:reduce){body::before,body::after,main,#splash,#splash *,.spark,img.sk{animation:none!important}#splash{display:none}}
 /* no sideways scrolling on phones */html,body{overflow-x:clip}
+/* gold logos (like the big BJG logo) */
+svg.dlogo [stroke="#e0b44a"]{stroke:url(#bjgGold)!important}
+svg.dlogo [fill="#e0b44a"]{fill:url(#bjgGold)!important}
+svg.dlogo>circle:first-of-type,html[data-theme=light] svg.dlogo>circle:first-of-type{fill:url(#bjgGreen)!important;stroke:url(#bjgGold)!important;stroke-opacity:1!important;stroke-width:6!important}
+svg.dlogo>circle:nth-of-type(2){stroke-opacity:.55!important}
+svg.dlogo .bjgsw{pointer-events:none;mix-blend-mode:screen;filter:none!important}
+html[data-theme=light] .divs .card.has-logo .dlogo{background:none!important}
+html[data-theme=light] .dlogo{filter:drop-shadow(0 0 3px rgba(224,180,74,.6)) drop-shadow(0 4px 10px rgba(80,60,20,.35))!important}

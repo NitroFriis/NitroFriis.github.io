@@ -78,21 +78,38 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 #g-list{display:grid;gap:10px}#g-list:empty{display:none}.gform{display:grid;gap:12px}.gform>div{display:grid;gap:6px}.gform[hidden],.gempty[hidden]{display:none}
 .gempty{text-align:center}.gempty p{margin:0 0 6px}.glinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}.glinks a{border:1px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--gold);text-decoration:none;font-weight:600;font-size:.88rem}
 /* account */.gbtn{background:transparent!important;color:var(--gold)!important;border:1px solid var(--gold)!important}.gnote{margin-top:14px}#a-gnote[hidden],#a-shr[hidden],#g-cod[hidden],#a-out[hidden],#a-in[hidden],#g-ptsl[hidden],#g-off[hidden]{display:none!important}.ahi{margin:0 0 10px}.ah{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:1.3rem;margin:18px 0 6px}#a-in>button{width:100%}.ostep{display:flex;gap:4px;margin:8px 0 2px}.ostep span{flex:1;height:6px;border-radius:3px;background:var(--line)}.ostep span.on{background:var(--gold)}.osl{display:flex;justify-content:space-between;font-size:.72rem;opacity:.85}.rc .new{color:var(--gold);font-weight:700}
+/* tiles */nav.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+nav.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:124px;padding:14px 8px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#1c4a30,#12301f);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,transform .15s}
+nav.tiles a.wide{grid-column:1/-1;flex-direction:row;gap:14px;min-height:96px}nav.tiles a.wide>span{display:grid;text-align:left}
+nav.tiles a:hover,nav.tiles a:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+nav.tiles i{font-style:normal;font-size:2rem;line-height:1;color:var(--gold)}
+nav.tiles b{font:700 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+nav.tiles small{color:var(--mute);font-size:.82rem;line-height:1.3}
+nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px rgba(224,180,74,.35)}
+.back[hidden],main>section[hidden]{display:none!important}
+.secb .dlogo{display:block;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;filter:drop-shadow(0 0 6px rgba(224,180,74,.8)) drop-shadow(0 0 14px rgba(224,180,74,.4))!important}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=7">
+<link rel="stylesheet" href="look.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
+<a class="back secb" href="#" id="secback" hidden aria-label="Back to all nefzawAPay sections"><svg class="dlogo" viewBox="0 0 200 200" aria-hidden="true" width="56" height="56"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M72 58c4-4 8-4 12-4h44" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M90 56c0 16-2 30-10 40" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M112 56v30c0 8 4 10 10 8" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="27" letter-spacing="1" fill="#e0b44a">NFPay</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg></a>
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="NFPay logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M72 58c4-4 8-4 12-4h44" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M90 56c0 16-2 30-10 40" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M112 56v30c0 8 4 10 10 8" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="27" letter-spacing="1" fill="#e0b44a">NFPay</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">nefzawAPay</h1>
 <p class="tag">Pay with Pi across Nefzaoua</p>
-<section aria-labelledby="what">
+<section aria-labelledby="what" id="s-what">
 <h2 id="what">What it is</h2>
 <p>nefzawAPay brings Pi payments to everyday life across Nefzaoua: find the shops that accept Pi, convert any price to Pi in one tap, and pay BEN JEMAA GROUPE services in one checkout.</p>
-<nav class="tabs" aria-label="nefzawAPay sections"><a href="#account">My account</a><a href="#shops">Pi shops</a><a href="#calc">Calculator</a><a href="#group">Group checkout</a><a href="#join">Add your shop</a></nav>
+<nav class="tiles" id="tiles" aria-label="nefzawAPay sections">
+<a href="#group" class="wide" id="t-cart"><i aria-hidden="true">🛒</i><span><b>Your cart</b><small><span id="t-cn">0</span> <span>in your cart</span> · <span>pay together</span></small></span></a>
+<a href="#account"><i aria-hidden="true">👤</i><b>My account</b><small>Orders, points, notifications</small></a>
+<a href="#shops"><i aria-hidden="true">🏪</i><b>Pi shops</b><small>Shops that accept Pi</small></a>
+<a href="#calc"><i aria-hidden="true">🧮</i><b>Calculator</b><small>Any price in Pi</small></a>
+<a href="#join"><i aria-hidden="true">➕</i><b>Add your shop</b><small>Accept Pi in your shop</small></a>
+</nav>
 </section>
 <section aria-labelledby="account">
 <h2 id="account">My account</h2>
@@ -347,8 +364,19 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 </script>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="look.js?v=6" defer></script>
-<script src="bjg.js?v=11" defer></script>
+<script src="look.js?v=7" defer></script>
+<script src="bjg.js?v=12" defer></script>
 <script src="pi-rate.js?v=4" defer></script>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll("main>section[aria-labelledby]")).filter(function(x){return x.id!=="s-what"}),W=document.getElementById("s-what"),B=document.getElementById("secback"),H=document.querySelector("main>a.back:not(.secb)");
+function route(){var id=location.hash.slice(1),one=S.some(function(x){return x.getAttribute("aria-labelledby")===id});
+ S.forEach(function(x){x.hidden=!one||x.getAttribute("aria-labelledby")!==id});W.hidden=one;B.hidden=!one;H.hidden=one;
+ setTimeout(function(){window.scrollTo(0,0)},0)}
+function count(){var n=0;["tat-cart","design-cart","gwb-cart","bgb-cart"].forEach(function(k){try{n+=Object.keys(JSON.parse(localStorage.getItem(k)||"{}")||{}).length}catch(e){}});
+ var e=document.getElementById("t-cn");if(e.textContent!==String(n))e.textContent=n;document.getElementById("t-cart").classList.toggle("hot",n>0)}
+window.addEventListener("hashchange",route);window.addEventListener("load",function(){if(location.hash)setTimeout(function(){window.scrollTo(0,0)},50)});route();count();setInterval(count,1500);
+})();
+</script>
 </body>
 </html>
