@@ -137,6 +137,7 @@ html[data-theme=light] .iname .in2{color:#94681a;text-shadow:none}
 #divisions .divs .card.full.nfc{flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;text-align:center;gap:8px!important;padding:16px!important}
 #divisions .divs .card.full.nfc .dlogo{width:104px!important;height:104px!important;flex:0 0 auto!important;margin:0 auto!important}
 #divisions .divs .card.full.nfc>div{display:flex;flex-direction:column;align-items:center}
+.piban{margin-top:10px}.piban strong{color:var(--gold);font-size:1.05em;letter-spacing:.03em}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=22">
@@ -166,7 +167,7 @@ html[data-theme=light] .iname .in2{color:#94681a;text-shadow:none}
 </div>
 </header>
 <div id="bjgpromo" class="bjgpromo notr" hidden></div>
-<section id="omc"><a class="omcban" href="omar-coin.html"><img src="omar-coin.png" alt="" width="58" height="58"><span><b>Omar Coin is live on Pi Testnet</b><small>Pay with Pi and OMC, BJ Session and more in our testnet app.</small></span><i>›</i></a></section>
+<section id="omc"><a class="omcban" href="omar-coin.html"><img src="omar-coin.png" alt="" width="58" height="58"><span><b>Omar Coin is live on Pi Testnet</b><small>Pay with Pi and OMC, BJ Session and more in our testnet app.</small></span><i>›</i></a><a class="omcban piban" href="https://minepi.com/friis" target="_blank" rel="noopener"><img src="pi-icon.png" alt="" width="58" height="58"><span><b>No Pi account yet?</b><small>Join Pi Network with the invitation code <strong class="notr">friis</strong></small></span><i>›</i></a></section>
 <section id="divisions">
 <h2>Our divisions</h2>
 <div class="grid divs">
@@ -204,7 +205,7 @@ dots.children[0].classList.add("on");load(1);
 setInterval(function(){if(!document.hidden)show((k+1)%S.length);},5500);
 })();
 </script><script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=26" defer></script>
+<script src="bjg.js?v=27" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="names.js?v=1" defer></script>
 <script src="live.js?v=3" defer></script>
