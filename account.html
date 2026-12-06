@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded",function(){
  /* shareable profile card 2026-12-06: drawn on a canvas, shared as an image */
  function pcDraw(){var j=window.__me;if(!j)return Promise.resolve(null);var cv=$("pc-cv"),c=cv.getContext("2d"),W=1080,H=1350,L=j.level||null,md=window.__medals||[0,0],
   lt=document.documentElement.getAttribute("data-theme")==="light",K=lt?{b0:"#fbf5e6",b1:"#f1e4c2",b2:"#e3cf9c",glow:"rgba(201,154,46,.30)",dot:"148,104,26",gold:"#94681a",gold2:"#b8862a",ink:"#3d2c0c",mute:"#7a5c22",box:"rgba(148,104,26,.08)",line:"rgba(148,104,26,.55)",pill:"#fffaf0"}
-   :{b0:"#1d5a3a",b1:"#0f3323",b2:"#06170f",glow:"rgba(243,210,122,.35)",dot:"243,210,122",gold:"#f3d27a",gold2:"#e0b44a",ink:"#ffffff",mute:"#e3c98a",box:"rgba(243,210,122,.10)",line:"rgba(243,210,122,.55)",pill:"#0c2218"},
+   :{b0:"#1d5a3a",b1:"#0f3323",b2:"#06170f",glow:"rgba(243,210,122,.35)",dot:"243,210,122",gold:"#f3d27a",gold2:"#e0b44a",ink:"#f4e1ad",mute:"#e3c98a",box:"rgba(243,210,122,.10)",line:"rgba(243,210,122,.55)",pill:"#0c2218"},
   rtl=document.documentElement.dir==="rtl"||/^ar/.test(document.documentElement.lang||"");
   var ld=function(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})};
   var rr=function(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
@@ -298,7 +298,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var IN=W-200; /* room inside the frame */
    if(logo){c.save();c.beginPath();c.arc(W/2,230,120,0,7);c.clip();c.drawImage(logo,W/2-120,110,240,240);c.restore();c.strokeStyle=K.gold;c.lineWidth=6;c.beginPath();c.arc(W/2,230,123,0,7);c.stroke()}
    fit("BEN JEMAA GROUPE",415,IN,44,"700",CG,K.gold);
-   fit("@"+(j.username||""),535,IN,88,"700",CG,K.ink,40);
+   var ug=c.createLinearGradient(0,470,0,545);ug.addColorStop(0,lt?"#b8862a":"#fbe7a6");ug.addColorStop(1,lt?"#7a5410":"#d4a339");c.save();c.shadowColor=lt?"rgba(148,104,26,.25)":"rgba(243,210,122,.45)";c.shadowBlur=24;fit("@"+(j.username||""),535,IN,88,"700",CG,ug,40);c.restore();
    if(L){var col={1:["#e7a86a","#9a5a22"],2:["#f4f6f8","#9aa6b2"],3:["#f6dc8c","#c49326"],4:["#ffffff","#e0b44a"]}[L.n]||["#f6dc8c","#c49326"],mg=c.createLinearGradient(W/2-210,580,W/2+210,670);mg.addColorStop(0,col[0]);mg.addColorStop(1,col[1]);
     c.fillStyle=mg;rr(W/2-220,585,440,86,43);c.fill();fit("★ "+T("Level")+" "+T(L.name),643,400,42,"800",SS,"#0c2218",24)}
    var no=(j.orders||[]).filter(function(x){return["approved","waiting","cancelled"].indexOf(x.status)<0}).length,
