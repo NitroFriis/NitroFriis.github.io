@@ -112,7 +112,7 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 <div class="kpis" id="kpis"></div></section>
 
 <section class="sec" id="s-stats"><h2>Statistics</h2>
-<p class="sub">Paid orders only (Pi orders, and cash orders once collected). Amounts in dollars.</p>
+<p class="sub">Paid orders only (Pi orders, and cash orders once collected). Amounts in OMC.</p>
 <div class="row" style="margin-bottom:10px"><select id="per" aria-label="Period"><option value="m">This month</option><option value="30">Last 30 days</option><option value="y">This year</option><option value="all" selected>All time</option></select></div>
 <div class="kpis" id="skpis" style="margin-bottom:12px"></div>
 <div class="charts">
@@ -192,9 +192,9 @@ function dash(){now=Date.now();var paid=ORD.filter(function(o){return o.status!=
  var avg=REVS.length?(REVS.reduce(function(s,r){return s+(r.s||0)},0)/REVS.length).toFixed(1):"–";
  $("kpis").innerHTML=kpi("Orders today",ORD.filter(function(o){return since(o.created,1)}).length,ORD.filter(function(o){return since(o.created,7)}).length+" in 7 days")
  +kpi("To do",todo.length,"not delivered yet")
- +kpi("Sales","$"+rev(paid).toFixed(2),"$"+rev(paid.filter(function(o){return since(o.paid||o.created,7)})).toFixed(2)+" in 7 days")
+ +kpi("Sales",rev(paid).toFixed(2)+" OMC",rev(paid.filter(function(o){return since(o.paid||o.created,7)})).toFixed(2)+" OMC in 7 days")
  +kpi("Pi received",(Math.round(pi(paid)*100)/100)+" Pi",paid.filter(function(o){return o.pay!=="cash"}).length+" Pi orders")
- +kpi("Cash to collect","$"+rev(cash).toFixed(2),cash.length+" cash orders")
+ +kpi("Cash to collect",rev(cash).toFixed(2)+" OMC",cash.length+" cash orders")
  +kpi("Pi accounts",USERS.length,USERS.filter(function(u){return since(u.last,7)}).length+" active in 7 days")
  +kpi("Wallets connected",USERS.filter(function(u){return u.w}).length,"of "+USERS.length+" Pi accounts")
  +kpi("Guests",GUESTS.length,GUESTS.filter(function(g){return since(g.first,7)}).length+" new in 7 days")
@@ -256,7 +256,7 @@ function city(a){a=String(a||"");var l=a.toLowerCase();for(var i=0;i<CITIES.leng
 function hbars(el,rows,fmt){rows=rows.filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);if(!rows.length){$(el).innerHTML='<p class="empty">No sales in this period.</p>';return}
  var mx=rows[0][1];$(el).innerHTML='<div class="hb">'+rows.map(function(r){return '<span class="l" title="'+esc(r[0])+'">'+esc(r[0])+'</span><span class="t" data-tip="'+esc(r[0]+": "+fmt(r[1]))+'"><span class="b" style="width:'+Math.max(1,r[1]/mx*78)+'%"></span><span class="v">'+esc(fmt(r[1]))+'</span></span>'}).join("")+'</div>'
  +'<details><summary>Table</summary><table>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(fmt(r[1]))+'</td></tr>'}).join("")+'</table></details>'}
-function usd(v){return "$"+(Math.round(v*100)/100).toFixed(2)}
+function usd(v){return (Math.round(v*100)/100).toFixed(2)+" OMC"}
 function stats(){var all=paidList(),L=all.filter(inPer),tot=L.reduce(function(s,o){return s+net(o)},0),pi=L.filter(function(o){return o.pay!=="cash"}),cash=L.filter(function(o){return o.pay==="cash"});
  $("skpis").innerHTML=kpi("Sales",usd(tot),L.length+" paid orders")+kpi("Average order",L.length?usd(tot/L.length):"–","per paid order")+kpi("Paid with Pi",usd(pi.reduce(function(s,o){return s+net(o)},0)),pi.length+" orders")+kpi("Paid cash",usd(cash.reduce(function(s,o){return s+net(o)},0)),cash.length+" orders");
  var n=new Date(),ms=[];for(var i=11;i>=0;i--){var d=new Date(n.getFullYear(),n.getMonth()-i,1);ms.push({y:d.getFullYear(),m:d.getMonth(),v:0,k:d.toLocaleString("en",{month:"short"})+(d.getMonth()===0||i===11?" "+String(d.getFullYear()).slice(2):"")})}

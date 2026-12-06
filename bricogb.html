@@ -103,14 +103,14 @@ button:disabled{opacity:.6}
 <div class="steps">
 <div class="step"><b>1</b><p>Workers register and say what they can do and where.</p></div>
 <div class="step"><b>2</b><p>Clients post the service they need.</p></div>
-<div class="step"><b>3</b><p>Each side pays a $1 match fee in nefzawAPay, and we put you in touch.</p></div>
+<div class="step"><b>3</b><p>Each side pays a 1 OMC match fee in nefzawAPay, and we put you in touch.</p></div>
 </div>
 </section>
 <section aria-labelledby="cond">
 <h2 id="cond">Conditions</h2>
 <ul class="cond">
 <li>Registering as a worker and posting a request are free.</li>
-<li>For every match between a client and a worker, BEN JEMAA GROUPE takes a fee of <b>$1 from the client</b> and <b>$1 from the worker</b>.</li>
+<li>For every match between a client and a worker, BEN JEMAA GROUPE takes a fee of <b>1 OMC from the client</b> and <b>1 OMC from the worker</b>.</li>
 <li>Both fees are paid in Pi, through <a href="nefzawapay.html">nefzawAPay</a>.</li>
 <li>We share the contacts with both sides once the two fees are paid.</li>
 <li>The price of the job itself is agreed directly between the client and the worker.</li>
@@ -212,11 +212,11 @@ function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function day(d){try{return new Date(d).toLocaleDateString()}catch(e){return ""}}
 function feeBtn(key,label,txt){return '<button type="button" class="feebtn" data-key="'+esc(key)+'" data-label="'+esc(label)+'">'+txt+'</button><p class="feemsg" role="status"></p>'}
 function wCard(w,ref){var s=(w.services||[]).filter(function(x){return x!=="Other"});if(w.other)s.push(w.other);
-return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p><div class="bjgrev" data-review="bgbw:'+esc(w.id)+'"></div>'+feeBtn((ref||"C")+"-"+w.id,ref?"request #"+ref+" with worker #"+w.id+" (client)":"worker #"+w.id+" (client)","Contact this worker · $1 fee")+'</li>'}
-function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p>'+feeBtn((ref||"K")+"-"+j.id,ref?"worker #"+ref+" for job #"+j.id+" (worker)":"job #"+j.id+" (worker)","I want this job · $1 fee")+'</li>'}
+return '<li class="rc"><h3>'+esc(w.name)+' <span>#'+esc(w.id)+'</span></h3><p>'+esc(s.join(", "))+'</p><p class="mut">'+esc(w.area)+(w.exp?" · "+esc(w.exp):"")+'</p><div class="bjgrev" data-review="bgbw:'+esc(w.id)+'"></div>'+feeBtn((ref||"C")+"-"+w.id,ref?"request #"+ref+" with worker #"+w.id+" (client)":"worker #"+w.id+" (client)","Contact this worker · 1 OMC fee")+'</li>'}
+function jCard(j,ref){return '<li class="rc"><h3>'+esc(j.service)+' <span>#'+esc(j.id)+'</span></h3><p>'+esc(j.job)+'</p><p class="mut">'+esc(j.area)+" · "+day(j.created)+'</p>'+feeBtn((ref||"K")+"-"+j.id,ref?"worker #"+ref+" for job #"+j.id+" (worker)":"job #"+j.id+" (worker)","I want this job · 1 OMC fee")+'</li>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".feebtn");if(!b)return;var c={};try{c=JSON.parse(localStorage.getItem("bgb-cart")||"{}")||{}}catch(x){}
 c[b.dataset.key]={label:b.dataset.label};try{localStorage.setItem("bgb-cart",JSON.stringify(c))}catch(x){}
-b.textContent="Added to your cart ✓";b.disabled=true;b.nextElementSibling.innerHTML='Pay the $1 match fee in <a href="nefzawapay.html#group">nefzawAPay</a>. We share the contacts once both sides have paid.'});
+b.textContent="Added to your cart ✓";b.disabled=true;b.nextElementSibling.innerHTML='Pay the 1 OMC match fee in <a href="nefzawapay.html#group">nefzawAPay</a>. We share the contacts once both sides have paid.'});
 function show(box,d,card,ref,what,area){
 var h="";
 if(d.near&&d.near.length)h+='<h3 class="rh">'+what+' in '+esc(area||"your area")+' ('+d.near.length+')</h3><ul>'+d.near.map(function(x){return card(x,ref)}).join("")+'</ul>';
@@ -255,7 +255,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=19" defer></script>
+<script src="bjg.js?v=20" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 </body>
 </html>

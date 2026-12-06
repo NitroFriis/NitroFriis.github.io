@@ -246,12 +246,12 @@ var KEY="gwb-cart",IG="https://ig.me/m/glo_wlinebeauty",info={},cart={},cur=null
 var PRICE={"givenchy-irresistible-set":152,"givenchy-l-interdit-set":155,"narciso-rodriguez-all-of-me-set":90,"narciso-rodriguez-for-her-set":117,"ysl-libre-eau-de-parfum":105,"elie-saab-le-parfum-set":100,"ysl-black-opium-over-red":184,"lancome-idole-nectar":171,"chanel-chance-eau-splendide":164,"lancome-la-nuit-tresor":172,"carolina-herrera-good-girl-legere":155,"nyx-buttermelt-highlighter":22,"huda-beauty-fauxfilter-concealer":41,"huda-beauty-fauxfilter-color-corrector-peach":41,"ysl-lash-clash-libre-set":54,"lancome-lash-idole-set":48,"nyx-fat-oil-lip-drip-kit":39,"lancome-flutter-extension-mascara":44,"kiko-milano-3d-hydra-lipgloss-trio":43,"ysl-make-me-blush":56,"giorgio-armani-luminous-silk-cheek-tint":58,"ysl-loveshine-plumping-lip-oil-gloss":50,"victoria-s-secret-flavor-faves-lip-gloss-set":40,"dior-forever-skin-perfect-foundation-stick":67,"charlotte-tilbury-airbrush-flawless-setting-spray":49,"too-faced-born-this-way-super-coverage-concealer":45,"nuxe-rose-a-l-infini-set":40,"dr-althea-345-relief-cream":37,"anua-niacinamide-10-txa-4-serum":36,"arencia-vitamin-c-booster-shot":21,"skin1004-centella-hyalu-cica-sun-serum":40,"abib-pdrn-retinal-eye-patch":34,"mary-may-tranexamic-acid-glutathione-eye-cream":26,"sol-de-janeiro-brazilian-crush-jet-set":44,"sol-de-janeiro-bom-dia-bright-jet-set":44,"sol-de-janeiro-delicia-drench-jet-set":44,"rituals-the-ritual-of-yozakura-set":26,"rituals-the-ritual-of-karma-gift-set":70,"rituals-the-ritual-of-sakura-set":32,"rituals-the-ritual-of-ayurveda-me-time-set":34,"aplb-glutathione-niacinamide-body-lotion":25,"rituals-foam-sensation-bestsellers-trio":46,"rituals-foam-sensation-sakura-trio":46,"rituals-foam-sensation-karma-trio":46,"rituals-foam-sensation-jing-trio":46,"mixa-creams":48,"kerastase-magic-night-duo":120,"kerastase-elixir-ultime-night-serum-duo":125,"revlon-one-step-style-booster":60,"kerastase-nutritive-8h-magic-night-serum":74,"fino-premium-touch-hair-mask":25,"pure-silk-sleep-bonnet":40,"kerastase-gloss-absolu-anti-frizz-glaze-milk":65,"kerastase-resistance-ciment-thermique":55,"kerastase-specifique-bain-divalent":43,"the-ordinary-multi-peptide-serum-for-hair-density":39,"k18-peptide-prep-detox-shampoo":55,"nizoral-shampoo":29},PI=null,API="https://benjemaa-pay-main.kratosfiras.workers.dev";
 function rate(){return window.piRate||{}}
 function piOf(id,q){q=q||1;if(PI&&PI["gwb-"+id]!=null)return Math.round(PI["gwb-"+id]*q*100)/100;var r=rate();return r.usd?Math.round(PRICE[id]*q/r.usd*100)/100:null}
-function priceTxt(u,p){return "$"+u.toFixed(2)}
+function priceTxt(u,p){return (Math.round(u*100)/100)+" OMC"}
 function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</small><b>"+v+"</b></span>"}
 function prices(){document.querySelectorAll(".pcard").forEach(function(c){var id=c.dataset.id,g=c.querySelector(".gp");if(!g){g=document.createElement("p");g.className="gp";c.querySelector("div").appendChild(g)}g.textContent=PRICE[id]!=null?priceTxt(PRICE[id],piOf(id)):""});
  if(cur&&PRICE[cur]!=null)$("pvprice").textContent=priceTxt(PRICE[cur],piOf(cur));
  var u=0,p=0,ok=true;Object.keys(cart).forEach(function(k){u+=(PRICE[k]||0)*cart[k];var x=piOf(k,cart[k]);if(x==null)ok=false;else p+=x});
- var h="";if(count()){h+=cell("Total","$"+u.toFixed(2))}
+ var h="";if(count()){h+=cell("Total",(Math.round(u*100)/100)+" OMC")}
  var t=$("carttot");t.innerHTML=h;t.style.gridTemplateColumns="repeat("+(t.children.length||1)+",1fr)"}
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.pi){PI=j.pi;if(j.usd)Object.keys(PRICE).forEach(function(k){if(j.usd["gwb-"+k]!=null)PRICE[k]=j.usd["gwb-"+k]})}prices()}).catch(function(){});
 window.addEventListener("pirate",prices);
@@ -274,7 +274,7 @@ function render(){
  Object.keys(cart).forEach(function(k){
   var li=document.createElement("li");
   li.innerHTML='<span class="n"></span><span class="x"></span><button type="button" class="rm">×</button>';
-  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n+(PRICE[k]!=null?" · $"+(PRICE[k]*cart[k]):"");li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
+  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n+(PRICE[k]!=null?" · "+(PRICE[k]*cart[k])+" OMC":"");li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
   li.querySelector(".rm").setAttribute("aria-label","Remove "+info[k].n);
   ul.appendChild(li);
  });
@@ -293,7 +293,7 @@ $("cartclear").onclick=function(){cart={};save();$("cartmsg").textContent="Your 
 $("cartorder").onclick=function(){
  var t="Hello Glo Wline Beauty, I have a question about these products:\n";
  Object.keys(cart).forEach(function(k){t+="- "+(cart[k]>1?cart[k]+" x ":"")+info[k].n+"\n"});
- var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+="Total: $"+tu.toFixed(2)+"\n";
+ var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+="Total: "+(Math.round(tu*100)/100)+" OMC\n";
  var ta=$("carttext"),ok=false;ta.value=t;ta.hidden=false;ta.select();
  try{ok=document.execCommand("copy")}catch(e){}
  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}
@@ -305,7 +305,7 @@ document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function
 render();
 })();</script>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=19" defer></script>
+<script src="bjg.js?v=20" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 </body>
 </html>

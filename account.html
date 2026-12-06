@@ -88,7 +88,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div id="a-in" hidden>
 <p class="ahi"><span>Hello</span> <b id="a-user" class="notr"></b> <button type="button" class="linkbtn" id="a-logout">Sign out</button></p>
 <div class="tot" id="a-pts"></div>
-<p class="note">You get 1 point for each dollar you pay, 1 point when you open the app each day and 2 points for a review. 1000 points = $1 off your next order.</p>
+<p class="note">You get 1 point for each OMC you pay, 1 point when you open the app each day and 2 points for a review. 1000 points = 1 OMC off your next order.</p>
 <h2>Daily wheel</h2>
 <div class="wheelbox">
 <div class="wheel" id="a-wheel" aria-hidden="true"><svg id="a-wsvg" viewBox="-110 -110 220 220"></svg><img src="bjg-logo-sm-glow.jpg" alt="" class="whub"></div>
@@ -108,7 +108,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=19" defer></script>
+<script src="bjg.js?v=20" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded",function(){
  function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
   if(o.status!=="cancelled")bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+T(cash?"Ordered":"Paid")+'</span><span>'+T("Preparing")+'</span><span>'+T("On the way")+'</span><span>'+T("Delivered")+'</span></div>';
   var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return '<span class="notr">'+esc(iname(a[0]))+"</span> × "+esc(a[1])}).join("<br>");
-  return '<li class="rc"><h3>'+esc(T("Order"))+' #'+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · $"+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
+  return '<li class="rc"><h3>'+esc(T("Order"))+' #'+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" OMC"+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
  function notes(list){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
   var h=(list||[]).length?list.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="note">'+esc(T("No notifications yet."))+'</li>';
   if(list&&list[0])try{localStorage.setItem("bjg-seen",list[0].t)}catch(e){}
@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(!pi)return;
   $("a-user").textContent="@"+B.user();
   B.me(true).then(function(j){var PV=j.pointValue||0.001;
-   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth","$"+(j.points*PV).toFixed(j.points*PV<1?3:2),"pi");
+   $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth",(j.points*PV).toFixed(j.points*PV<1?3:2)+" OMC","pi");
    $("a-notes").innerHTML=notes(j.notes);wState(j.spin);
    $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="note">'+esc(T("No orders yet. Your Pi orders will show here."))+'</li>'})
   .catch(function(e){msg(e&&e.error==="login"?"Please sign in again.":"Could not load your account.");if(e&&e.error==="login")draw()})}

@@ -52,7 +52,7 @@ td.n,th.n{text-align:right;white-space:nowrap}td small{display:block;color:var(-
 <script>
 (function(){
 var USD=null,$=function(i){return document.getElementById(i)};
-function money(n){return "$"+(Number(n)||0).toFixed(2)}
+function money(n){return (Number(n)||0).toFixed(2)+" OMC"}
 function draw(o,prices){
  var items=o.items||[],sub=0,rows="";
  items.forEach(function(it){var id=it[0],q=Number(it[1])||0,p=prices&&prices[id]!=null?prices[id]:null;if(p!=null)sub+=p*q;
@@ -81,6 +81,6 @@ function load(){if(!window.bjg)return setTimeout(load,100);
 load();
 })();
 </script>
-<script src="bjg.js?v=19" defer></script>
+<script src="bjg.js?v=20" defer></script>
 </body>
 </html>

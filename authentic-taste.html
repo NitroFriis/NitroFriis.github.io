@@ -145,7 +145,7 @@ function cardPrices(){
   document.querySelectorAll(".prod").forEach(function(p){
     var on=p.querySelector(".sz.on"),pp=p.querySelector(".pp");if(!on||!pp)return;
     var k=on.getAttribute("data-pid"),r=rate(),u=USD[k],a=[];
-    a.push("$"+u.toFixed(2));
+    a.push((Math.round(u*100)/100)+" OMC");
     pp.textContent=a.join(" · ");
   });
 }
@@ -155,7 +155,7 @@ function render(){
   $("cartl").innerHTML=ks.map(function(k){return '<li><span class="n">'+esc(NAMES[k])+'</span><span class="x">× '+cart[k]+'</span><button type="button" class="rm" data-rm="'+k+'" aria-label="Remove '+esc(NAMES[k])+'">×</button></li>'}).join("");
   $("cartempty").hidden=n>0;$("checkout").hidden=n===0;
   var o=$("ptot"),r=rate(),u=usdTotal(),pt=piTotal(),h="";
-  if(n){h+=cell("Total","$"+u.toFixed(2))}
+  if(n){h+=cell("Total",(Math.round(u*100)/100)+" OMC")}
   o.innerHTML=h;o.style.gridTemplateColumns="repeat("+(o.children.length||1)+",1fr)";
   cardPrices();
 }
@@ -181,7 +181,7 @@ $("cartclear").addEventListener("click",function(){cart={};save()});
 $("f").addEventListener("submit",function(e){
   e.preventDefault();if(!count())return;
   var u=usdTotal(),lines=keys().map(function(k){return "- "+NAMES[k]+" × "+cart[k]});
-  var t="Hello The Authentic Taste (BEN JEMAA GROUPE), I have a question about these products:\n"+lines.join("\n")+"\nTotal: $"+u.toFixed(2);
+  var t="Hello The Authentic Taste (BEN JEMAA GROUPE), I have a question about these products:\n"+lines.join("\n")+"\nTotal: "+(Math.round(u*100)/100)+" OMC";
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
   var w=window.open(url,"_blank");if(!w)location.href=url;
   $("pmsg").textContent="WhatsApp is open with your list. To order and pay, use nefzawAPay.";
@@ -193,7 +193,7 @@ render();
 })();
 </script>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=19" defer></script>
+<script src="bjg.js?v=20" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 </body>
 </html>
