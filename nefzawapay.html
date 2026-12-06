@@ -108,6 +108,14 @@ main>section.swl{animation:swl .32s ease}main>section.swr{animation:swr .32s eas
 #paidok .row{display:grid;gap:10px}
 #paidok .pb{display:block;padding:14px;border-radius:16px;font:800 1rem "Source Sans 3",sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218!important;border:0;box-shadow:0 8px 20px rgba(224,180,74,.3)}
 #paidok .pb.gh{background:transparent!important;color:#f3d27a!important;border:1px solid #e0b44a;box-shadow:none}
+/* delivery details card (from My account) */
+.gship{display:flex!important;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(224,180,74,.5);background:linear-gradient(160deg,rgba(29,74,51,.9),rgba(10,28,18,.9))}
+.gship .gsi{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:rgba(224,180,74,.12)}
+.gship .gsi svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gship>div{flex:1;min-width:0;display:grid;gap:1px}.gship small{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.gship b{color:var(--ink)}.gship>div span{font-size:.86rem;color:var(--mute);overflow-wrap:anywhere}
+.gship>a{flex:none;color:var(--gold);font-weight:700;font-size:.88rem}
+.gship.miss{border-style:dashed;flex-wrap:wrap}.gship.miss .gsadd{flex-basis:100%;text-align:center;padding:10px;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218;text-decoration:none}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=22">
@@ -171,9 +179,7 @@ main>section.swl{animation:swl .32s ease}main>section.swr{animation:swr .32s eas
 <div class="row2"><div><label for="g-promo">Promo code</label><input id="g-promo" maxlength="20" autocomplete="off" autocapitalize="characters"></div><div style="align-self:end"><button type="button" id="g-pa">Apply</button></div></div>
 <label class="ck" id="g-ptsl" hidden><input type="checkbox" id="g-pts"> <span id="g-ptst"></span></label>
 <p class="note" id="g-off" hidden></p>
-<div><label for="g-n">Name</label><input id="g-n" required maxlength="80" autocomplete="name"></div>
-<div><label for="g-p">Phone</label><input id="g-p" type="tel" required maxlength="40" autocomplete="tel"></div>
-<div><label for="g-a">Address</label><input id="g-a" required maxlength="200" autocomplete="street-address"></div>
+<div id="g-ship" class="gship" aria-live="polite"></div>
 <button type="button" id="g-pay">Pay with Pi</button>
 <p class="note">Payments are only in Pi, with your Pi account.</p>
 <button type="button" id="g-wa" class="wabtn">Order on WhatsApp</button>
@@ -316,7 +322,7 @@ $("g-pts").addEventListener("change",gRender);
 /* points of the signed-in Pi account, for the checkout */
 function accDraw(){var B=window.bjg;if(!B||!B.token()){ACC=null;gRender();return}B.me(true).then(function(j){ACC=j;PV=j.pointValue||PV;gRender()}).catch(function(){ACC=null;gRender()})}
 document.addEventListener("DOMContentLoaded",function(){window.addEventListener("bjglogin",accDraw);accDraw()});
-function det(){var n=$("g-n").value.trim(),p=$("g-p").value.trim(),a=$("g-a").value.trim();if(!n||!p||!a){$("g-msg").textContent="Please fill in your name, phone and address first.";return null}return{name:n,phone:p,address:a}}
+function det(){var i=gInfo(),n=i.n||"",p=i.p||"",a=i.a||"";if(!n||!p||!a){gShip();$("g-msg").textContent=gT("Add your name, phone and address in My account to order.");var b=$("g-ship");b&&b.scrollIntoView({block:"center",behavior:"smooth"});return null}return{name:n,phone:p,address:a}}
 function label(k,q){return k==="design-m2"?"Ben Jemaa Design: complete project file "+q+" m²":"The Authentic Taste: "+TAT[k]+" × "+q}
 $("g-wa").addEventListener("click",function(){var it=items(),ks=Object.keys(it),gl=allLines();if(!gl.length){$("g-msg").textContent="Add something first.";return}var d=det();if(!d)return;
 var t="Hello, I would like to order from BEN JEMAA GROUPE (group checkout):\n"+gl.map(function(s){return "- "+s}).join("\n")+(ks.length&&USD?"\nTotal: "+money(ks.reduce(function(s,k){return s+USD[k]*it[k]},0))+(PI?" · "+(Math.round(ks.reduce(function(s,k){return s+PI[k]*it[k]},0)*100)/100)+" Pi":""):"")+"\n\nName: "+d.name+"\nPhone: "+d.phone+"\nAddress: "+d.address;
@@ -347,7 +353,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=23" defer></script>
+<script src="bjg.js?v=24" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="promo.js?v=2" defer></script>
 <script>
@@ -373,7 +379,15 @@ function count(){var n=0;["tat-cart","design-cart","gwb-cart","bgb-cart"].forEac
 window.addEventListener("hashchange",route);window.addEventListener("load",function(){if(location.hash)setTimeout(function(){window.scrollTo(0,0)},50)});route();count();setInterval(count,1500);
 })();
 </script>
-<script>/* My details (account, saved on this phone) fill the order form */addEventListener("load",function(){try{var i=JSON.parse(localStorage.getItem("bjg-info")||"{}");[["g-n","n"],["g-p","p"],["g-a","a"]].forEach(function(x){var e=document.getElementById(x[0]);if(e&&!e.value&&i[x[1]])e.value=i[x[1]]})}catch(e){}});</script>
+<script>/* order details come from My account (saved on this phone) */
+function gT(s){return window.bjg&&bjg.t?bjg.t(s):s}
+function gInfo(){try{return JSON.parse(localStorage.getItem("bjg-info")||"{}")||{}}catch(e){return{}}}
+function gShip(){var e=document.getElementById("g-ship");if(!e)return;var T=function(s){return window.bjg&&bjg.t?bjg.t(s):s},x=function(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})},i=gInfo(),ok=i.n&&i.p&&i.a;
+ var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+ e.className="gship"+(ok?"":" miss");
+ e.innerHTML=ok?'<span class="gsi">'+ic+'</span><div><small>'+x(T("Deliver to"))+'</small><b class="notr">'+x(i.n)+'</b><span class="notr">'+x(i.p)+'</span><span class="notr">'+x(i.a)+'</span></div><a href="account.html#info">'+x(T("Edit"))+'</a>'
+  :'<span class="gsi">'+ic+'</span><div><b>'+x(T("Your delivery details"))+'</b><span>'+x(T("Add your name, phone and address in My account to order."))+'</span></div><a class="gsadd" href="account.html#info">'+x(T("Add my details"))+'</a>'}
+addEventListener("load",gShip);addEventListener("pageshow",gShip);addEventListener("storage",gShip);document.addEventListener("visibilitychange",function(){if(!document.hidden)gShip()});</script>
 <div id="paidok" hidden role="dialog" aria-modal="true" aria-labelledby="paidok-t"><div class="pk"><div class="ck"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15"/></svg></div><h2 id="paidok-t">Payment received</h2><span class="pin"><img id="paidok-i" src="pi-icon.png" alt=""><span id="paidok-k">Paid in Pi</span></span><p>Thank you! We will prepare your order and keep you posted.</p><div class="row"><a class="pb" href="account.html#orders">See my order</a><button type="button" class="pb gh" id="paidok-x">Close</button></div></div></div>
 <script>/* payment success screen */window.bjgPaid=function(k){var o=document.getElementById("paidok"),T=function(s){return window.bjg&&bjg.t?bjg.t(s):s};if(!o)return;
 document.getElementById("paidok-i").src=k==="omc"?"omar-coin.png":"pi-icon.png";document.getElementById("paidok-k").textContent=T(k==="omc"?"Paid in OMC":"Paid in Pi");

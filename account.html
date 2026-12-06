@@ -163,7 +163,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=23" defer></script>
+<script src="bjg.js?v=24" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
@@ -223,9 +223,10 @@ document.addEventListener("DOMContentLoaded",function(){
   badge("t-orders",o||"");badge("t-notes",n||"",true);badge("t-wheel",$("a-spin").disabled?"":"1",true);badge("t-info",INFO().n?"✓":"")}
  function INFO(){try{return JSON.parse(localStorage.getItem("bjg-info")||"{}")}catch(e){return{}}}
  (function(){var i=INFO();$("i-n").value=i.n||"";$("i-p").value=i.p||"";$("i-a").value=i.a||""})();
- $("i-save").addEventListener("click",function(){var i={n:$("i-n").value.trim(),p:$("i-p").value.trim(),a:$("i-a").value.trim()};try{localStorage.setItem("bjg-info",JSON.stringify(i))}catch(e){}$("i-msg").textContent=T("Saved on this phone.");badges()});
+ $("i-save").addEventListener("click",function(){var i={n:$("i-n").value.trim(),p:$("i-p").value.trim(),a:$("i-a").value.trim()};try{localStorage.setItem("bjg-info",JSON.stringify(i))}catch(e){}$("i-msg").textContent=T("Saved on this phone.");badges();if(location.hash==="#info"&&i.n&&i.p&&i.a)setTimeout(function(){location.href="nefzawapay.html#group"},700)});
  $("i-clear").addEventListener("click",function(){try{localStorage.removeItem("bjg-info")}catch(e){}$("i-n").value=$("i-p").value=$("i-a").value="";$("i-msg").textContent=T("Cleared.");badges()});
  setInterval(badges,1500);setTimeout(badges,600);
+ if(location.hash==="#info")setTimeout(function(){var d=$("d-info");if(d&&d.showModal)d.showModal()},900);
  if(location.hash==="#orders")setTimeout(function(){var d=$("d-orders");if(d&&d.showModal&&!$("a-in").hidden)d.showModal()},900);
  if(!B){msg("Could not load. Please refresh the page.");return}
  function signin(){if(!inPi){msg("Open this app in Pi Browser to sign in with Pi.");return}msg("Signing in…");B.login().then(function(){if(B.isGuest())B.leaveGuest();draw()}).catch(function(){msg("Sign in did not work. Try again in Pi Browser.")})}
