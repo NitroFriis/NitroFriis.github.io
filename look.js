@@ -773,3 +773,30 @@ window.bjgDock = function(){
   if(img.closest(".pcard"))return; /* beauty cards open their own sheet first */
   e.preventDefault();e.stopPropagation();open(img)},true);
 })();
+
+/* soft coin sound 2026-12-06: window.bjgSound("coin"|"win"|"tap"), plays with every confetti and on add to cart; round button next to the theme switch turns it off (localStorage bjg-sound=off) */
+(function(){var K="bjg-sound",ctx=null;
+ function on(){try{return localStorage.getItem(K)!=="off"}catch(e){return true}}
+ function ac(){if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==="suspended")ctx.resume();return ctx}
+ function tone(c,f,t,d,v,type){var o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}
+ window.bjgSound=function(k){if(!on())return;var c=ac();if(!c)return;var t=c.currentTime+.01;
+  if(k==="tap"){tone(c,1320,t,.09,.05,"triangle");return}
+  /* coin: two bright bell tones */
+  tone(c,1567.98,t,.35,.12);tone(c,3135.96,t,.25,.04);tone(c,2093,t+.09,.5,.12);tone(c,4186,t+.09,.3,.035);
+  if(k==="win"){tone(c,2637,t+.2,.6,.09);tone(c,3136,t+.3,.7,.07)}};
+ /* every confetti (payment done, session collected, new badge, wheel) gets the sound */
+ var wrap=function(){var f=window.bjgConfetti;if(!f||f.__s)return;var g=function(){window.bjgSound("win");return f.apply(this,arguments)};g.__s=1;window.bjgConfetti=g};wrap();setTimeout(wrap,500);
+ /* add to cart: a small coin (carts are saved under *-cart keys) */
+ try{var si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){var r=si.apply(this,arguments);if(/-cart$/.test(k)&&this===window.localStorage){try{window.bjgSound("coin")}catch(e){}}return r}}catch(e){}
+ /* the switch */
+ var IC={on:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  off:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
+ function T(s){return window.bjg&&bjg.t?bjg.t(s):s}
+ function draw(b){var o=on();b.innerHTML=o?IC.on:IC.off;b.setAttribute("aria-pressed",o?"true":"false");b.setAttribute("aria-label",T(o?"Sound on":"Sound off"));b.title=T(o?"Sound on":"Sound off");b.style.opacity=o?"":".6"}
+ function place(){var th=document.querySelector(".bjgtheme");if(!th)return;var b=document.querySelector(".bjgsnd");
+  if(!b){b=document.createElement("button");b.type="button";b.className="bjgtheme bjgsnd";b.addEventListener("click",function(e){e.stopPropagation();try{localStorage.setItem(K,on()?"off":"on")}catch(x){}draw(b);if(on())window.bjgSound("coin")});draw(b)}
+  draw(b);if(b.previousSibling!==th)th.parentNode.insertBefore(b,th.nextSibling)}
+ var d=window.bjgDock;window.bjgDock=function(){var r=d&&d.apply(this,arguments);place();return r};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(place,300)});else setTimeout(place,300);
+ window.addEventListener("load",function(){setTimeout(place,600)});
+})();
