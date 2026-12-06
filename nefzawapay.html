@@ -332,7 +332,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=20" defer></script>
+<script src="bjg.js?v=21" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="promo.js?v=2" defer></script>
 <script>
@@ -358,5 +358,6 @@ function count(){var n=0;["tat-cart","design-cart","gwb-cart","bgb-cart"].forEac
 window.addEventListener("hashchange",route);window.addEventListener("load",function(){if(location.hash)setTimeout(function(){window.scrollTo(0,0)},50)});route();count();setInterval(count,1500);
 })();
 </script>
+<script>/* My details (account, saved on this phone) fill the order form */addEventListener("load",function(){try{var i=JSON.parse(localStorage.getItem("bjg-info")||"{}");[["g-n","n"],["g-p","p"],["g-a","a"]].forEach(function(x){var e=document.getElementById(x[0]);if(e&&!e.value&&i[x[1]])e.value=i[x[1]]})}catch(e){}});</script>
 </body>
 </html>
