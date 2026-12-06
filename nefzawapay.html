@@ -93,6 +93,21 @@ main>section.swl{animation:swl .32s ease}main>section.swr{animation:swr .32s eas
 @keyframes swl{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){main>section.swl,main>section.swr{animation:none}}
 .secb .dlogo{display:block;width:56px!important;height:56px!important;margin:0!important;border-radius:50%;filter:drop-shadow(0 0 6px rgba(224,180,74,.8)) drop-shadow(0 0 14px rgba(224,180,74,.4))!important}
+/* payment success screen 2026-12-06 */
+#paidok{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(29,74,51,.97),rgba(4,14,9,.97));opacity:0;transition:opacity .3s}
+#paidok.on{opacity:1}#paidok[hidden]{display:none}
+#paidok .pk{text-align:center;max-width:340px}
+#paidok .ck{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1d5a3a,#0c2218);box-shadow:0 0 0 3px #e0b44a,0 0 40px rgba(224,180,74,.6);transform:scale(.4);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#paidok.on .ck{transform:scale(1)}
+#paidok .ck svg{width:64px;height:64px;fill:none;stroke:#f3d27a;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .6s .35s ease}
+#paidok.on .ck svg{stroke-dashoffset:0}
+#paidok h2{font-family:"Cormorant Garamond",serif;color:#f3d27a;font-size:2rem;margin:0 0 4px}
+#paidok .pin{display:inline-flex;align-items:center;gap:8px;margin:6px 0 10px;padding:6px 14px;border-radius:999px;border:1px solid rgba(224,180,74,.6);background:rgba(224,180,74,.12);color:#f6df98;font-weight:700}
+#paidok .pin img{width:24px;height:24px;border-radius:50%}
+#paidok p{color:var(--ink);margin:0 0 18px}
+#paidok .row{display:grid;gap:10px}
+#paidok .pb{display:block;padding:14px;border-radius:16px;font:800 1rem "Source Sans 3",sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218!important;border:0;box-shadow:0 8px 20px rgba(224,180,74,.3)}
+#paidok .pb.gh{background:transparent!important;color:#f3d27a!important;border:1px solid #e0b44a;box-shadow:none}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=22">
@@ -317,7 +332,7 @@ try{await Pi.init({version:"2.0"});
 var au=await Pi.authenticate(["username","payments","wallet_address"],function(ip){if(ip&&ip.transaction&&ip.transaction.txid){post("/complete",{paymentId:ip.identifier,txid:ip.transaction.txid})}});try{if(au&&au.accessToken){localStorage.setItem("bjg-tok",au.accessToken);localStorage.setItem("bjg-user",au.user&&au.user.username||"")}}catch(e){}
 Pi.createPayment({amount:amount,memo:("Group order: "+allLines().join(", ")).slice(0,140),metadata:{items:ks.map(function(k){return k+":"+it[k]}).join(","),refs:bgbRefs(),name:d.name,phone:d.phone,address:d.address,promo:PROMO.pct?PROMO.code:"",pts:dc0.pts,ref:(function(){try{return localStorage.getItem("bjg-ref")||""}catch(e){return""}})()}},{
 onReadyForServerApproval:function(id){post("/approve",{paymentId:id}).then(function(x){if(!x.ok)return x.json().then(function(j){m.textContent="Payment refused: "+(j.error||x.status)})}).catch(function(){m.textContent="Could not reach the payment server."})},
-onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart");localStorage.removeItem("gwb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";window.bjgConfetti&&bjgConfetti();setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
+onReadyForServerCompletion:function(id,txid){post("/complete",{paymentId:id,txid:txid}).then(function(x){if(x.ok){try{localStorage.removeItem("tat-cart");localStorage.removeItem("design-cart");localStorage.removeItem("bgb-cart");localStorage.removeItem("gwb-cart")}catch(e){}gRender();m.textContent="Payment received. Thank you! We will contact you.";window.bjgConfetti&&bjgConfetti();window.bjgPaid&&bjgPaid("pi");setTimeout(accDraw,800)}else m.textContent="Payment sent. We are confirming it."})},
 onCancel:function(){m.textContent="Payment cancelled."},onError:function(){m.textContent="Payment error. Please try again."}})}
 catch(e){m.textContent="Could not start the payment."}});
 fetch(API+"/prices").then(function(x){return x.json()}).then(function(j){if(j&&j.usd){USD=j.usd;PI=j.pi}gRender()}).catch(function(){});
@@ -332,7 +347,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=21" defer></script>
+<script src="bjg.js?v=23" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="promo.js?v=2" defer></script>
 <script>
@@ -359,5 +374,10 @@ window.addEventListener("hashchange",route);window.addEventListener("load",funct
 })();
 </script>
 <script>/* My details (account, saved on this phone) fill the order form */addEventListener("load",function(){try{var i=JSON.parse(localStorage.getItem("bjg-info")||"{}");[["g-n","n"],["g-p","p"],["g-a","a"]].forEach(function(x){var e=document.getElementById(x[0]);if(e&&!e.value&&i[x[1]])e.value=i[x[1]]})}catch(e){}});</script>
+<div id="paidok" hidden role="dialog" aria-modal="true" aria-labelledby="paidok-t"><div class="pk"><div class="ck"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15"/></svg></div><h2 id="paidok-t">Payment received</h2><span class="pin"><img id="paidok-i" src="pi-icon.png" alt=""><span id="paidok-k">Paid in Pi</span></span><p>Thank you! We will prepare your order and keep you posted.</p><div class="row"><a class="pb" href="account.html#orders">See my order</a><button type="button" class="pb gh" id="paidok-x">Close</button></div></div></div>
+<script>/* payment success screen */window.bjgPaid=function(k){var o=document.getElementById("paidok"),T=function(s){return window.bjg&&bjg.t?bjg.t(s):s};if(!o)return;
+document.getElementById("paidok-i").src=k==="omc"?"omar-coin.png":"pi-icon.png";document.getElementById("paidok-k").textContent=T(k==="omc"?"Paid in OMC":"Paid in Pi");
+o.hidden=false;setTimeout(function(){o.classList.add("on")},30);try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}};
+document.getElementById("paidok-x").addEventListener("click",function(){var o=document.getElementById("paidok");o.classList.remove("on");setTimeout(function(){o.hidden=true},300)});</script>
 </body>
 </html>

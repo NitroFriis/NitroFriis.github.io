@@ -71,6 +71,12 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .dlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,460px);max-height:88vh;overflow:auto}
 .dlg::backdrop{background:rgba(0,0,0,.7)}.dlgb{padding:6px 18px 22px;display:grid;gap:10px}.dlgb h2{margin:0 40px 0 0}
 .dlgx{position:absolute!important;top:14px;right:14px;margin:0;width:36px;height:36px;padding:0!important;border-radius:50%!important;background:rgba(12,34,24,.92)!important;color:var(--gold)!important;border:1px solid var(--gold)!important;font-size:1.3rem;line-height:1;z-index:2}
+/* empty states 2026-12-06 */
+.emp{list-style:none;display:grid;justify-items:center;gap:8px;padding:22px 14px!important;text-align:center;color:var(--mute)}
+.emp .ei{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#245c3d,#12301f);border:1px solid var(--gold);box-shadow:0 0 16px rgba(224,180,74,.3);animation:empf 3s ease-in-out infinite}
+.emp .ei svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.emp b{color:var(--ink);font-size:.98rem}.emp a{color:var(--gold);font-weight:700}
+@keyframes empf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=22">
@@ -157,7 +163,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=21" defer></script>
+<script src="bjg.js?v=23" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
@@ -173,9 +179,9 @@ document.addEventListener("DOMContentLoaded",function(){
  function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
   if(o.status!=="cancelled")bar='<div class="ostep">'+STEPS.map(function(s,n){return '<span class="'+(n<=i?"on":"")+'"></span>'}).join("")+'</div><div class="osl"><span>'+T(cash?"Ordered":"Paid")+'</span><span>'+T("Preparing")+'</span><span>'+T("On the way")+'</span><span>'+T("Delivered")+'</span></div>';
   var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return '<span class="notr">'+esc(iname(a[0]))+"</span> × "+esc(a[1])}).join("<br>");
-  return '<li class="rc"><h3>'+esc(T("Order"))+' #'+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" OMC"+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
+  return '<li class="rc"><h3>'+esc(T("Order #"))+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" OMC"+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
  function notes(list){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
-  var h=(list||[]).length?list.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="note">'+esc(T("No notifications yet."))+'</li>';
+  var h=(list||[]).length?list.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="emp"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>'+esc(T("No notifications yet."))+'</b><span>'+esc(T("We will tell you here when something happens."))+'</span></li>';
   if(list&&list[0])try{localStorage.setItem("bjg-seen",list[0].t)}catch(e){}
   if(B.drawBar)setTimeout(B.drawBar,300);return h}
  function draw(){var pi=!!B.token(),gu=B.isGuest();msg("");
@@ -186,7 +192,7 @@ document.addEventListener("DOMContentLoaded",function(){
   B.me(true).then(function(j){var PV=j.pointValue||0.001;
    $("a-pts").innerHTML=cell("Points",String(j.points))+cell("Worth",(j.points*PV).toFixed(j.points*PV<1?3:2)+" OMC","pi");
    $("a-notes").innerHTML=notes(j.notes);wState(j.spin);
-   $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="note">'+esc(T("No orders yet. Your Pi orders will show here."))+'</li>'})
+   $("a-orders").innerHTML=(j.orders||[]).length?j.orders.map(oCard).join(""):'<li class="emp"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><b>'+esc(T("No orders yet. Your Pi orders will show here."))+'</b><span>'+esc(T("Our shops are waiting for you."))+'</span><a href="index.html#divisions">'+esc(T("See the shops"))+' →</a></li>'})
   .catch(function(e){msg(e&&e.error==="login"?"Please sign in again.":"Could not load your account.");if(e&&e.error==="login")draw()})}
  /* daily wheel: the prize is chosen by the server; the wheel only shows it */
  var WSEG=[],WROT=0,WNEXT=0,wtick=null,WWIN="";
@@ -220,6 +226,7 @@ document.addEventListener("DOMContentLoaded",function(){
  $("i-save").addEventListener("click",function(){var i={n:$("i-n").value.trim(),p:$("i-p").value.trim(),a:$("i-a").value.trim()};try{localStorage.setItem("bjg-info",JSON.stringify(i))}catch(e){}$("i-msg").textContent=T("Saved on this phone.");badges()});
  $("i-clear").addEventListener("click",function(){try{localStorage.removeItem("bjg-info")}catch(e){}$("i-n").value=$("i-p").value=$("i-a").value="";$("i-msg").textContent=T("Cleared.");badges()});
  setInterval(badges,1500);setTimeout(badges,600);
+ if(location.hash==="#orders")setTimeout(function(){var d=$("d-orders");if(d&&d.showModal&&!$("a-in").hidden)d.showModal()},900);
  if(!B){msg("Could not load. Please refresh the page.");return}
  function signin(){if(!inPi){msg("Open this app in Pi Browser to sign in with Pi.");return}msg("Signing in…");B.login().then(function(){if(B.isGuest())B.leaveGuest();draw()}).catch(function(){msg("Sign in did not work. Try again in Pi Browser.")})}
  $("a-login").addEventListener("click",signin);$("g-login").addEventListener("click",signin);
