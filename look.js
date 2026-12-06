@@ -829,3 +829,29 @@ window.bjgDock = function(){
   go(0)}
  window.addEventListener("load",function(){setTimeout(show,1200)});
 })();
+
+/* search 2026-12-06: recent searches as chips, matches in gold in the results */
+(function(){var K="bjg-recent";
+ function T(s){return window.bjg&&bjg.t?bjg.t(s):s}
+ function get(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+ function put(v){v=String(v||"").trim();if(v.length<2)return;var l=get().filter(function(x){return x.toLowerCase()!==v.toLowerCase()});l.unshift(v);try{localStorage.setItem(K,JSON.stringify(l.slice(0,6)))}catch(e){}}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+ function init(){var q=document.getElementById("bjgq"),out=document.getElementById("bjgres");if(!q||!out||q.__rc)return;q.__rc=1;
+  var st=document.createElement("style");st.textContent=".bjgrc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px;align-items:center}.bjgrc[hidden]{display:none}.bjgrc small{width:100%;color:var(--mute);font-size:.8rem}"+
+   ".bjgrc button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,180,74,.55);background:rgba(224,180,74,.1);color:var(--ink);font:600 .86rem inherit;cursor:pointer}"+
+   ".bjgrc button svg{width:14px;height:14px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}.bjgrc .clr{border:0;background:none;color:var(--mute);text-decoration:underline;padding:6px 4px}"+
+   ".bjgres mark{background:none;color:var(--gold);font-weight:800}";document.head.appendChild(st);
+  var box=document.createElement("div");box.className="bjgrc";q.closest(".bjgsearch").insertAdjacentElement("afterend",box);
+  var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+  function draw(){var l=get();if(q.value.trim()||!l.length){box.hidden=true;return}box.hidden=false;
+   box.innerHTML='<small>'+esc(T("Recent searches"))+'</small>'+l.map(function(x){return'<button type="button" data-q="'+esc(x)+'">'+ic+esc(x)+'</button>'}).join("")+'<button type="button" class="clr">'+esc(T("Clear"))+'</button>'}
+  box.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.classList.contains("clr")){try{localStorage.removeItem(K)}catch(x){}draw();return}
+   q.value=b.getAttribute("data-q");q.dispatchEvent(new Event("input"));q.focus()});
+  /* gold matches: runs after the page fills the list */
+  var mo=new MutationObserver(function(){var w=q.value.trim().toLowerCase().split(/\s+/).filter(function(x){return x.length>1});if(!w.length)return;mo.disconnect();
+   out.querySelectorAll("b").forEach(function(b){var t=b.textContent,lo=t.toLowerCase(),on=[];for(var i=0;i<t.length;i++)on.push(false);w.forEach(function(x){var p=lo.indexOf(x);while(p>=0){for(var k=p;k<p+x.length;k++)on[k]=true;p=lo.indexOf(x,p+x.length)}});var h="",m=false;for(var j=0;j<t.length;j++){if(on[j]&&!m){h+="<mark>";m=true}if(!on[j]&&m){h+="</mark>";m=false}h+=esc(t[j])}if(m)h+="</mark>";b.innerHTML=h});mo.observe(out,{childList:true})});
+  mo.observe(out,{childList:true});
+  var tm=null;q.addEventListener("input",function(){draw();clearTimeout(tm);tm=setTimeout(function(){if(out.children.length)put(q.value)},1500)});
+  out.addEventListener("click",function(e){if(e.target.closest("a"))put(q.value)});q.addEventListener("focus",draw);draw()}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,400)});else setTimeout(init,400);window.addEventListener("load",function(){setTimeout(init,300)});
+})();
