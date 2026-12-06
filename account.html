@@ -105,6 +105,9 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .mtip{margin:8px 0 0;min-height:1.2em;font-size:.82rem;color:var(--gold);text-align:center}
 @media (max-width:360px){.mrow{grid-template-columns:repeat(3,1fr)}}
 .mrow{grid-template-columns:repeat(3,1fr)!important}
+/* profile card */
+.pcimg{display:block;width:100%;max-width:300px;margin:8px auto 12px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(224,180,74,.5)}.pcimg:not([src]){display:none}
+.pcbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.pcbtn .btn{text-align:center;text-decoration:none}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=22">
@@ -185,6 +188,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div></dialog>
 <dialog id="d-share" class="dlg" aria-labelledby="d-share-t"><button type="button" class="dlgx" aria-label="Close">×</button><div class="dlgb"><h2 id="d-share-t">Share and earn</h2>
 <p class="note">When a friend makes a first order with your link, you both get 50 points.</p>
+<canvas id="pc-cv" width="1080" height="1350" hidden></canvas><img id="pc-img" class="pcimg" alt="My BEN JEMAA GROUPE card">
+<div class="pcbtn"><button type="button" class="btn" id="pc-share">Share my card</button><a class="btn ghost" id="pc-save" download="ben-jemaa-groupe-card.png" href="#">Save image</a></div>
 <button type="button" class="btn" id="a-share">Share my link</button>
 </div></dialog>
 </div>
@@ -192,7 +197,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=19" defer></script>
-<script src="bjg.js?v=25" defer></script>
+<script src="bjg.js?v=26" defer></script>
 <script src="pi-rate.js?v=6" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
@@ -252,10 +257,10 @@ document.addEventListener("DOMContentLoaded",function(){
  function badges(){var o=$("a-orders").querySelectorAll("li.rc").length,n=$("a-notes").querySelectorAll(".new").length;
   badge("t-orders",o||"");badge("t-notes",n||"",true);badge("t-wheel",$("a-spin").disabled?"":"1",true);badge("t-info",INFO().n?"✓":"")}
  /* badges 2026-12-06: worked out from /me, new ones get confetti once */
- function medals(j){var e=$("a-med");if(!e||!j||j.guest)return;var info=INFO(),o=(j.orders||[]).filter(function(x){return["approved","waiting","cancelled"].indexOf(x.status)<0}),L=j.level||{n:1,life:j.points||0},
+ function medals(j){var e=$("a-med");if(!e||!j||j.guest)return;window.__me=j;var info=INFO(),o=(j.orders||[]).filter(function(x){return["approved","waiting","cancelled"].indexOf(x.status)<0}),L=j.level||{n:1,life:j.points||0},
   P={star:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',bag:'<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',crown:'<path d="M4 17l2-9 4 4 2-6 2 6 4-4 2 9z"/><path d="M4 20h16"/>'},
   M=[["first","First order","Make your first order","bag",o.length>=1],["five","Good client","Make 5 orders","box",o.length>=5],["info","Ready to order","Add your details in My account","user",!!(info.n&&info.p&&info.a)]];
-  var got=M.filter(function(m){return m[4]}),seen={};try{seen=JSON.parse(localStorage.getItem("bjg-medals")||"{}")}catch(x){}var fresh=got.filter(function(m){return!seen[m[0]]});
+  window.__medals=[M.filter(function(m){return m[4]}).length,M.length];var got=M.filter(function(m){return m[4]}),seen={};try{seen=JSON.parse(localStorage.getItem("bjg-medals")||"{}")}catch(x){}var fresh=got.filter(function(m){return!seen[m[0]]});
   e.hidden=false;$("a-medc").textContent=got.length+" / "+M.length;
   $("a-medr").innerHTML=M.map(function(m){return '<button type="button" class="md'+(m[4]?" got":"")+(fresh.indexOf(m)>=0?" fresh":"")+'" data-t="'+esc(T(m[1])+" · "+(m[4]?T("Unlocked"):T(m[2])))+'" aria-label="'+esc(T(m[1]))+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+P[m[3]]+'</svg></i><span>'+esc(T(m[1]))+'</span></button>'}).join("");
   if(fresh.length){fresh.forEach(function(m){seen[m[0]]=1});try{localStorage.setItem("bjg-medals",JSON.stringify(seen))}catch(x){}setTimeout(function(){window.bjgConfetti&&bjgConfetti();$("a-medt").textContent="🎉 "+T("New badge")+": "+fresh.map(function(m){return T(m[1])}).join(", ")},700);}}
@@ -272,6 +277,48 @@ document.addEventListener("DOMContentLoaded",function(){
  $("a-login").addEventListener("click",signin);$("g-login").addEventListener("click",signin);
  $("a-logout").addEventListener("click",function(){B.logout();draw()});
  $("g-leave").addEventListener("click",function(){if(!confirm(T("Leave guest mode? Your messages will not show on this phone any more.")))return;B.leaveGuest();draw()});
+ /* shareable profile card 2026-12-06: drawn on a canvas, shared as an image */
+ function pcDraw(){var j=window.__me;if(!j)return Promise.resolve(null);var cv=$("pc-cv"),c=cv.getContext("2d"),W=1080,H=1350,L=j.level||null,md=window.__medals||[0,0],
+  lt=document.documentElement.getAttribute("data-theme")==="light",K=lt?{b0:"#fbf5e6",b1:"#f1e4c2",b2:"#e3cf9c",glow:"rgba(201,154,46,.30)",dot:"148,104,26",gold:"#94681a",gold2:"#b8862a",ink:"#3d2c0c",mute:"#7a5c22",box:"rgba(148,104,26,.08)",line:"rgba(148,104,26,.55)",pill:"#fffaf0"}
+   :{b0:"#1d5a3a",b1:"#0f3323",b2:"#06170f",glow:"rgba(243,210,122,.35)",dot:"243,210,122",gold:"#f3d27a",gold2:"#e0b44a",ink:"#ffffff",mute:"#e3c98a",box:"rgba(243,210,122,.10)",line:"rgba(243,210,122,.55)",pill:"#0c2218"},
+  rtl=document.documentElement.dir==="rtl"||/^ar/.test(document.documentElement.lang||"");
+  var ld=function(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})};
+  var rr=function(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
+  /* write text that always fits: shrink the font, then wrap to 2 lines if still too long */
+  var fit=function(t,y,max,size,wt,fam,col,min){t=String(t);c.direction=rtl&&/[\u0600-\u06FF]/.test(t)?"rtl":"ltr";c.fillStyle=col;var sz=size;do{c.font=wt+" "+sz+"px "+fam;if(c.measureText(t).width<=max)break;sz-=2}while(sz>(min||size*.6));
+   if(c.measureText(t).width<=max){c.fillText(t,W/2,y);return y}
+   var w=t.split(" "),a="",b="";for(var i=0;i<w.length;i++){var x=a?a+" "+w[i]:w[i];if(c.measureText(x).width<=max||!a)a=x;else{b=w.slice(i).join(" ");break}}
+   c.fillText(a,W/2,y);c.fillText(b,W/2,y+sz*1.2);return y+sz*1.2};
+  var SS="'Source Sans 3',Arial,sans-serif",CG="'Cormorant Garamond',Georgia,serif";
+  return Promise.all([ld("bjg-logo-glow.jpg"),document.fonts?document.fonts.ready:0]).then(function(r){var logo=r[0];c.direction=rtl?"rtl":"ltr";c.textAlign="center";c.clearRect(0,0,W,H);
+   var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,K.b0);g.addColorStop(.55,K.b1);g.addColorStop(1,K.b2);c.fillStyle=g;c.fillRect(0,0,W,H);
+   var rg=c.createRadialGradient(W*.8,0,10,W*.8,0,700);rg.addColorStop(0,K.glow);rg.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=rg;c.fillRect(0,0,W,H);
+   for(var k=0;k<90;k++){c.fillStyle="rgba("+K.dot+","+(Math.random()*.45+.1)+")";c.beginPath();c.arc(70+Math.random()*(W-140),70+Math.random()*(H-140),Math.random()*2.2+.4,0,7);c.fill()}
+   c.strokeStyle=K.gold;c.lineWidth=6;c.strokeRect(36,36,W-72,H-72);c.strokeStyle=K.line;c.lineWidth=2;c.strokeRect(56,56,W-112,H-112);
+   var IN=W-200; /* room inside the frame */
+   if(logo){c.save();c.beginPath();c.arc(W/2,230,120,0,7);c.clip();c.drawImage(logo,W/2-120,110,240,240);c.restore();c.strokeStyle=K.gold;c.lineWidth=6;c.beginPath();c.arc(W/2,230,123,0,7);c.stroke()}
+   fit("BEN JEMAA GROUPE",415,IN,44,"700",CG,K.gold);
+   fit("@"+(j.username||""),535,IN,88,"700",CG,K.ink,40);
+   if(L){var col={1:["#e7a86a","#9a5a22"],2:["#f4f6f8","#9aa6b2"],3:["#f6dc8c","#c49326"],4:["#ffffff","#e0b44a"]}[L.n]||["#f6dc8c","#c49326"],mg=c.createLinearGradient(W/2-210,580,W/2+210,670);mg.addColorStop(0,col[0]);mg.addColorStop(1,col[1]);
+    c.fillStyle=mg;rr(W/2-220,585,440,86,43);c.fill();fit("★ "+T("Level")+" "+T(L.name),643,400,42,"800",SS,"#0c2218",24)}
+   var no=(j.orders||[]).filter(function(x){return["approved","waiting","cancelled"].indexOf(x.status)<0}).length,
+    st=[[String(L?L.life:j.points||0).replace(/\B(?=(\d{3})+(?!\d))/g," "),T("Points")],[md[0]+" / "+md[1],"Badges"],[String(no),T("My orders").replace(/^(Mes |My )/,"").replace(/^./,function(x){return x.toUpperCase()})]];
+   st.forEach(function(s,i){var bw=270,x=W/2+(i-1)*(bw+24);c.fillStyle=K.box;c.strokeStyle=K.line;c.lineWidth=3;rr(x-bw/2,710,bw,160,28);c.fill();c.stroke();
+    var sv=W;W=x*2;fit(s[0],795,bw-30,56,"800",SS,K.gold,26);fit(s[1],843,bw-30,30,"600",SS,K.mute,18);W=sv});
+   var y=fit(T("Join me on BEN JEMAA GROUPE"),945,IN,46,"italic 600",CG,K.ink,26);
+   y=fit(location.host+"  ·  ref: "+(j.username||""),y+50,IN,34,"700",SS,K.gold,20);
+   y=fit(T("Open it in Pi Browser"),y+42,IN,28,"600",SS,K.mute,18);
+   var by=y+34,bh=Math.min(H-56-30-by,150);by=Math.round((y+H-86-bh)/2);c.fillStyle=K.box;c.strokeStyle=K.line;c.lineWidth=3;rr(100,by,W-200,bh,24);c.fill();c.stroke();
+   var y2=fit(T("Not a Pi user yet? Join Pi Network with my invitation code:"),by+52,W-260,32,"600",SS,K.ink,22);
+   fit((j.username||"")+"  ·  minepi.com/"+(j.username||""),Math.min(y2+52,by+bh-24),W-260,40,"800",SS,K.gold,22);
+   var url=cv.toDataURL("image/png");$("pc-img").src=url;$("pc-save").href=url;return cv})}
+ /* redraw when the theme or the language changes while the share sheet is open */
+ var pcRe=function(){var d=$("d-share");if(d&&d.open)setTimeout(pcDraw,80)};
+ new MutationObserver(pcRe).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","lang","dir"]});
+ window.addEventListener("bjglang",pcRe);
+ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest('[data-d="d-share"]');if(t)setTimeout(pcDraw,60)});
+ $("pc-share").addEventListener("click",function(){var cv=$("pc-cv"),link=B.refLink?B.refLink("index.html"):location.origin;cv.toBlob(function(b){if(!b)return;var f=new File([b],"ben-jemaa-groupe-card.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"BEN JEMAA GROUPE",text:T("Join me on BEN JEMAA GROUPE")+" "+link+" | "+T("Not a Pi user yet? Join Pi Network with my invitation code:")+" "+(window.__me&&__me.username||"")+" https://minepi.com/"+(window.__me&&__me.username||"")}).catch(function(){});else{$("pc-save").click()}},"image/png")});
  $("a-share").addEventListener("click",function(){B.share("Join me on BEN JEMAA GROUPE","index.html")});
  window.addEventListener("bjglogin",draw);draw();
 });
