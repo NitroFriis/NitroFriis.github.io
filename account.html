@@ -82,7 +82,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .otrk::before,.otrk::after{content:"";position:absolute;top:17px;left:18px;right:18px;height:3px;border-radius:3px;background:var(--line)}
 .otrk::after{right:auto;width:calc((100% - 36px) * var(--p));background:linear-gradient(90deg,#c99a2e,#f3d27a);box-shadow:0 0 8px rgba(224,180,74,.6);animation:otfill 1.1s cubic-bezier(.3,.7,.3,1)}
 @keyframes otfill{from{width:0}}
-.otrk .on{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;width:20%}
+.otrk .on{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;width:25%}
 .otrk i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0f2a1c;border:2px solid var(--line);transition:all .3s}
 .otrk svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .otrk span{font-size:.66rem;text-align:center;line-height:1.15;color:var(--mute)}
@@ -192,8 +192,8 @@ document.addEventListener("DOMContentLoaded",function(){
  function iname(k){return (k.indexOf("gwb-")===0&&gwb(k))||(window.BJG_NAME?BJG_NAME(k):k)}
  var STEPS=["paid","preparing","on the way","delivered"],CSTEPS=["ordered","preparing","on the way","delivered"];
  function oCard(o){var cash=o.pay==="cash",st=o.status==="approved"?"waiting for payment":cash&&o.status==="ordered"?"ordered · pay on delivery":o.status,i=cash?(o.status==="paid"?3:CSTEPS.indexOf(o.status)):STEPS.indexOf(o.status),bar="";
-  if(o.status!=="cancelled"){var IC=['<path d="M5 12.5l4.5 4.5L19 7.5"/>','<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 6h13L20 13v5H4v-5z"/>','<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>','<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>','<path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/>'],LB=[cash?"Ordered":"Paid","Received","Preparing","On the way","Delivered"];
-   bar='<div class="otrk" style="--p:'+(Math.max(0,i)/4)+'">'+STEPS.map(function(s,n){return '<div class="on'+(n<i?" done":n===i?" now":"")+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg></i><span>'+esc(T(LB[n]))+'</span></div>'}).join("")+'</div>'}
+  if(o.status!=="cancelled"){var IC=['<path d="M5 12.5l4.5 4.5L19 7.5"/>','<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 6h13L20 13v5H4v-5z"/>','<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>','<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>','<path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/>'],LB=[cash?"Ordered":"Paid","Preparing","On the way","Delivered"];IC.splice(1,1);
+   bar='<div class="otrk" style="--p:'+(Math.max(0,i)/(STEPS.length-1))+'">'+STEPS.map(function(s,n){return '<div class="on'+(n<i?" done":n===i?" now":"")+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg></i><span>'+esc(T(LB[n]))+'</span></div>'}).join("")+'</div>'}
   var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return '<span class="notr">'+esc(iname(a[0]))+"</span> × "+esc(a[1])}).join("<br>");
   return '<li class="rc"><h3>'+esc(T("Order #"))+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" OMC"+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
  function notes(list){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
