@@ -800,3 +800,32 @@ window.bjgDock = function(){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(place,300)});else setTimeout(place,300);
  window.addEventListener("load",function(){setTimeout(place,600)});
 })();
+
+/* onboarding 2026-12-06: 3 slides shown once to a new visitor on the home page; slides come from window.BJG_ONB (set in index.html, different on testnet and mainnet) */
+(function(){var K="bjg-onb";
+ function seen(){try{return!!localStorage.getItem(K)}catch(e){return true}}
+ function T(s){return window.bjg&&bjg.t?bjg.t(s):s}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+ function show(){var L=window.BJG_ONB;if(!L||!L.length||seen()||document.querySelector(".bjgonb"))return;
+  if(document.getElementById("splash")){setTimeout(show,700);return}
+  var st=document.createElement("style");st.textContent=
+   ".bjgonb{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 30%,#1d5a3a,#06170f 75%);color:#f4e1ad;opacity:0;transition:opacity .35s;touch-action:pan-y}.bjgonb.on{opacity:1}"+
+   ".bjgonb .ot{flex:1;display:flex;transition:transform .4s cubic-bezier(.3,.7,.3,1)}.bjgonb .os{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px 28px;text-align:center}"+
+   ".bjgonb .oi{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(243,210,122,.25),transparent 70%);animation:onbf 3s ease-in-out infinite}"+
+   ".bjgonb .oi img{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 3px #e0b44a,0 0 34px rgba(224,180,74,.6)}@keyframes onbf{50%{transform:translateY(-8px)}}"+
+   ".bjgonb h2{margin:6px 0 0;font:700 2rem 'Cormorant Garamond',Georgia,serif;color:#f3d27a}.bjgonb p{margin:0;max-width:340px;font-size:1.02rem;line-height:1.5;color:#e3c98a}"+
+   ".bjgonb .ob{padding:0 24px calc(26px + env(safe-area-inset-bottom));display:grid;gap:14px}.bjgonb .od{display:flex;justify-content:center;gap:7px}.bjgonb .od i{width:8px;height:8px;border-radius:4px;background:rgba(243,210,122,.35);transition:all .3s}.bjgonb .od i.on{width:24px;background:#f3d27a}"+
+   ".bjgonb .on2{display:block;width:100%;padding:15px;border:0;border-radius:16px;font:800 1.05rem 'Source Sans 3',sans-serif;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218;cursor:pointer;box-shadow:0 10px 24px rgba(224,180,74,.3)}"+
+   ".bjgonb .osk{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px;background:none;border:0;color:#e3c98a;font:600 .95rem 'Source Sans 3',sans-serif;cursor:pointer}";
+  document.head.appendChild(st);
+  var o=document.createElement("div");o.className="bjgonb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",T("Welcome"));
+  o.innerHTML='<button type="button" class="osk">'+esc(T("Skip"))+'</button><div class="ot">'+L.map(function(s){return'<div class="os"><div class="oi"><img src="'+esc(s.img)+'" alt=""></div><h2>'+esc(T(s.t))+'</h2><p>'+esc(T(s.p))+'</p></div>'}).join("")+'</div><div class="ob"><div class="od">'+L.map(function(){return"<i></i>"}).join("")+'</div><button type="button" class="on2"></button></div>';
+  document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("on")});setTimeout(function(){o.classList.add("on")},60);
+  var cur=0,tr=o.querySelector(".ot"),btn=o.querySelector(".on2"),rtl=document.documentElement.dir==="rtl";
+  function go(n){cur=Math.max(0,Math.min(L.length-1,n));tr.style.transform="translateX("+(rtl?cur*100:-cur*100)+"%)";[].forEach.call(o.querySelectorAll(".od i"),function(x,i){x.classList.toggle("on",i===cur)});btn.textContent=T(cur===L.length-1?"Let's go":"Next");o.querySelector(".osk").hidden=cur===L.length-1}
+  function done(){try{localStorage.setItem(K,"1")}catch(e){}o.classList.remove("on");setTimeout(function(){o.remove()},350);try{window.bjgSound&&bjgSound("coin")}catch(e){}}
+  btn.onclick=function(){if(cur===L.length-1)done();else go(cur+1)};o.querySelector(".osk").onclick=done;
+  var sx=null;o.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});o.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+((dx<0)!==rtl?1:-1))},{passive:true});
+  go(0)}
+ window.addEventListener("load",function(){setTimeout(show,1200)});
+})();
