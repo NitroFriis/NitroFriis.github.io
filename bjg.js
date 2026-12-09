@@ -239,3 +239,13 @@ function bookForm(box){if(box.dataset.done)return;var c=BOOK[box.getAttribute("d
 }
 ready(function(){document.querySelectorAll(".bjgbook[data-book]").forEach(bookForm)});
 })();
+
+/* 2026-12-09: hide the "join Pi with code friis" invite when the person already has a Pi account (Pi login or Pi Browser) */
+(function(){
+ function hasPi(){try{return !!localStorage.getItem("bjg-tok")||/PiBrowser/i.test(navigator.userAgent)}catch(e){return false}}
+ var st=document.createElement("style");st.textContent='html.bjghaspi #piinv,html.bjghaspi .piinv{display:none!important}.bjgbar{transition:opacity .25s,transform .25s}.bjgbar.bjgup{opacity:0;transform:translateY(-14px)}.bjgbar.bjgup,.bjgbar.bjgup>*{pointer-events:none!important}';document.head.appendChild(st);
+ function mark(){document.documentElement.classList.toggle("bjghaspi",hasPi())}mark();window.addEventListener("bjglogin",mark);
+ /* top bar: hide while scrolling down so it does not cover the page, show again on scroll up or near the top */
+ var last=window.scrollY||0;window.addEventListener("scroll",function(){var y=window.scrollY||0,b=document.querySelector(".bjgbar");if(!b)return;
+  if(y<80||y<last-6)b.classList.remove("bjgup");else if(y>last+6)b.classList.add("bjgup");if(Math.abs(y-last)>6)last=y},{passive:true});
+})();
