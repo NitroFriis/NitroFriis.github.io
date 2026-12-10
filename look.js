@@ -338,80 +338,17 @@ window.addEventListener("load", function(){ window.bjgDock(); setTimeout(window.
     };
   } catch (e) {}
 
-  /* 15: shimmer on images until they are loaded */
+  /* 15: shimmer on images until they are loaded (perf 2026-12-10: only while on screen) */
+  var skIO = window.IntersectionObserver ? new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("skv", e.isIntersecting); }); }) : null;
   function sk(img){
     if (img.complete && img.naturalWidth) return;
     if (img.closest(".phero,.hero,#splash,.bjgnav,.back")) return;
-    img.classList.add("sk");
-    function done(){ img.classList.remove("sk"); }
+    img.classList.add("sk"); if (skIO) skIO.observe(img); else img.classList.add("skv");
+    function done(){ img.classList.remove("sk", "skv"); if (skIO) skIO.unobserve(img); }
     img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
   }
   function skAll(){ document.querySelectorAll("main img").forEach(sk); }
 
-  /* 12 + 14: stories and counters on the home page */
-  function home(){
-    var hero = document.querySelector("header.hero");
-    if (!hero) return;
-    var S = [
-      { k: "trip", img: "explore/desert-trip/1.jpg", t: W.t1, d: "Explore with Friis", h: "explore.html#trips" },
-      { k: "zit", img: "hero/3.jpg", t: W.t2, d: "The Authentic Taste", h: "authentic-taste.html" },
-      { k: "deglet", img: "hero/7.jpg", t: W.t3, d: "The Authentic Taste", h: "authentic-taste.html" },
-      { k: "design", img: "hero/9.jpg", t: W.t4, d: "Ben Jemaa Design", h: "design.html" },
-      { k: "beauty", img: "hero/6.jpg", t: W.t5, d: "Glo Wline Beauty", h: "beauty.html" }
-    ];
-    var seen = {}; try { seen = JSON.parse(localStorage.getItem("bjg-stories") || "{}"); } catch (e) {}
-    var row = document.createElement("div"); row.className = "bjgstories notr";
-    S.forEach(function(s, i){
-      var b = document.createElement("button"); b.type = "button"; if (seen[s.k]) b.classList.add("seen");
-      b.innerHTML = '<span class="sr2"><span style="background-image:url(' + s.img + ')"></span></span>' + W[s.k];
-      b.onclick = function(){ openStory(i); };
-      row.appendChild(b);
-    });
-    var after = document.querySelector("header.hafter");
-    if (after) after.insertBefore(row, after.firstChild);
-    var v = document.createElement("div"); v.className = "bjgsv notr"; v.setAttribute("role", "dialog");
-    v.innerHTML = '<div class="sim"></div><div class="sbars">' + S.map(function(){ return "<i><b></b></i>"; }).join("") + '</div><div class="shd"></div><button type="button" class="sx" aria-label="Close">×</button><div class="stap l"></div><div class="stap r"></div><div class="sft"><h3></h3><a href="#"></a></div>';
-    document.body.appendChild(v);
-    var cur = 0, timer = null, start = 0, DUR = 5000, raf;
-    function bars(p){ v.querySelectorAll(".sbars b").forEach(function(b, i){ b.style.width = i < cur ? "100%" : i > cur ? "0" : (p * 100) + "%"; }); }
-    function tick(){ var p = Math.min(1, (Date.now() - start) / DUR); bars(p); if (p >= 1) next(); else raf = requestAnimationFrame(tick); }
-    function show(i){
-      cur = i; var s = S[i];
-      v.querySelector(".sim").style.backgroundImage = "url(" + s.img + ")";
-      v.querySelector(".shd").textContent = s.d; v.querySelector("h3").textContent = s.t;
-      var a = v.querySelector(".sft a"); a.textContent = W.see; a.href = s.h;
-      seen[s.k] = 1; try { localStorage.setItem("bjg-stories", JSON.stringify(seen)); } catch (e) {}
-      row.children[i].classList.add("seen");
-      cancelAnimationFrame(raf); start = Date.now(); tick();
-    }
-    function next(){ if (cur < S.length - 1) show(cur + 1); else close(); }
-    function prev(){ show(Math.max(0, cur - 1)); }
-    function close(){ cancelAnimationFrame(raf); v.classList.remove("open"); document.documentElement.style.overflow = ""; }
-    function openStory(i){ v.classList.add("open"); document.documentElement.style.overflow = "hidden"; show(i); }
-    v.querySelector(".sx").onclick = close; v.querySelector(".stap.r").onclick = next; v.querySelector(".stap.l").onclick = prev;
-    document.addEventListener("keydown", function(e){ if (!v.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
-
-    var intro = document.querySelector(".intro");
-    if (intro) {
-      var st = document.createElement("div"); st.className = "bjgstats notr";
-      st.innerHTML = '<div><b data-to="90">0</b><span>' + W.projects + '</span></div><div><b data-to="58">0</b><span>' + W.products + '</span></div><div><b data-to="10">0</b><span>' + W.divisions + '</span></div>';
-      var pi = intro.querySelector(".ipi"); intro.insertBefore(st, pi || null);
-    }
-  }
-  function counters(){
-    var els = document.querySelectorAll(".bjgstats b[data-to], .stats b");
-    if (!els.length) return;
-    function run(b){
-      var raw = b.getAttribute("data-to") || b.textContent, m = raw.match(/(\d+)(.*)/); if (!m) return;
-      var to = +m[1], suf = m[2] || "", t0 = null;
-      if (reduce) { b.textContent = to + suf; return; }
-      function step(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    }
-    if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: .4 });
-    els.forEach(function(b){ if (!b.getAttribute("data-to")) { b.setAttribute("data-to", b.textContent.trim()); b.textContent = "0"; } io.observe(b); });
-  }
   function go(){ skAll(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
