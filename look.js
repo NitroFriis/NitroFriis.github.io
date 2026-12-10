@@ -878,3 +878,25 @@ window.addEventListener("load", function(){ window.bjgDock(); setTimeout(window.
   out.addEventListener("click",function(e){if(e.target.closest("a"))put(q.value)});q.addEventListener("focus",draw);draw()}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(init,400)});else setTimeout(init,400);window.addEventListener("load",function(){setTimeout(init,300)});
 })();
+/* 2026-12-10: back logo (a.back) is alive: no blue Android tap flash, a gold press + spin, then it goes home.
+   The blue tap flash is also removed on every link and button of the app. */
+(function(){
+  var st = document.createElement("style");
+  st.textContent = "html{-webkit-tap-highlight-color:transparent}a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}" +
+    ".back:focus-visible{outline:2px solid #e0b44a;outline-offset:4px;border-radius:50%}" +
+    ".back img{border-radius:50%;transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .22s}" +
+    ".back:hover img{box-shadow:0 0 0 2px rgba(224,180,74,.8),0 0 16px rgba(224,180,74,.55)}" +
+    ".back:active img,.back.tap img{transform:scale(.86) rotate(-14deg);box-shadow:0 0 0 3px #e0b44a,0 0 24px rgba(224,180,74,.85)}" +
+    ".back.go img{animation:bjgback .32s ease-in forwards}@keyframes bjgback{to{transform:scale(.6) rotate(-200deg);opacity:.2}}" +
+    "@media (prefers-reduced-motion:reduce){.back img{transition:none}.back.go img{animation:none}}";
+  document.head.appendChild(st);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a.back"); if (!a) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    try { navigator.vibrate && navigator.vibrate(10); } catch (x) {}
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault(); a.classList.add("go");
+    setTimeout(function(){ location.href = a.href; }, 280);
+  });
+  window.addEventListener("pageshow", function(){ document.querySelectorAll("a.back.go").forEach(function(a){ a.classList.remove("go"); }); });
+})();
