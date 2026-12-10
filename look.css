@@ -310,3 +310,5 @@ img.sk{animation-play-state:paused}img.sk.skv{animation-play-state:running}
  .bjgnew{animation-name:newpulset!important;box-shadow:0 0 0 3px rgba(255,107,74,.25)!important}
 }
 @keyframes newpulset{50%{transform:scale(1.07)}}
+/* readable gold buttons 2026-12-10: the shine sweep passes under the text, not over it */
+.shine::after{z-index:-1}
