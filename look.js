@@ -153,13 +153,17 @@ window.bjgDock = function(){
   window.addEventListener("load", remap);
   var t; new MutationObserver(function(){ if (!light()) return; clearTimeout(t); t = setTimeout(remap, 250); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
-/* step 10: bottom navigation (Home, Search, Cart, Messages, Account) */
+/* step 10: bottom navigation. 2026-12-10: Home, Shops, Cart, Wallet (testnet) or Messages (mainnet), Account.
+   Messages stay in the top bar chip. WALLET = true only in the testnet copy of this file. */
 (function(){
+  var WALLET = false;
   var lang = "en"; try { lang = localStorage.getItem("bjg-lang") || (navigator.language || "en").slice(0, 2); } catch (e) {}
-  var T = { fr: ["Accueil", "Recherche", "Panier", "Messages", "Compte"], ar: ["الرئيسية", "بحث", "السلة", "الرسائل", "حسابي"] }[lang] || ["Home", "Search", "Cart", "Messages", "Account"];
+  var T = { fr: ["Accueil", "Boutiques", "Panier", WALLET ? "Wallet" : "Messages", "Compte"], ar: ["الرئيسية", "المتاجر", "السلة", WALLET ? "المحفظة" : "الرسائل", "حسابي"] }[lang] || ["Home", "Shops", "Cart", WALLET ? "Wallet" : "Messages", "Account"];
   var I = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    shop: '<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+    wal: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/>',
     cart: '<path d="M3 4h2l2.4 11h10.2L20 7H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
     msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     acc: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
@@ -168,17 +172,23 @@ window.bjgDock = function(){
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (page === "") page = "index.html";
   if (page.indexOf(".") < 0) page += ".html"; // the testnet serves pages without .html
-  var acc = page === "account.html", cartp = page === "nefzawapay.html";
+  var acc = page === "account.html", nfp = page === "nefzawapay.html";
+  var cartp = nfp && (!WALLET || location.hash === "#group");
+  var walp = WALLET && ((nfp && location.hash !== "#group") || page === "session.html");
+  var shopp = /^(design|authentic-taste|explore|beauty|rania|mig|bricogb|aes|nfacademy|vvsion-studio)\.html$/.test(page);
   var nav = document.createElement("nav");
   nav.className = "bjgnav"; nav.setAttribute("aria-label", "Main");
   nav.innerHTML =
     '<a href="index.html" class="' + (page === "index.html" || page === "" ? "on" : "") + '">' + ic("home") + '<span>' + T[0] + '</span></a>' +
-    '<a href="index.html#searcht" data-k="search">' + ic("search") + '<span>' + T[1] + '</span></a>' +
+    '<a href="index.html#divisions" data-k="shops" class="' + (shopp ? "on" : "") + '">' + ic("shop") + '<span>' + T[1] + '</span></a>' +
     '<a href="nefzawapay.html#group" class="mid' + (cartp ? " on" : "") + '"><span class="ring">' + ic("cart") + '</span><span>' + T[2] + '</span><b id="bjgncart"></b></a>' +
-    '<a href="contact.html" class="' + (page === "contact.html" ? "on" : "") + '">' + ic("msg") + '<span>' + T[3] + '</span><b id="bjgnmsg"></b></a>' +
+    (WALLET
+      ? '<a href="nefzawapay.html" data-k="wallet" class="' + (walp ? "on" : "") + '">' + ic("wal") + '<span>' + T[3] + '</span></a>'
+      : '<a href="contact.html" class="' + (page === "contact.html" ? "on" : "") + '">' + ic("msg") + '<span>' + T[3] + '</span><b id="bjgnmsg"></b></a>') +
     '<a href="account.html" class="' + (acc ? "on" : "") + '">' + ic("acc") + '<span>' + T[4] + '</span></a>';
+  function goShops(){ var t = document.getElementById("search") || document.getElementById("divisions"); if (!t) return false; t.scrollIntoView({ behavior: "smooth", block: "start" }); return true; }
+  nav.querySelector('[data-k="shops"]').addEventListener("click", function(e){ if (page === "index.html" && goShops()) e.preventDefault(); });
   function focusSearch(){ var q = document.getElementById("bjgq"); if (q) { q.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function(){ q.focus(); }, 400); return true; } return false; }
-  nav.querySelector('[data-k="search"]').addEventListener("click", function(e){ if (page === "index.html" && focusSearch()) e.preventDefault(); });
   function cartCount(){
     var n = 0;
     ["tat-cart", "gwb-cart", "design-cart", "bgb-cart"].forEach(function(k){
@@ -211,7 +221,7 @@ window.bjgDock = function(){
   });
   window.addEventListener("hashchange", function(){
     if (page !== "nefzawapay.html") return;
-    var k = 2, links = nav.querySelectorAll("a");
+    var k = !WALLET || location.hash === "#group" ? 2 : 3, links = nav.querySelectorAll("a");
     links.forEach(function(x, i){ x.classList.toggle("on", i === k); }); place(links[k]);
   });
   function start(){
