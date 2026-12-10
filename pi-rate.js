@@ -1,6 +1,7 @@
 /* Live Pi price pill: 1 Pi = OMC (1 OMC = 1 USD inside the app) = € = TND, refreshed every 30 seconds. Same on every page.
    Other scripts can read window.piRate {usd, eur, tnd} or listen to the "pirate" event. */
 (function () {
+  var MAIN = true; /* true on the mainnet copy: no OMC, only Pi with euro and dinar */
   var css = '.pirate{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:6px;white-space:nowrap;max-width:calc(100vw - 16px);background:rgba(18,48,31,.93);border:1px solid #e0b44a;border-radius:999px;padding:6px 12px;font:600 .86rem "Source Sans 3",system-ui,sans-serif;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.35);box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 12px rgba(224,180,74,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
     + '.pirate[hidden],.pirate [hidden]{display:none}.pirate b{color:#e0b44a;font-weight:700;text-shadow:0 0 8px rgba(224,180,74,.6)}.pirate .sep{color:#e0b44a;opacity:.6}'
     + '.pirate .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 8px #2ecc71;animation:pidot 2s infinite}.pirate.old .dot{background:#e0b44a;box-shadow:0 0 8px #e0b44a}'
@@ -54,11 +55,12 @@
   function drawCard() {
     if (!card || card.hidden || !tk) return;
     var p = pct(), u = tk.last, hi = tk.high, lo = tk.low;
+    var M = function (x) { return MAIN ? (fx.EUR ? '€' + (x * fx.EUR).toFixed(4) : '–') : x.toFixed(4) + ' OMC'; };
     card.innerHTML = '<h3>π ' + W[0] + '<button type="button" class="x" aria-label="' + W[5] + '">×</button></h3>'
-      + '<p class="big">' + u.toFixed(4) + ' OMC' + (p != null ? '<small class="' + (p >= 0 ? 'up' : 'down') + '">' + chgText(p) + '</small>' : '') + '</p>'
+      + '<p class="big">' + M(u) + (p != null ? '<small class="' + (p >= 0 ? 'up' : 'down') + '">' + chgText(p) + '</small>' : '') + '</p>'
       + spark()
-      + (hi > 0 ? '<div class="row"><span>' + W[1] + ' <b>' + hi.toFixed(4) + ' OMC</b></span><span>' + W[2] + ' <b>' + lo.toFixed(4) + ' OMC</b></span></div>' : '')
-      + '<div class="fx3"><span><small>OMC</small>' + u.toFixed(4) + '</span><span><small>EUR</small>' + (fx.EUR ? '€' + (u * fx.EUR).toFixed(4) : '–') + '</span><span><small>TND</small>' + (fx.TND ? (u * fx.TND).toFixed(3) + ' D' : '–') + '</span></div>'
+      + (hi > 0 ? '<div class="row"><span>' + W[1] + ' <b>' + M(hi) + '</b></span><span>' + W[2] + ' <b>' + M(lo) + '</b></span></div>' : '')
+      + '<div class="fx3">' + (MAIN ? '' : '<span><small>OMC</small>' + u.toFixed(4) + '</span>') + '<span><small>EUR</small>' + (fx.EUR ? '€' + (u * fx.EUR).toFixed(4) : '–') + '</span><span><small>TND</small>' + (fx.TND ? (u * fx.TND).toFixed(3) + ' D' : '–') + '</span></div>'
       + '<p class="upd">' + W[3] + ' ' + Math.max(0, Math.round((Date.now() - tkAt) / 1000)) + ' ' + W[4] + '</p>';
     card.querySelector('.x').onclick = closeCard;
     var r = el.getBoundingClientRect(); if (r.top < innerHeight / 2) { card.style.top = (r.bottom + 10) + 'px'; card.style.bottom = 'auto'; } else { card.style.bottom = (innerHeight - r.top + 10) + 'px'; card.style.top = 'auto'; }
@@ -107,6 +109,7 @@
       var dir = last == null || usd === last ? '' : (usd > last ? 'up' : 'down');
       last = usd;
       usdEl.textContent = usd.toFixed(4) + ' OMC'; flash(usdEl, dir);
+      if (MAIN) { usdEl.hidden = true; if (usdEl.previousElementSibling) usdEl.previousElementSibling.hidden = true; }
       if (fx.EUR) { eurEl.textContent = '€' + (usd * fx.EUR).toFixed(4); eurB.hidden = false; flash(eurEl, dir); } else eurB.hidden = true;
       if (fx.TND) { tndEl.textContent = (usd * fx.TND).toFixed(3) + ' D'; tndB.hidden = false; flash(tndEl, dir); } else tndB.hidden = true;
       var p = pct(), ch = q('pi-chg');

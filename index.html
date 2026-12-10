@@ -158,12 +158,17 @@ html.bjgin .msin{display:none}
 #divisions h3.fam::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(224,180,74,.5),transparent)}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=22">
+<link rel="stylesheet" href="look.css?v=23">
 <script>try{if(localStorage.getItem("bjg-tok"))document.documentElement.classList.add("bjgin")}catch(e){}addEventListener("bjglogin",function(){try{document.documentElement.classList.toggle("bjgin",!!localStorage.getItem("bjg-tok"))}catch(e){}});</script>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img src="bjg-logo-glow.jpg" alt=""><p>BEN JEMAA GROUPE</p><i></i></div>
-<script>(function(){var s=document.getElementById("splash");function rm(){if(s&&s.parentNode)s.parentNode.removeChild(s)}try{if(sessionStorage.getItem("bjg-splash")){rm();return}sessionStorage.setItem("bjg-splash","1")}catch(e){}s.onclick=rm;setTimeout(rm,2600)})();</script>
+<div id="splash" aria-hidden="true"><div class="sp-rays"></div><div class="sp-dust"></div><div class="sp-logo"><span class="sp-orb"></span><span class="sp-orb o2"></span><img src="bjg-logo-glow.jpg" alt=""></div><p class="sp-name">BEN JEMAA GROUPE</p><em class="sp-tag"></em><i></i></div>
+<script>/* splash 2026-12-10: letters one by one, orbit rings, rising gold dust, tagline in the user's language, iris reveal */(function(){var s=document.getElementById("splash");if(!s)return;var gone=0;function rm(){if(s&&s.parentNode)s.parentNode.removeChild(s)}function out(){if(gone)return;gone=1;s.classList.add("out");setTimeout(rm,650)}try{if(sessionStorage.getItem("bjg-splash")){rm();return}sessionStorage.setItem("bjg-splash","1")}catch(e){}
+var p=s.querySelector(".sp-name"),t=p.textContent,h="",k=0;for(var i=0;i<t.length;i++){h+=t[i]===" "?'<span class="sp">&nbsp;</span>':'<span style="--d:'+(0.35+k*0.045).toFixed(3)+'s">'+t[i]+'</span>';k++}p.innerHTML=h;
+var L="";try{L=localStorage.getItem("bjg-lang")||""}catch(e){}if(!L)L=(navigator.language||"en").slice(0,2);var tg={en:"We building together",fr:"Nous bâtissons ensemble",ar:"نبني معًا"};s.querySelector(".sp-tag").textContent=tg[L]||tg.en;if(L==="ar")s.querySelector(".sp-tag").dir="rtl";
+var d=s.querySelector(".sp-dust"),b="";for(var j=0;j<22;j++){b+='<b style="--x:'+(Math.random()*100).toFixed(1)+'%;--d:'+(Math.random()*1.6).toFixed(2)+'s;--t:'+(2.2+Math.random()*2.2).toFixed(2)+'s;--w:'+((Math.random()-.5)*60).toFixed(0)+'px;--s:'+(2+Math.random()*3).toFixed(1)+'px"></b>'}d.innerHTML=b;
+s.onclick=out;setTimeout(out,2300)})();</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <header class="hero">
@@ -227,10 +232,11 @@ function show(i){els[k].classList.remove("on");dots.children[k].classList.remove
 dots.children[0].classList.add("on");load(1);
 setInterval(function(){if(!document.hidden)show((k+1)%S.length);},5500);
 })();
-</script><script>window.BJG_ONB=[{img:"bjg-logo-glow.jpg",t:"Welcome to BEN JEMAA GROUPE",p:"One Pi app for all our shops and services in Nefzaoua."},{img:"pi-mark.svg",t:"Pay with Pi",p:"Prices are in Omar Coin (OMC). You pay in Pi at the live price."},{img:"omar-coin.png",t:"Win every day",p:"Spin the daily wheel, write reviews and collect points."}];</script>
-<script src="look.js?v=27" defer></script>
-<script src="bjg.js?v=34" defer></script>
-<script src="pi-rate.js?v=7" defer></script>
+</script><script>window.BJG_ONB=[{img:"bjg-logo-glow.jpg",t:"Welcome to BEN JEMAA GROUPE",p:"One Pi app for all our shops and services in Nefzaoua."},{img:"pi-mark.svg",t:"Pay with Pi",p:"Prices are shown in Pi at the live Pi price."},{img:"omar-coin.png",t:"Win every day",p:"Spin the daily wheel, write reviews and collect points."}];</script>
+<script src="look.js?v=28" defer></script>
+<script src="bjg.js?v=35" defer></script>
+<script src="pi-rate.js?v=8" defer></script>
+<script src="pi-price.js?v=1" defer></script>
 <script src="names.js?v=1" defer></script>
 <script src="live.js?v=3" defer></script>
 <script src="promo.js?v=2" defer></script>

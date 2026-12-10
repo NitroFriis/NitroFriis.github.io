@@ -111,7 +111,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .piinv{padding:10px 12px;border-radius:12px;border:1px dashed rgba(224,180,74,.55);background:rgba(224,180,74,.08)}.piinv b,.piinv a{color:var(--gold);font-weight:800}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=22">
+<link rel="stylesheet" href="look.css?v=23">
 </head>
 <body>
 <main>
@@ -150,7 +150,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <button type="button" class="atile" data-d="d-share"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span><span>Share</span></button>
 <button type="button" class="atile" data-d="d-rules"><span class="aic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l3.5 3.5v13.5H7z"/><path d="M15 3.5V7h3.5M10 11h6M10 14.5h6M10 18h4"/></svg></span><span>Rules</span></button>
 </div>
-<details class="ahow"><summary>How to earn points</summary><p class="note">You get 1 point for each OMC you pay, 1 point when you open the app each day and 2 points for a review. 1000 points = 1 OMC off your next order.</p></details>
+<details class="ahow"><summary>How to earn points</summary><p class="note">You get 1 point for every 1 OMC you pay, 1 point when you open the app each day and 2 points for a review. 1000 points = 1 OMC off your next order.</p></details>
 <dialog id="d-orders" class="dlg" aria-labelledby="d-orders-t"><button type="button" class="dlgx" aria-label="Close">×</button><div class="dlgb"><h2 id="d-orders-t">My orders</h2><ul id="a-orders" class="slist"></ul></div></dialog>
 <dialog id="d-notes" class="dlg" aria-labelledby="d-notes-t"><button type="button" class="dlgx" aria-label="Close">×</button><div class="dlgb"><h2 id="d-notes-t">Notifications</h2><ul id="a-notes" class="slist"></ul></div></dialog>
 <dialog id="d-wheel" class="dlg" aria-labelledby="d-wheel-t"><button type="button" class="dlgx" aria-label="Close">×</button><div class="dlgb"><h2 id="d-wheel-t">Daily wheel</h2>
@@ -171,7 +171,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div></dialog>
 <dialog id="d-rules" class="dlg" aria-labelledby="d-rules-t"><button type="button" class="dlgx" aria-label="Close">×</button><div class="dlgb"><h2 id="d-rules-t">Rules</h2>
 <h3 class="rh">Points</h3><ul class="rl">
-<li>1 point for each OMC you pay on an order.</li>
+<li>1 point for every 1 OMC you pay on an order.</li>
 <li>1 point when you open the app, once a day.</li>
 <li>2 points for a review of a product you did not review before, up to 3 a day.</li>
 <li>50 points for you and your friend when the friend makes a first order with your link.</li>
@@ -201,9 +201,10 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div id="bjgset" class="bjgset"><div class="setrow"><span>Language</span><div id="set-lang"></div></div><div class="setrow"><span>Theme and sound</span><div id="set-ts"></div></div></div>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
-<script src="look.js?v=27" defer></script>
-<script src="bjg.js?v=34" defer></script>
-<script src="pi-rate.js?v=7" defer></script>
+<script src="look.js?v=28" defer></script>
+<script src="bjg.js?v=35" defer></script>
+<script src="pi-rate.js?v=8" defer></script>
+<script src="pi-price.js?v=1" defer></script>
 <script src="names.js?v=1" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -219,7 +220,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(o.status!=="cancelled"){var IC=['<path d="M5 12.5l4.5 4.5L19 7.5"/>','<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 6h13L20 13v5H4v-5z"/>','<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>','<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>','<path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/>'],LB=[cash?"Ordered":"Paid","Preparing","On the way","Delivered"];IC.splice(1,1);
    bar='<div class="otrk" style="--p:'+(Math.max(0,i)/(STEPS.length-1))+'">'+STEPS.map(function(s,n){return '<div class="on'+(n<i?" done":n===i?" now":"")+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg></i><span>'+esc(T(LB[n]))+'</span></div>'}).join("")+'</div>'}
   var it=String(o.items||"").split(",").filter(Boolean).map(function(x){var a=x.split(":");return '<span class="notr">'+esc(iname(a[0]))+"</span> × "+esc(a[1])}).join("<br>");
-  return '<li class="rc"><h3>'+esc(T("Order #"))+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(Number(o.usd||0)-Number(o.off||0)).toFixed(2)+" OMC"+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
+  return '<li class="rc"><h3>'+esc(T("Order #"))+esc(String(o.id).slice(-6))+' <span>'+esc(T(st))+'</span></h3><p>'+it+'</p><p class="mut">'+esc(String(o.created).slice(0,10))+" · "+(o.amountPi?Number(o.amountPi).toFixed(2)+" Pi":"–")+" · "+(cash?esc(T("Pay on delivery")):esc(o.amountPi)+" Pi")+(o.msg?"<br>"+esc(o.msg):"")+'</p>'+bar+(o.status!=="approved"?'<p><a class="linkbtn" href="invoice.html#id='+encodeURIComponent(o.id)+'">'+esc(T("Invoice"))+'</a></p>':'')+'</li>'}
  function notes(list){var seen="";try{seen=localStorage.getItem("bjg-seen")||""}catch(e){}
   var h=(list||[]).length?list.map(function(n){return '<li class="rc"><p>'+(n.t>seen?'<span class="new">● </span>':"")+esc(n.text)+'</p><p class="mut">'+esc(String(n.t).slice(0,16).replace("T"," "))+'</p></li>'}).join(""):'<li class="emp"><span class="ei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>'+esc(T("No notifications yet."))+'</b><span>'+esc(T("We will tell you here when something happens."))+'</span></li>';
   if(list&&list[0])try{localStorage.setItem("bjg-seen",list[0].t)}catch(e){}
