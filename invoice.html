@@ -79,7 +79,7 @@ function draw(o,prices){
  $("num").textContent=String(o.paymentId).slice(-8).toUpperCase();$("date").textContent=String(o.created||"").slice(0,10);
  $("status").textContent=o.status==="approved"?"waiting for payment":o.status;
  $("cname").textContent=o.name||"";$("cphone").textContent=o.phone||"";$("caddr").textContent=o.address||"";
- var om=o.pay==="omc";$("pay").className="payl";$("pay").textContent=cash?(o.counted||o.status==="delivered"||o.status==="paid"?"Cash on delivery · paid":"Cash on delivery"):om?"Omar Coin (OMC)":"Pi (nefzawAPay)";if(!cash)$("pay").insertAdjacentHTML("afterbegin",'<img src="'+(om?"omar-coin.png":"pi-icon.png")+'" alt="">');
+ var om=o.pay==="omc";$("pay").className="payl";$("pay").textContent=cash?(o.counted||o.status==="delivered"||o.status==="paid"?"Cash on delivery · paid":"Cash on delivery"):om?"Omar Coin (OMC)":"Pi (nefzawAPay)";if(!cash)$("pay").insertAdjacentHTML("afterbegin",'<img src="'+(om?"omar-coin.png":"pi-mark.svg")+'" alt="">');
  $("tx").textContent=o.txid?T("Transaction")+" "+o.txid:"";if(o.txid)$("tx").insertAdjacentHTML("beforeend",'<br><a class="chain" target="_blank" rel="noopener" href="https://blockexplorer.minepi.com/mainnet/transactions/'+encodeURIComponent(o.txid)+'">'+esc(T("Check on the Pi blockchain"))+' ↗</a>');
  var paid=["paid","received","preparing","on the way","delivered"].indexOf(o.status)>=0||(cash&&o.counted);$("stamp").hidden=!paid;$("stamp").innerHTML=esc(T("Paid"))+'<small>'+esc(String(o.paid||o.created||"").slice(0,10))+'</small>';
  $("msg").hidden=true;$("inv").hidden=false;document.title="Invoice "+$("num").textContent+" · BEN JEMAA GROUPE"}
