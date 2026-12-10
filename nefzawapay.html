@@ -295,7 +295,7 @@ function cell(l,v,c){return "<span"+(c?' class="'+c+'"':"")+"><small>"+l+"</smal
 function gRender(){var h="",any=false,gwb=false;
 DIVS.forEach(function(d){var l=divItems(d);if(!l.length)return;any=true;if(!d.priced)gwb=true;
 h+='<div class="gdiv"><div class="gdh"><b>'+esc(d.name)+'</b><a class="linkbtn" href="'+d.href+'">Edit</a></div><ul class="gitems">';
-l.forEach(function(i){var pr="";if(d.priced&&USD&&USD[i.k]!=null){var u=USD[i.k]*i.q;pr=money(u)+(PI&&PI[i.k]!=null?" · "+(Math.round(PI[i.k]*i.q*100)/100)+" Pi":"")}else if(!d.priced)pr="Price on WhatsApp";
+l.forEach(function(i){var pr="";if(d.priced&&USD&&USD[i.k]!=null){var u=USD[i.k]*i.q;pr=money(u)+(PI&&PI[i.k]!=null?" · "+(Math.round(PI[i.k]*i.q*100)/100)+" Pi":"")}else if(!d.priced)pr="Price on request";
 h+='<li><div><span class="gin">'+esc(i.n)+'</span><span class="giq">'+esc(i.u)+(d.priced&&USD&&USD[i.k]!=null?" · "+USD[i.k]+" OMC"+(i.k==="design-m2"?" per m²":i.k==="bgb-match"?"":" each"):"")+'</span>'+(pr?'<span class="gip">'+esc(pr)+'</span>':'')+'</div><button type="button" class="grm" data-div="'+d.id+'" data-k="'+esc(i.rk||i.k)+'" aria-label="Remove '+esc(i.n)+'">×</button></li>'});
 h+='</ul></div>'});
 $("g-list").innerHTML=h;$("g-empty").hidden=any;$("g-form").hidden=!any;
@@ -357,7 +357,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=28" defer></script>
-<script src="bjg.js?v=35" defer></script>
+<script src="bjg.js?v=36" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 <script src="promo.js?v=2" defer></script>

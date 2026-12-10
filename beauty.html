@@ -207,10 +207,9 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </section>
 <section id="order">
 <h2>Order</h2>
-<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, contact us on Instagram. We deliver across Tunisia.</p>
+<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, write to us in Messages. We deliver across Tunisia.</p>
 <button type="button" class="btn opencart" id="opencart">Open my cart</button>
-<a class="btn" href="https://ig.me/m/glo_wlinebeauty" target="_blank" rel="noopener">Contact us on Instagram</a>
-<a class="iglink" href="https://www.instagram.com/glo_wlinebeauty/" target="_blank" rel="noopener">@glo_wlinebeauty</a>
+<a class="btn" href="contact.html?d=gwb">Contact us in Messages</a>
 </section>
 <p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
@@ -235,14 +234,14 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <div id="carttot" class="ctot" aria-live="polite"></div>
 <p id="cartempty" class="soon">Your cart is empty. Tap a product to add it.</p>
 <a id="cartpi" class="addbtn nfplink" href="nefzawapay.html#group">Checkout in nefzawAPay</a>
-<button type="button" id="cartorder" class="addbtn">Contact us on Instagram</button>
+<button type="button" id="cartorder" class="addbtn">Ask us in Messages</button>
 <p id="cartmsg" class="dmsg" role="status"></p>
 <textarea id="carttext" readonly hidden aria-label="Your order message"></textarea>
 <button type="button" id="cartclear" class="linkbtn">Clear cart</button>
 </div>
 </dialog>
 <script>(function(){
-var KEY="gwb-cart",IG="https://ig.me/m/glo_wlinebeauty",info={},cart={},cur=null;
+var KEY="gwb-cart",info={},cart={},cur=null;
 var PRICE={"givenchy-irresistible-set":152,"givenchy-l-interdit-set":155,"narciso-rodriguez-all-of-me-set":90,"narciso-rodriguez-for-her-set":117,"ysl-libre-eau-de-parfum":105,"elie-saab-le-parfum-set":100,"ysl-black-opium-over-red":184,"lancome-idole-nectar":171,"chanel-chance-eau-splendide":164,"lancome-la-nuit-tresor":172,"carolina-herrera-good-girl-legere":155,"nyx-buttermelt-highlighter":22,"huda-beauty-fauxfilter-concealer":41,"huda-beauty-fauxfilter-color-corrector-peach":41,"ysl-lash-clash-libre-set":54,"lancome-lash-idole-set":48,"nyx-fat-oil-lip-drip-kit":39,"lancome-flutter-extension-mascara":44,"kiko-milano-3d-hydra-lipgloss-trio":43,"ysl-make-me-blush":56,"giorgio-armani-luminous-silk-cheek-tint":58,"ysl-loveshine-plumping-lip-oil-gloss":50,"victoria-s-secret-flavor-faves-lip-gloss-set":40,"dior-forever-skin-perfect-foundation-stick":67,"charlotte-tilbury-airbrush-flawless-setting-spray":49,"too-faced-born-this-way-super-coverage-concealer":45,"nuxe-rose-a-l-infini-set":40,"dr-althea-345-relief-cream":37,"anua-niacinamide-10-txa-4-serum":36,"arencia-vitamin-c-booster-shot":21,"skin1004-centella-hyalu-cica-sun-serum":40,"abib-pdrn-retinal-eye-patch":34,"mary-may-tranexamic-acid-glutathione-eye-cream":26,"sol-de-janeiro-brazilian-crush-jet-set":44,"sol-de-janeiro-bom-dia-bright-jet-set":44,"sol-de-janeiro-delicia-drench-jet-set":44,"rituals-the-ritual-of-yozakura-set":26,"rituals-the-ritual-of-karma-gift-set":70,"rituals-the-ritual-of-sakura-set":32,"rituals-the-ritual-of-ayurveda-me-time-set":34,"aplb-glutathione-niacinamide-body-lotion":25,"rituals-foam-sensation-bestsellers-trio":46,"rituals-foam-sensation-sakura-trio":46,"rituals-foam-sensation-karma-trio":46,"rituals-foam-sensation-jing-trio":46,"mixa-creams":48,"kerastase-magic-night-duo":120,"kerastase-elixir-ultime-night-serum-duo":125,"revlon-one-step-style-booster":60,"kerastase-nutritive-8h-magic-night-serum":74,"fino-premium-touch-hair-mask":25,"pure-silk-sleep-bonnet":40,"kerastase-gloss-absolu-anti-frizz-glaze-milk":65,"kerastase-resistance-ciment-thermique":55,"kerastase-specifique-bain-divalent":43,"the-ordinary-multi-peptide-serum-for-hair-density":39,"k18-peptide-prep-detox-shampoo":55,"nizoral-shampoo":29},PI=null,API="https://benjemaa-pay-main.kratosfiras.workers.dev";
 function rate(){return window.piRate||{}}
 function piOf(id,q){q=q||1;if(PI&&PI["gwb-"+id]!=null)return Math.round(PI["gwb-"+id]*q*100)/100;var r=rate();return r.usd?Math.round(PRICE[id]*q/r.usd*100)/100:null}
@@ -294,18 +293,16 @@ $("cartorder").onclick=function(){
  var t="Hello Glo Wline Beauty, I have a question about these products:\n";
  Object.keys(cart).forEach(function(k){t+="- "+(cart[k]>1?cart[k]+" x ":"")+info[k].n+"\n"});
  var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+="Total: "+(Math.round(tu*100)/100)+" OMC\n";
- var ta=$("carttext"),ok=false;ta.value=t;ta.hidden=false;ta.select();
- try{ok=document.execCommand("copy")}catch(e){}
- if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}
- window.open(IG,"_blank","noopener");
- $("cartmsg").textContent="Your list is copied. Paste it in our Instagram chat. To order and pay, use nefzawAPay.";
+ askMsg(t,"gwb",$("cartmsg"),$("cartorder"));
 };
+function askMsg(t,d,el,btn){var B=window.bjg,tr=function(s){return B&&B.t?B.t(s):s};if(!B||!B.api){el.textContent=tr("Please try again in a moment.");return}btn.disabled=true;el.textContent=tr("Sending…");(B.token()?Promise.resolve():B.guest()).then(function(){return B.api("/msg",{method:"POST",body:{text:String(t).slice(0,400),d:d}})}).then(function(){el.innerHTML="";el.append(tr("Your list was sent in Messages. We answer you there.")+" ");var a=document.createElement("a");a.href="contact.html?d="+d;a.textContent=tr("Open Messages");el.append(a)}).catch(function(e){el.textContent=tr("Not sent. Please try again.")+(e&&e.error?" ("+tr(e.error)+")":"")}).then(function(){btn.disabled=false})}
+
 document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
 [pv,cd].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 render();
 })();</script>
 <script src="look.js?v=28" defer></script>
-<script src="bjg.js?v=35" defer></script>
+<script src="bjg.js?v=36" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

@@ -208,7 +208,6 @@ var API="https://benjemaa-pay-main.kratosfiras.workers.dev",WA="21628334316";
 function $(id){return document.getElementById(id)}
 function v(id){return $(id).value.trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function day(d){try{return new Date(d).toLocaleDateString()}catch(e){return ""}}
 function feeBtn(key,label,txt){return '<button type="button" class="feebtn" data-key="'+esc(key)+'" data-label="'+esc(label)+'">'+txt+'</button><p class="feemsg" role="status"></p>'}
 function wCard(w,ref){var s=(w.services||[]).filter(function(x){return x!=="Other"});if(w.other)s.push(w.other);
@@ -224,7 +223,7 @@ if(d.other&&d.other.length)h+='<h3 class="rh">'+(area?what+' in other areas':wha
 if(!h)h='<p class="empty">No '+what.toLowerCase()+' yet. We keep your details and contact you when there is a match.</p>';
 $(box).innerHTML=h}
 function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
-function fallback(msgId,text){$(msgId).innerHTML='The portal is not reachable right now. <a href="'+wa(text)+'" target="_blank" rel="noopener">Send it on WhatsApp instead</a>.'}
+function fallback(msgId,text){var B=window.bjg;$(msgId).textContent=B&&B.t?B.t("The portal is not reachable right now. Please try again in a moment."):"The portal is not reachable right now. Please try again in a moment."}
 $("cform").addEventListener("submit",function(e){e.preventDefault();
 var b={service:v("c-svc"),area:v("c-area"),job:v("c-job"),name:v("c-name"),phone:v("c-phone")},m=$("cmsg"),btn=this.querySelector("button");
 m.textContent="Searching…";btn.disabled=true;
@@ -255,7 +254,7 @@ document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-cl
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=28" defer></script>
-<script src="bjg.js?v=35" defer></script>
+<script src="bjg.js?v=36" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

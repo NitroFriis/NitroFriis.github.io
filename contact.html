@@ -64,10 +64,8 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 <p class="mute">Choose who you want to talk to and write your message. Each division answers about its own products and activity, here in the app, and you get a notification.</p>
 
 <div class="gate" id="gate" hidden>
-<p style="margin:0">To send a message, sign in with Pi, or write your name to continue as a guest.</p>
+<p style="margin:0">To send a message, sign in with Pi.</p>
 <div class="row" style="justify-content:flex-start"><button class="btn" id="gpi" type="button">Sign in with Pi</button></div>
-<label for="gname" class="mute" style="font-size:.9rem">Your name</label>
-<div class="row gname" style="justify-content:flex-start;width:100%"><input id="gname" maxlength="40" autocomplete="name"><button class="btn ghost" id="ggu" type="button">Continue as guest</button></div>
 </div>
 
 <div id="box" hidden>
@@ -82,14 +80,10 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 </div>
 <p id="cmsg" role="status"></p>
 
-<div class="alt">
-<p class="mute" style="margin:0 0 8px">You can also write to us on WhatsApp.</p>
-<a class="btn ghost" href="https://wa.me/21628334316" target="_blank" rel="noopener">WhatsApp</a>
-</div>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=28" defer></script>
-<script src="bjg.js?v=35" defer></script>
+<script src="bjg.js?v=36" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 <script>
@@ -110,13 +104,12 @@ document.addEventListener("DOMContentLoaded",function(){
  function draw(list){var k=cur+JSON.stringify(list);if(k===last)return;last=k;var c=$("chat");
   c.innerHTML=list.length?list.map(function(m){return '<div class="bub '+(m.f==="a"?"a":"c")+'">'+(m.f==="a"?"<b class=\"notr\">"+esc(DN[cur])+"</b>":"")+esc(m.x)+'<small>'+when(m.t)+'</small></div>'}).join(""):'<p class="empty">'+esc(T("No messages yet. Say hello!"))+' · <span class="notr">'+esc(DN[cur])+'</span></p>';
   c.scrollTop=c.scrollHeight}
- function load(){var d=cur;return B.api("/msgs?d="+d).then(function(j){if(d!==cur)return;UNR={};(j.threads||[]).forEach(function(t){if(t.cu)UNR[t.d]=t.cu});chips();draw(j.msgs||[]);if(B.drawBar)B.drawBar()}).catch(function(e){if(e&&e.error==="login")show();else if(e&&e.error==="blocked")msg("Your account is blocked. Write to us on WhatsApp.")})}
+ function load(){var d=cur;return B.api("/msgs?d="+d).then(function(j){if(d!==cur)return;UNR={};(j.threads||[]).forEach(function(t){if(t.cu)UNR[t.d]=t.cu});chips();draw(j.msgs||[]);if(B.drawBar)B.drawBar()}).catch(function(e){if(e&&e.error==="login")show();else if(e&&e.error==="blocked")msg("Your account is blocked.")})}
  chips();
- function show(){var on=B&&B.signed();$("gate").hidden=on;$("box").hidden=!on;$("gpi").hidden=!inPi;
+ function show(){var on=B&&B.signed();$("gate").hidden=on;$("box").hidden=!on;$("gpi").hidden=!inPi;if(!on&&!inPi)msg("Open this app in Pi Browser to sign in with Pi.");
   clearInterval(timer);if(on){load();timer=setInterval(function(){if(!document.hidden)load()},20000)}}
  if(!B){msg("Could not load. Please refresh the page.");return}
  $("gpi").addEventListener("click",function(){msg("Signing in…");B.login().then(function(){msg("");show()}).catch(function(){msg("Sign in did not work. Try again.")})});
- $("ggu").addEventListener("click",function(){var n=$("gname").value.trim();if(n.length<2){msg("Please write your name first.");$("gname").focus();return}msg("");B.guest(n).then(show).catch(function(e){msg(e&&e.error==="name"?"Please write your name first.":"Could not send. Try again.")})});
  $("txt").addEventListener("input",function(){$("cnt").textContent=$("txt").value.length+" / 400"});
  $("form").addEventListener("submit",function(e){e.preventDefault();var x=$("txt").value.trim();if(!x){$("txt").focus();return}
   $("sendb").disabled=true;msg("Sending…");

@@ -101,7 +101,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div></section>
 <section id="order">
 <h2>Order</h2>
-<p>Choose a size, tap <b>Add to cart</b>, then open your cart to order and pay in <a href="nefzawapay.html#group">nefzawAPay</a>. For any question, contact us on WhatsApp.</p>
+<p>Choose a size, tap <b>Add to cart</b>, then open your cart to order and pay in <a href="nefzawapay.html#group">nefzawAPay</a>. For any question, write to us in Messages.</p>
 <button type="button" class="opencart">Open my cart</button>
 </section>
 <button type="button" class="cartfab" id="cartfab" aria-haspopup="dialog">🛍 Cart <b id="cartn">0</b></button>
@@ -115,7 +115,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p id="ptot" aria-live="polite"></p>
 <form id="f">
 <a id="paylink" class="nfplink" href="nefzawapay.html#group">Order and pay in nefzawAPay</a>
-<button type="submit" id="wa" class="wabtn">Contact us on WhatsApp</button>
+<button type="submit" id="wa" class="wabtn">Ask us in Messages</button>
 <p id="pmsg" class="dmsg" role="status"></p>
 </form>
 <button type="button" id="cartclear" class="linkbtn">Clear cart</button>
@@ -182,10 +182,10 @@ $("f").addEventListener("submit",function(e){
   e.preventDefault();if(!count())return;
   var u=usdTotal(),lines=keys().map(function(k){return "- "+NAMES[k]+" × "+cart[k]});
   var t="Hello The Authentic Taste (BEN JEMAA GROUPE), I have a question about these products:\n"+lines.join("\n")+"\nTotal: "+(Math.round(u*100)/100)+" OMC";
-  var url="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-  var w=window.open(url,"_blank");if(!w)location.href=url;
-  $("pmsg").textContent="WhatsApp is open with your list. To order and pay, use nefzawAPay.";
+  askMsg(t,"tat",$("pmsg"),$("wa"));
 });
+function askMsg(t,d,el,btn){var B=window.bjg,tr=function(s){return B&&B.t?B.t(s):s};if(!B||!B.api){el.textContent=tr("Please try again in a moment.");return}btn.disabled=true;el.textContent=tr("Sending…");(B.token()?Promise.resolve():B.guest()).then(function(){return B.api("/msg",{method:"POST",body:{text:String(t).slice(0,400),d:d}})}).then(function(){el.innerHTML="";el.append(tr("Your list was sent in Messages. We answer you there.")+" ");var a=document.createElement("a");a.href="contact.html?d="+d;a.textContent=tr("Open Messages");el.append(a)}).catch(function(e){el.textContent=tr("Not sent. Please try again.")+(e&&e.error?" ("+tr(e.error)+")":"")}).then(function(){btn.disabled=false})}
+
 function post(path,data){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
 fetch(API+"/prices").then(function(r){return r.json()}).then(function(j){if(j&&j.pi){PI=j.pi;if(j.usd)USD=j.usd}render()}).catch(function(){});
 window.addEventListener("pirate",render);
@@ -193,7 +193,7 @@ render();
 })();
 </script>
 <script src="look.js?v=28" defer></script>
-<script src="bjg.js?v=35" defer></script>
+<script src="bjg.js?v=36" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>
