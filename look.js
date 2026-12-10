@@ -1,11 +1,27 @@
 /* top bar: the light/dark switch and the language switch sit in the bar with notifications and messages; the @name pill is alone above them */
+/* 2026-12-10: the language, light/dark and sound switches live only in Account > Settings (#set-lang, #set-ts);
+   on other pages they wait in a hidden holder. The live Pi price is a small chip at the start of the top bar. */
 window.bjgDock = function(){
-  var bar = document.querySelector(".bjgbar"); if (!bar) return;
-  var first = bar.firstChild;
-  [".bjgtheme", ".bjglang"].forEach(function(s){ var e = document.querySelector(s); if (e && e.parentNode !== bar) bar.insertBefore(e, first); });
-  var th = bar.querySelector(".bjgtheme"), lg = bar.querySelector(".bjglang");
-  if (th && lg && th.nextSibling !== lg) bar.insertBefore(th, lg);
+  if (!document.getElementById("bjgdock-css")) { var st = document.createElement("style"); st.id = "bjgdock-css"; st.textContent =
+    "#bjghold{display:none!important}" +
+    "#bjgset .bjgtheme,#bjgset .bjglang{position:static!important;box-shadow:none!important;transform:none!important}" +
+    "#bjgset .bjgtheme{width:40px!important;height:40px!important;flex:none}#set-ts{display:flex;gap:10px}" +
+    ".bjgset{display:grid;gap:10px;margin:8px 0 18px}.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(224,180,74,.35);background:rgba(18,48,31,.55)}" +
+    ".setrow>span{font-weight:700;color:var(--gold,#e0b44a)}html[data-theme=light] .setrow{background:rgba(255,250,240,.7)}" +
+    ".bjgbar .pirate{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;max-width:none!important;padding:5px 9px!important;font-size:.8rem!important;box-shadow:none!important}" +
+    ".bjgbar .pirate .dot,.bjgbar .pirate b,.bjgbar .pirate .fx,.bjgbar .pirate .sep{display:none!important}" +
+    ".bjgbar .pirate::before{content:'π';color:#e0b44a;font-weight:800;margin-right:2px}";
+    document.head.appendChild(st); }
+  var set = document.getElementById("bjgset"), hold = document.getElementById("bjghold");
+  if (!set && !hold) { hold = document.createElement("div"); hold.id = "bjghold"; hold.setAttribute("aria-hidden", "true"); document.body.appendChild(hold); }
+  var lgBox = set ? document.getElementById("set-lang") : hold, thBox = set ? document.getElementById("set-ts") : hold;
+  var th = document.querySelector(".bjgtheme:not(.bjgsnd)"), lg = document.querySelector(".bjglang");
+  if (lg && lg.parentNode !== lgBox) lgBox.appendChild(lg);
+  if (th && th.parentNode !== thBox) thBox.insertBefore(th, thBox.firstChild);
+  var bar = document.querySelector(".bjgbar"), pr = document.querySelector(".pirate");
+  if (bar && pr && pr.parentNode !== bar) bar.insertBefore(pr, bar.firstChild);
 };
+window.addEventListener("load", function(){ window.bjgDock(); setTimeout(window.bjgDock, 800); });
 /* Gold line icons in a green circle with a gold ring (the app theme). window.bjgIcon(name) gives the SVG; <i class="gic" data-ic="name"> is filled on load. */
 (function(){
   var P = {

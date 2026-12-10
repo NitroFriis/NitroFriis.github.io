@@ -61,7 +61,7 @@
       + '<div class="fx3"><span><small>OMC</small>' + u.toFixed(4) + '</span><span><small>EUR</small>' + (fx.EUR ? '€' + (u * fx.EUR).toFixed(4) : '–') + '</span><span><small>TND</small>' + (fx.TND ? (u * fx.TND).toFixed(3) + ' D' : '–') + '</span></div>'
       + '<p class="upd">' + W[3] + ' ' + Math.max(0, Math.round((Date.now() - tkAt) / 1000)) + ' ' + W[4] + '</p>';
     card.querySelector('.x').onclick = closeCard;
-    var r = el.getBoundingClientRect(); card.style.bottom = (innerHeight - r.top + 10) + 'px';
+    var r = el.getBoundingClientRect(); if (r.top < innerHeight / 2) { card.style.top = (r.bottom + 10) + 'px'; card.style.bottom = 'auto'; } else { card.style.bottom = (innerHeight - r.top + 10) + 'px'; card.style.top = 'auto'; }
   }
   function openCard() {
     if (!card) { card = document.createElement('div'); card.className = 'picard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', W[0]); document.body.appendChild(card); }
