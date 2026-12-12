@@ -86,6 +86,71 @@ button:disabled{opacity:.6}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 /* fee */.feebtn{width:100%;margin-top:6px;padding:10px;font-weight:600}.feemsg{margin:6px 0 0;font-size:.88rem;color:var(--gold)}.feemsg:empty{display:none}.feemsg a{color:var(--gold);font-weight:700}
 .cond{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}.cond a{color:var(--gold);font-weight:600}
+/* shops moved from nefzawAPay 2026-12-11 */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2>div{display:grid;gap:6px}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;color:var(--gold);text-align:center;margin:4px 0 0}
+.slist{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px}.rc h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;margin:0 0 4px;color:var(--gold)}
+.rc p{margin:0 0 4px}.rc .mut{font-size:.88rem;opacity:.85}
+.paybtn{width:100%;margin-top:6px;padding:10px}
+.qr{background:#fff;border-radius:12px;padding:10px;width:min(70%,220px);margin:0 auto}.qr svg{display:block;width:100%;height:auto}
+.wal{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;word-break:break-all;text-align:center;margin:0;opacity:.9}
+.ck{display:flex;align-items:flex-start;gap:8px;font-weight:400;line-height:1.35}
+/* My BricoGB 2026-12-12 */
+.bme[hidden]{display:none}
+.blaunch{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(135deg,rgba(224,180,74,.22),rgba(18,48,31,.7));color:#f3ecd0;font-size:.88rem;line-height:1.35;box-shadow:0 0 18px rgba(224,180,74,.18)}
+.blaunch:empty{display:none}
+.blaunch b{color:var(--gold);font:700 1.15rem "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
+.blaunch i b{color:#0c2218!important;font:800 1em "BJ Num","Cormorant Garamond",serif!important;letter-spacing:0;text-shadow:none}
+.blaunch>span>b{font:700 1em inherit;color:var(--gold)}
+.blaunch i{font-style:normal;font-weight:700;color:#0c2218;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);border-radius:999px;padding:2px 12px;margin:4px 0}
+.ml{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.mc{border:1px solid rgba(224,180,74,.35);border-radius:16px;padding:12px 14px;background:rgba(18,48,31,.65)}
+.mc p{margin:4px 0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mh b{color:var(--gold);font-size:1.05rem}
+.mst{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(224,180,74,.18);color:#f3ecd0;white-space:nowrap}
+.st-open .mst{background:#2e8b57;color:#fff}.st-done .mst{background:rgba(255,255,255,.15)}
+.mcon{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(224,180,74,.1);border:1px dashed rgba(224,180,74,.5)}
+.mcon span:first-child{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.mcon a{color:var(--gold);font-weight:700}
+.mpay,.mdone{width:100%;margin-top:8px;border-radius:12px}
+.mbon{color:#7ee2a8!important;font-weight:700}
+.mmsg:empty{display:none}
+/* vitrine 2026-12-12: choose cards, service tiles, clean how-it-works */
+main>section,.bchoose>section{text-align:center}
+main>section>h2{display:inline-block;position:relative;padding-bottom:8px;margin-bottom:16px}
+main>section>h2::after{content:"";position:absolute!important;left:50%!important;right:auto!important;bottom:0!important;width:56px!important;height:2px;margin-left:-28px!important;transform:none!important;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.bchoose{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 0 26px}
+.bchoose>section{display:flex;flex-direction:column;align-items:center;padding:18px 12px 14px!important;border:1px solid rgba(224,180,74,.4)!important;border-radius:20px;background:linear-gradient(160deg,rgba(224,180,74,.16),rgba(18,48,31,.7));box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.bchoose>section:has(.res:not(:empty)){grid-column:1/-1}
+.bchoose h2{font-size:1.3rem!important;margin:8px 0 6px!important}
+.bchoose h2::after{display:none!important}
+.bchoose>section>p{font-size:.84rem;line-height:1.35;margin:0 0 6px;color:#f3ecd0}
+.bchoose .plus{margin-top:auto!important;font-size:.88rem!important;padding:11px 8px!important;border-radius:12px;gap:6px!important}
+.bic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,#f3d27a,#c8952f);box-shadow:0 6px 18px rgba(224,180,74,.4);animation:bicfloat 3.2s ease-in-out infinite}
+.bchoose>section:nth-child(2) .bic{animation-delay:-1.6s}
+.bic svg{width:28px;height:28px;fill:none;stroke:#0c2218;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bicfloat{50%{transform:translateY(-5px)}}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sgrid>button[data-svc]{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px!important;border-radius:16px!important;border:1px solid rgba(224,180,74,.3)!important;background:linear-gradient(160deg,rgba(224,180,74,.1),rgba(18,48,31,.6))!important;color:#f3ecd0!important;box-shadow:none!important;font:600 .7rem/1.15 "BJ Text","Source Sans 3",system-ui,sans-serif;text-shadow:none;transition:transform .15s,border-color .2s}
+.sgrid button:active{transform:scale(.93)}
+.sgrid>button[data-svc].on{border-color:var(--gold)!important;background:rgba(224,180,74,.28)!important}.sgrid button::before,.sgrid button::after{display:none!important}
+.sgrid svg{width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:50%;background:rgba(224,180,74,.14);fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bhow .steps{margin-top:0}
+.bhow .step{border-color:rgba(224,180,74,.3);border-radius:16px;font-size:.84rem;line-height:1.3}
+.bhow .step b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(140deg,#f3d27a,#c8952f);color:#0c2218;font:700 1.2rem "BJ Num","Cormorant Garamond",serif;box-shadow:0 4px 14px rgba(224,180,74,.35)}
+.bhow .step p{margin:0}
+.trust{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1px solid rgba(224,180,74,.35);border-radius:16px;background:linear-gradient(160deg,rgba(224,180,74,.12),rgba(18,48,31,.6));font:600 .8rem/1.25 "BJ Text","Source Sans 3",system-ui,sans-serif;color:#f3ecd0;text-shadow:none}
+.trust svg{width:24px;height:24px;padding:8px;box-sizing:content-box;border-radius:50%;background:rgba(224,180,74,.14);fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bcond{margin:14px 0 0;text-align:left;border:1px solid rgba(224,180,74,.25);border-radius:14px;padding:10px 14px}
+.bcond summary{cursor:pointer;text-align:center;color:var(--gold);font-weight:600;list-style-position:inside}
+.bcond .cond{font-size:.9rem}
+#bres:not(:empty){scroll-margin-top:80px}
+.rvp{opacity:0;transform:translateY(20px)}
+.rvin{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.25,1)}
+@media (prefers-reduced-motion:reduce){.bic{animation:none}.rvp{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=25">
@@ -97,27 +162,9 @@ button:disabled{opacity:.6}
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="BGB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><circle cx="100" cy="72" r="16" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="72" r="5" fill="#e0b44a"/><path d="M118 72h7M112.7 84.7l5 5M100 90v7M87.3 84.7l-5 5M82 72h-7M87.3 59.3l-5-5M100 54v-7M112.7 59.3l5-5" fill="none" stroke="#e0b44a" stroke-width="7"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">BGB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">BricoGB</h1>
 <p class="tag">The portal between service workers and clients</p>
-<section aria-labelledby="what">
-<h2 id="what">What is BricoGB?</h2>
-<p>BricoGB connects people who need a service with the workers who can do it. Whatever the job, from a small repair to a full renovation, we help you find the right person near you.</p>
-<div class="steps">
-<div class="step"><b>1</b><p>Workers register and say what they can do and where.</p></div>
-<div class="step"><b>2</b><p>Clients post the service they need.</p></div>
-<div class="step"><b>3</b><p>Each side pays a 1 OMC match fee in nefzawAPay, and we put you in touch.</p></div>
-</div>
-</section>
-<section aria-labelledby="cond">
-<h2 id="cond">Conditions</h2>
-<ul class="cond">
-<li>Registering as a worker and posting a request are free.</li>
-<li>For every match between a client and a worker, BEN JEMAA GROUPE takes a fee of <b>1 OMC from the client</b> and <b>1 OMC from the worker</b>.</li>
-<li>Both fees are paid in Pi, through <a href="nefzawapay.html">nefzawAPay</a>.</li>
-<li>We share the contacts with both sides once the two fees are paid.</li>
-<li>The price of the job itself is agreed directly between the client and the worker.</li>
-</ul>
-</section>
+<div class="bchoose">
 <section aria-labelledby="need">
-<h2 id="need">Need a service?</h2>
+<span class="bic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.5-.5-2.5z"/></svg></span><h2 id="need">Need a service?</h2>
 <p>Tell us what you need and see the workers available near you.</p>
 <button type="button" class="plus" data-open="cform-dlg" aria-haspopup="dialog"><span aria-hidden="true">+</span> Request a service</button>
 <dialog id="cform-dlg" class="dlg fdlg" aria-labelledby="cform-t">
@@ -125,17 +172,17 @@ button:disabled{opacity:.6}
 <div class="dlgb"><h2 id="cform-t">Need a service?</h2>
 <form id="cform" class="bform">
 <div><label for="c-svc">Service</label><select id="c-svc" required><option value="">Choose a service</option>
-<option>Plumbing</option>
-<option>Electricity</option>
-<option>Painting</option>
-<option>Masonry</option>
-<option>Carpentry</option>
-<option>Air conditioning</option>
-<option>Tiling</option>
-<option>Welding</option>
-<option>Cleaning</option>
-<option>Gardening</option>
-<option>Other</option>
+<option value="Plumbing">Plumbing</option>
+<option value="Electricity">Electricity</option>
+<option value="Painting">Painting</option>
+<option value="Masonry">Masonry</option>
+<option value="Carpentry">Carpentry</option>
+<option value="Air conditioning">Air conditioning</option>
+<option value="Tiling">Tiling</option>
+<option value="Welding">Welding</option>
+<option value="Cleaning">Cleaning</option>
+<option value="Gardening">Gardening</option>
+<option value="Other">Other</option>
 </select></div>
 <div><label for="c-area">Your area</label><input id="c-area" required maxlength="100" placeholder="City or village"></div>
 <div><label for="c-job">What do you need?</label><textarea id="c-job" rows="3" required maxlength="220" placeholder="Describe the job"></textarea></div>
@@ -149,7 +196,7 @@ button:disabled{opacity:.6}
 </div></dialog>
 </section>
 <section aria-labelledby="join">
-<h2 id="join">Worker registration</h2>
+<span class="bic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0M9 3.5h6"/></svg></span><h2 id="join">Worker registration</h2>
 <p>Are you a skilled worker? Register and see the jobs available near you.</p>
 <button type="button" class="plus" data-open="wform-dlg" aria-haspopup="dialog"><span aria-hidden="true">+</span> Register as a worker</button>
 <dialog id="wform-dlg" class="dlg fdlg" aria-labelledby="wform-t">
@@ -180,21 +227,59 @@ button:disabled{opacity:.6}
 <div id="wres" class="res" aria-live="polite"></div>
 </div></dialog>
 </section>
+</div>
+<section class="bsvc" aria-labelledby="svct">
+<h2 id="svct">Find a worker</h2>
+<div class="sgrid">
+<button type="button" data-svc="Plumbing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9a3 3 0 0 1 3 3v2M4 5v6M16 13h-2v3h6v-3h-2M17 19v2"/></svg><span>Plumbing</span></button>
+<button type="button" data-svc="Electricity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Electricity</span></button>
+<button type="button" data-svc="Painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3V12h-8v3M11 15h2v6h-2z"/></svg><span>Painting</span></button>
+<button type="button" data-svc="Masonry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4H3zM3 10h18v4H3zM3 14h18v4H3zM9 6v4M15 10v4M9 14v4"/></svg><span>Masonry</span></button>
+<button type="button" data-svc="Carpentry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l9-9 3 3-9 9H3zM14 6l2-2 4 4-2 2"/></svg><span>Carpentry</span></button>
+<button type="button" data-svc="Air conditioning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg><span>Air conditioning</span></button>
+<button type="button" data-svc="Tiling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Tiling</span></button>
+<button type="button" data-svc="Welding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8-8M12 12l3-3 3 3-3 3zM17 4l1 2M20 7l-2 1M14 5l1 1"/></svg><span>Welding</span></button>
+<button type="button" data-svc="Cleaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-3 8M8 11h8l1 10H7zM10 15v3M14 15v3"/></svg><span>Cleaning</span></button>
+<button type="button" data-svc="Gardening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg><span>Gardening</span></button>
+</div>
+</section>
+<section class="bhow" aria-labelledby="what">
+<h2 id="what">What is BricoGB?</h2>
+<div class="steps">
+<div class="step"><b>1</b><p>Workers register and say what they can do and where.</p></div>
+<div class="step"><b>2</b><p>Clients post the service they need.</p></div>
+<div class="step"><b>3</b><p>Each side pays a 1 OMC match fee in nefzawAPay, and we put you in touch.</p></div>
+</div>
+<ul class="trust">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 8h20v4H2zM12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Free to register</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-.1M16 12a4 4 0 1 0 0-.1M11 12h2"/></svg><span>1 OMC per match, each side</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11l3-3 4 2 3-3 4 4-6 6-3-2-2 2zM3 11l4 4"/></svg><span>Price agreed between you</span></li>
+</ul>
+<details class="bcond"><summary>Conditions</summary>
+<ul class="cond">
+<li>Registering as a worker and posting a request are free.</li>
+<li>For every match between a client and a worker, BEN JEMAA GROUPE takes a fee of <b>1 OMC from the client</b> and <b>1 OMC from the worker</b>.</li>
+<li>Both fees are paid in Pi, through <a href="nefzawapay.html">nefzawAPay</a>.</li>
+<li>We share the contacts with both sides once the two fees are paid.</li>
+<li>The price of the job itself is agreed directly between the client and the worker.</li>
+</ul>
+</details>
+</section>
 <section aria-labelledby="browse">
 <h2 id="browse">Browse</h2>
 <div class="bform brow">
 <div><label for="b-svc">Service</label><select id="b-svc"><option value="">All services</option>
-<option>Plumbing</option>
-<option>Electricity</option>
-<option>Painting</option>
-<option>Masonry</option>
-<option>Carpentry</option>
-<option>Air conditioning</option>
-<option>Tiling</option>
-<option>Welding</option>
-<option>Cleaning</option>
-<option>Gardening</option>
-<option>Other</option>
+<option value="Plumbing">Plumbing</option>
+<option value="Electricity">Electricity</option>
+<option value="Painting">Painting</option>
+<option value="Masonry">Masonry</option>
+<option value="Carpentry">Carpentry</option>
+<option value="Air conditioning">Air conditioning</option>
+<option value="Tiling">Tiling</option>
+<option value="Welding">Welding</option>
+<option value="Cleaning">Cleaning</option>
+<option value="Gardening">Gardening</option>
+<option value="Other">Other</option>
 </select></div>
 <div><label for="b-area">Area (optional)</label><input id="b-area" maxlength="100" placeholder="City or village"></div>
 <div class="two"><button type="button" id="b-w">Available workers</button><button type="button" id="b-j">Available jobs</button></div>
@@ -250,11 +335,16 @@ $("b-j").addEventListener("click",function(){browse("jobs")});
 document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d.showModal)d.showModal();else d.setAttribute("open","")})});
 document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 </script>
-<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
+<script>/* vitrine 2026-12-12: service tiles browse workers, reveal */
+(function(){var sel=document.getElementById("b-svc"),bw=document.getElementById("b-w");
+document.querySelectorAll(".sgrid button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".sgrid button").forEach(function(x){x.classList.toggle("on",x===b)});if(sel)sel.value=b.getAttribute("data-svc");if(bw)bw.click();var r=document.getElementById("browse");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})})});
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);setTimeout(function(){c.classList.add("rvin");c.classList.remove("rvp");setTimeout(function(){c.classList.remove("rvin")},650)},(k++)*60)})},{threshold:.15});
+document.querySelectorAll(".bchoose>section,.sgrid button,.bhow .step,.trust li").forEach(function(c){c.classList.add("rvp");io.observe(c)})})();</script>
 <script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=36" defer></script>
+<script src="bjg.js?v=37" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

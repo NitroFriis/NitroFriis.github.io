@@ -85,6 +85,55 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
 /* m2add */:root{--btnt:#0c2218}.m2row input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c2218;color:var(--ink)}.m2row input:focus{outline:2px solid var(--gold);outline-offset:1px}.m2row button{font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--gold);color:#0c2218;cursor:pointer}.m2add{margin-top:12px;text-align:left;display:grid;gap:6px}.m2add label{font-weight:600;font-size:.9rem}.m2row{display:flex;gap:8px}.m2row input{flex:1;min-width:0}.m2row button{flex:0 0 auto;padding:10px 14px}.m2msg{margin:0;font-size:.9rem;color:var(--gold);text-align:center}.m2msg .nfplink{margin-top:8px}
+/* vitrine 2026-12-12: centred services, rails per category, alive gallery */
+.svc{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+.svc li{flex-direction:column;justify-content:flex-start;text-align:center!important;gap:7px!important;padding:12px 4px 10px!important;border-color:rgba(224,180,74,.3)!important;border-radius:16px!important;background:linear-gradient(160deg,rgba(224,180,74,.12),rgba(18,48,31,.6))!important;font-size:.76rem!important;line-height:1.2!important;text-shadow:none}
+.svc svg{flex:none!important;width:22px!important;height:22px!important;padding:8px;box-sizing:content-box;border-radius:50%;background:rgba(224,180,74,.14)}
+.pfilter{justify-content:safe center}
+#projects{display:block!important;padding-top:4px!important}
+.dgroup[hidden]{display:none}
+.dghead{display:flex;align-items:center;gap:8px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(224,180,74,.18)}
+.dgcat{margin:0;font:600 .85rem "BJ Text","Source Sans 3",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-shadow:none}
+.dgn{font-style:normal;padding:1px 8px;border-radius:999px;background:rgba(224,180,74,.15);font-size:.72rem;color:#f3ecd0}
+.dall{margin-left:auto;background:none;border:0;padding:6px 2px;color:var(--gold);font:600 .88rem "BJ Text","Source Sans 3",system-ui,sans-serif;cursor:pointer;text-shadow:none}
+.dtrack{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:4px 20px 16px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dtrack::-webkit-scrollbar{display:none}
+#projects .dtrack .project{flex:0 0 66%;max-width:300px;scroll-snap-align:center;border-radius:18px;border-color:rgba(224,180,74,.28);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#projects .dtrack .zoom img{aspect-ratio:4/3;transition:transform .5s ease}
+#projects .dtrack .project:active .zoom img{transform:scale(1.04)}
+#projects .dtrack .head{padding:10px 12px 12px;justify-content:center}
+#projects .dtrack h2{font-size:1.12rem;text-align:center}
+#projects .dtrack .npic{top:auto;bottom:8px;right:8px;background:rgba(5,14,10,.8);border:1px solid rgba(224,180,74,.5)}
+.dgroup.open .dtrack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:4px 0 16px;margin:0}
+.dgroup.open .dtrack .project{max-width:none}
+.dgroup.open .dtrack h2{font-size:.98rem}
+#projects .project.rvp{opacity:0;transform:translateY(18px) scale(.97)}
+#projects .project.rvin{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.25,1)}
+.dtrack.nudge{animation:dnudge 1.1s .3s ease-in-out}
+@keyframes dnudge{40%{transform:translateX(-56px)}}
+.galtop{position:relative;justify-content:center;flex-wrap:wrap;padding:6px 60px 12px!important;text-align:center}
+.galtop h3{flex:1 1 100%!important;order:2;font-size:1.55rem!important;text-align:center}
+.galn{order:3;flex:0 0 100%;font-size:.8rem;opacity:.85}
+.galx{position:absolute;right:12px;top:0}
+.galc{order:-1}
+.galtrack img{border-radius:0}
+.galp{color:#f3ecd0!important;line-height:1.55;font-size:.98rem}
+.galbot{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 0;padding:0 18px;width:100%;max-width:520px}
+.galpn{display:flex;align-items:center;gap:16px}
+.galpn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(224,180,74,.1);color:var(--gold);font:700 1.5rem/1 system-ui,sans-serif;cursor:pointer}
+.galpn button[disabled]{opacity:.25;cursor:default}
+.galpc{min-width:64px;text-align:center;color:#f3ecd0;font-weight:600;letter-spacing:.06em}
+.galcta{display:block;width:100%;padding:14px;border-radius:12px;text-align:center;font-weight:700;text-decoration:none;color:#0c2218!important;background:linear-gradient(110deg,#c8952f 0%,#f3d27a 45%,#fff3c4 50%,#f3d27a 55%,#c8952f 100%);background-size:250% 100%;box-shadow:0 6px 18px rgba(224,180,74,.35);text-shadow:none}
+.gal.gin .galtrack img{animation:gzoom .5s cubic-bezier(.2,.9,.25,1)}
+.gal.gin .galtop,.gal.gin .galp,.gal.gin .galbot{animation:pvup .45s .1s cubic-bezier(.2,.9,.25,1) backwards}
+.gal.gin .galcta{animation:pvup .45s .2s cubic-bezier(.2,.9,.25,1) backwards,pvshine 2.4s .8s ease-in-out}
+@keyframes gzoom{from{opacity:0;transform:scale(.94)}}
+@keyframes pvup{from{opacity:0;transform:translateY(14px)}}
+@keyframes pvshine{from{background-position:100% 0}to{background-position:0 0}}
+.m2 .m2v b{display:inline-block;padding:2px 14px;border-radius:999px;color:#0c2218;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);text-shadow:none}
+.m2.flash{animation:m2flash 1.4s ease}
+@keyframes m2flash{30%{box-shadow:0 0 0 4px rgba(224,180,74,.7),0 0 34px rgba(224,180,74,.6)}}
+@media (prefers-reduced-motion:reduce){.dtrack.nudge,.gal.gin *,.m2.flash{animation:none!important}#projects .project.rvp{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=25">
@@ -1081,9 +1130,8 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <p>A restaurant in textured stone and cream: lit arched niches with wall lamps, round stone tables, dark wood chairs, organic stone mirrors, a see-through arched fireplace and a long onyx bar with lit arched shelves and a wine wall.</p>
 </section>
 </div>
-<div class="m2"><p class="m2k">Complete project file</p><p class="m2v"><b>21 OMC</b> per m²</p><p class="m2c" id="m2c" hidden></p><p class="m2n">From 2D plans to 3D and every study you need to build.</p><div class="m2add"><label for="m2q">Your surface (m²)</label><div class="m2row"><input id="m2q" type="number" min="1" max="5000" step="1" inputmode="numeric" placeholder="120"><button type="button" id="m2b">Add to cart</button></div><p class="m2msg" id="m2msg" role="status"></p></div></div>
+<div class="m2" id="m2"><p class="m2k">Complete project file</p><p class="m2v"><b>21 OMC</b> per m²</p><p class="m2c" id="m2c" hidden></p><p class="m2n">From 2D plans to 3D and every study you need to build.</p><div class="m2add"><label for="m2q">Your surface (m²)</label><div class="m2row"><input id="m2q" type="number" min="1" max="5000" step="1" inputmode="numeric" placeholder="120"><button type="button" id="m2b">Add to cart</button></div><p class="m2msg" id="m2msg" role="status"></p></div></div>
 <div class="bjgbook" data-book="design"></div>
-<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <script>(function(){var q=document.getElementById("m2q"),b=document.getElementById("m2b"),m=document.getElementById("m2msg");if(!q)return;
 function cur(){try{return(JSON.parse(localStorage.getItem("design-cart")||"{}")||{})["design-m2"]||0}catch(e){return 0}}
 function show(){var c=cur();m.innerHTML=c?'In your cart: '+c+' m² ✓ <a class="nfplink" href="nefzawapay.html#group">Checkout in nefzawAPay</a>':"";if(c&&!q.value)q.value=c}
@@ -1116,10 +1164,33 @@ document.addEventListener("keydown",function(e){if(!g.classList.contains("open")
 window.addEventListener("resize",function(){if(g.classList.contains("open"))upd()});
 })();
 </script>
-<script>(function(){var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll(".project").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c)});document.getElementById("projects").scrollIntoView({behavior:"smooth"})})})();</script>
+<script>/* vitrine 2026-12-12: one swipe rail per category, reveal, gallery next project + call to action */
+(function(){var P=document.getElementById("projects"),secs=[].slice.call(P.querySelectorAll(".project")),G={},order=[];
+secs.forEach(function(s){var c=s.getAttribute("data-cat");if(!G[c]){G[c]=[];order.push(c)}G[c].push(s)});
+order.forEach(function(c){var g=document.createElement("div");g.className="dgroup";g.setAttribute("data-cat",c);
+ var pc=G[c][0].querySelector(".pcat");g.innerHTML='<div class="dghead"><h3 class="dgcat"></h3><i class="dgn notr"></i><button type="button" class="dall">See all</button></div><div class="dtrack"></div>';
+ g.querySelector(".dgcat").textContent=pc?pc.textContent:c;g.querySelector(".dgn").textContent=G[c].length;
+ var tk=g.querySelector(".dtrack");G[c].forEach(function(s){tk.appendChild(s)});P.appendChild(g);
+ var a=g.querySelector(".dall");a.onclick=function(){var o=g.classList.toggle("open");a.textContent=o?"Swipe":"See all";if(!o){tk.scrollLeft=0;g.scrollIntoView({behavior:"smooth",block:"start"})}}});
+var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ document.querySelectorAll(".dgroup").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c);g.classList.toggle("open",c!=="all");g.querySelector(".dall").textContent=c!=="all"?"Swipe":"See all"});P.scrollIntoView({behavior:"smooth"})});
+/* gallery: remember project, previous/next project in its category, CTA */
+var gal=document.getElementById("gal"),cur=null;secs.forEach(function(s){s.addEventListener("click",function(){cur=s;setTimeout(nav,0)},true)});
+var bot=document.createElement("div");bot.className="galbot";bot.innerHTML='<div class="galpn"><button type="button" class="galpp notr" aria-label="Previous project">‹</button><span class="galpc notr"></span><button type="button" class="galpx notr" aria-label="Next project">›</button></div><a class="galcta" href="#m2">I want a project like this</a>';gal.appendChild(bot);
+function sib(k){var L=G[cur.getAttribute("data-cat")],i=L.indexOf(cur)+k;return L[i]||null}
+function nav(){if(!cur)return;var L=G[cur.getAttribute("data-cat")];bot.querySelector(".galpc").textContent=(L.indexOf(cur)+1)+" / "+L.length;bot.querySelector(".galpp").disabled=!sib(-1);bot.querySelector(".galpx").disabled=!sib(1);gal.classList.remove("gin");void gal.offsetWidth;gal.classList.add("gin")}
+bot.querySelector(".galpp").onclick=function(){var s=sib(-1);if(s)s.click()};bot.querySelector(".galpx").onclick=function(){var s=sib(1);if(s)s.click()};
+bot.querySelector(".galcta").onclick=function(e){e.preventDefault();document.getElementById("galx").click();var m=document.getElementById("m2");m.scrollIntoView({behavior:"smooth",block:"center"});m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash");setTimeout(function(){var q=document.getElementById("m2q");if(q)q.focus({preventScroll:true})},700)};
+(function(){var tr=document.getElementById("galtr"),x0=null,y0=0;gal.addEventListener("touchstart",function(e){if(tr.contains(e.target))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});gal.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){var s=sib(dx<0?1:-1);if(s)s.click()}},{passive:true})})();
+/* reveal + swipe hint */
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);setTimeout(function(){c.classList.add("rvin");c.classList.remove("rvp");setTimeout(function(){c.classList.remove("rvin")},600)},(k++)*80)})},{threshold:.15});
+secs.forEach(function(s){s.classList.add("rvp");io.observe(s)});
+var t0=document.querySelector(".dtrack");try{if(t0&&!sessionStorage.getItem("bjd-nudge")){var no=new IntersectionObserver(function(es){if(es[0].isIntersecting){no.disconnect();sessionStorage.setItem("bjd-nudge","1");setTimeout(function(){t0.classList.add("nudge")},500)}},{threshold:.6});no.observe(t0)}}catch(e){}
+})();</script>
 
 <script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=36" defer></script>
+<script src="bjg.js?v=37" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

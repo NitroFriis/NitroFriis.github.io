@@ -99,6 +99,97 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 .pcard h3{font-size:.92rem!important;line-height:1.15!important}
 .pcard p{font-size:.7rem!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcard p.gp{-webkit-line-clamp:1;font-weight:700;color:var(--gold)!important}
+/* rails 2026-12-11: vitrine, one swipe row per category */
+.pghead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 8px}
+.pghead .pcat{margin:0}
+.pall{flex:0 0 auto;background:none;border:0;padding:6px 2px;color:var(--gold);font:600 .88rem "BJ Text","Source Sans 3",system-ui,sans-serif;cursor:pointer;text-shadow:none}
+.pgrid{display:flex!important;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:4px 20px 16px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pgrid::-webkit-scrollbar{display:none}
+.pgrid .pcard{position:relative;flex:0 0 44%;max-width:220px;scroll-snap-align:start;border-radius:18px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important;display:flex;flex-direction:column}
+.pgrid .pcard img{aspect-ratio:1/1;object-fit:contain;padding:8px;background:#fff;border-radius:18px 18px 0 0}
+.pgrid .pcard>div{flex:1;display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px!important}
+.pgrid .pcard h3{font-size:1.02rem!important;line-height:1.2!important;margin:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.pgrid .pcard p:not(.gp){display:none}
+.pgrid .pcard p.gp{margin:auto 44px 0 0!important;align-self:flex-start;display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(224,180,74,.6);background:rgba(224,180,74,.12);font-size:.88rem!important;line-height:1.3!important;white-space:nowrap;text-shadow:none}
+.qadd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;padding:0;border-radius:50%;background:var(--gold);color:#0c2218;font:700 1.5rem/1 "BJ Text",system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4);text-shadow:none;transition:transform .15s}
+.qadd:active{transform:scale(.88)}
+.qadd.ok{background:#3fae6a;color:#fff}
+.pgroup.open .pgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible;padding:4px 0 16px;margin:0}
+.pgroup.open .pgrid .pcard{max-width:none}
+#cartfab.bump{animation:fbump .45s}
+@keyframes fbump{40%{transform:scale(1.18)}}
+#pview{width:100%;max-width:640px;margin:auto auto 0;max-height:88vh;border-radius:22px 22px 0 0;border-bottom:0;animation:sheetup .28s ease-out}
+#pview::before{content:"";position:sticky;top:0;display:block;width:44px;height:5px;margin:8px auto -13px;border-radius:9px;background:rgba(255,255,255,.35);z-index:3}
+#pvimg{max-height:46vh;padding:12px}
+@keyframes sheetup{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){#pview,#cartfab.bump{animation:none}}
+/* sheet 2026-12-12: centred, clean, alive */
+#pview{overflow-x:hidden}
+#pview .dlgx{top:16px!important;right:16px!important;left:auto!important;width:38px!important;height:38px!important;font-size:1.3rem!important}
+.pvchips{margin-top:4px!important}
+.pvstage{position:relative;margin:0;padding:22px 18px 18px;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#f6eedc 62%,#e9dcbc 100%);border-radius:22px 22px 0 0;touch-action:pan-y}
+.pvstage::after{content:"";position:absolute;left:50%;bottom:10px;width:58%;height:16px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(70,50,10,.28),transparent 70%);pointer-events:none}
+#pview #pvimg{position:relative;z-index:1;display:block;width:auto;max-width:100%;max-height:40vh;aspect-ratio:auto;margin:0 auto;padding:0;object-fit:contain;background:none;border-radius:16px;box-shadow:0 14px 30px rgba(60,40,5,.28)}
+.pvnav{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;background:rgba(12,34,24,.82);color:var(--gold);border:1px solid rgba(224,180,74,.7);font:700 1.4rem/1 system-ui,sans-serif;display:grid;place-items:center;text-shadow:none}
+.pvnav.p{left:10px}.pvnav.n{right:10px}.pvnav[hidden]{display:none}
+.pvcount{position:absolute;left:50%;bottom:6px;z-index:2;transform:translateX(-50%);padding:2px 10px;border-radius:999px;background:rgba(12,34,24,.78);color:#f3d27a;font:600 .75rem "BJ Text","Source Sans 3",system-ui,sans-serif;letter-spacing:.06em;text-shadow:none}
+#pview .dlgb{text-align:center;padding:18px 20px 22px}
+.pvcat{margin:0 0 6px;color:var(--gold);font:600 .74rem "BJ Text","Source Sans 3",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-shadow:none}
+#pview #pvname{font-size:1.75rem;margin:0 auto 12px;max-width:22ch}
+#pview .dlgb>div:not(.pvchips):not(.pvbuy):not(.bjgrev){justify-content:center}
+#pview #pvdesc{max-width:34ch;margin:12px auto 12px;color:#f3ecd0;font-size:1rem;line-height:1.5;opacity:.92}
+.pvchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}
+.pvchips span{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(224,180,74,.45);background:rgba(224,180,74,.08);color:#f3ecd0;font:600 .8rem "BJ Text","Source Sans 3",system-ui,sans-serif;text-shadow:none}
+.pvchips span.sz{border-color:var(--gold);color:var(--gold)}
+#pview .bjgrev{display:flex;justify-content:center;font-size:.9rem;opacity:.85}
+#pview #pvprice{display:inline-block;margin:6px auto 14px!important;padding:6px 22px;border-radius:999px;font-size:1.7rem!important;line-height:1.2!important;color:#0c2218!important;background:linear-gradient(110deg,#c8952f 0%,#f3d27a 45%,#fff3c4 50%,#f3d27a 55%,#c8952f 100%);background-size:250% 100%;box-shadow:0 6px 18px rgba(224,180,74,.35);text-shadow:none!important;-webkit-line-clamp:unset!important}
+#pview #pvprice:empty{display:none}
+.pvbuy{display:flex;gap:10px;align-items:stretch}
+.pvqty{flex:0 0 auto;display:flex;align-items:center;border:1px solid var(--gold);border-radius:12px;overflow:hidden}
+.pvqty button{width:40px;padding:0;background:none;color:var(--gold);font:700 1.3rem/1 system-ui,sans-serif;text-shadow:none;border-radius:0}
+.pvqty output{min-width:26px;text-align:center;font:700 1.1rem "BJ Num","Cormorant Garamond",serif;color:#fff}
+#pview .pvbuy #pvadd{flex:1;width:auto;border-radius:12px}
+#pview.pvin .pvstage #pvimg{animation:pvzoom .5s cubic-bezier(.2,.9,.25,1)}
+#pview.pvin .dlgb>*{animation:pvup .45s cubic-bezier(.2,.9,.25,1) backwards}
+#pview.pvin .dlgb>*:nth-child(2){animation-delay:.05s}#pview.pvin .dlgb>*:nth-child(3){animation-delay:.1s}#pview.pvin .dlgb>*:nth-child(4){animation-delay:.15s}#pview.pvin .dlgb>*:nth-child(5){animation-delay:.2s}#pview.pvin .dlgb>*:nth-child(6){animation-delay:.25s}#pview.pvin .dlgb>*:nth-child(n+7){animation-delay:.3s}
+#pview.pvin #pvprice{animation:pvup .45s .2s cubic-bezier(.2,.9,.25,1) backwards,pvshine 2.4s .7s ease-in-out}
+@keyframes pvzoom{from{opacity:0;transform:scale(.9) translateY(10px)}}
+@keyframes pvup{from{opacity:0;transform:translateY(14px)}}
+@keyframes pvshine{from{background-position:100% 0}to{background-position:0 0}}
+#pview.pvl #pvimg{animation:pvfromr .35s ease-out}#pview.pvr #pvimg{animation:pvfroml .35s ease-out}
+@keyframes pvfromr{from{opacity:0;transform:translateX(40px)}}@keyframes pvfroml{from{opacity:0;transform:translateX(-40px)}}
+@media (prefers-reduced-motion:reduce){#pview *{animation:none!important}}
+/* inside 2026-12-12: centred page, trust tiles, brand ribbon, steps, reveal */
+main>section{text-align:center}
+main>section>h2{display:inline-block;position:relative;padding-bottom:8px;margin-bottom:16px}
+main>section>h2::after{content:"";position:absolute!important;left:50%!important;right:auto!important;bottom:0!important;width:56px!important;height:2px;margin-left:-28px!important;transform:none!important;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gwhy{padding:22px 0 26px}
+.trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 14px;border:1px solid rgba(224,180,74,.35);border-radius:16px;background:linear-gradient(160deg,rgba(224,180,74,.12),rgba(18,48,31,.6));font:600 .86rem/1.25 "BJ Text","Source Sans 3",system-ui,sans-serif;color:#f3ecd0;text-shadow:none}
+.trust svg{width:30px;height:30px;padding:8px;box-sizing:content-box;border-radius:50%;background:rgba(224,180,74,.14);fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brands{margin:18px -20px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.btrack{display:flex;width:max-content;animation:brands 38s linear infinite}
+.btrack span{flex:0 0 auto;padding:0 16px;font:700 1.12rem "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;color:var(--gold);white-space:nowrap;opacity:.9}
+.btrack span::after{content:"✦";margin-left:32px;font-size:.6rem;vertical-align:middle;opacity:.6}
+@keyframes brands{to{transform:translateX(-50%)}}
+.pfilter{justify-content:safe center}
+.pghead{border-bottom:1px solid rgba(224,180,74,.18);padding-bottom:6px}
+.pghead .pcat{color:var(--gold)!important;letter-spacing:.16em}
+.pghead .pcat i{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(224,180,74,.15);font-size:.72rem;letter-spacing:0;color:#f3ecd0}
+.pgrid .pcard{text-align:left}
+.pgrid .pcard img{transition:transform .35s ease}
+.pgrid .pcard:active img{transform:scale(.96)}
+.pgrid .pcard.rvp{opacity:0;transform:translateY(18px) scale(.97)}
+.pgrid .pcard.rvin{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.25,1),border-color .15s}
+.pgrid.nudge{animation:nudge 1.1s .3s ease-in-out}
+@keyframes nudge{40%{transform:translateX(-46px)}}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:none}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 .88rem/1.25 "BJ Text","Source Sans 3",system-ui,sans-serif;color:#f3ecd0;text-shadow:none}
+.steps b{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#f3d27a,#c8952f);color:#0c2218;font:700 1.3rem "BJ Num","Cormorant Garamond",serif;box-shadow:0 4px 14px rgba(224,180,74,.35)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 28px);width:calc(100% - 46px);border-top:1px dashed rgba(224,180,74,.5)}
+.askq{margin:14px 0 0;color:#f3ecd0;font-size:.95rem}
+.askq a{color:var(--gold);font-weight:600}
+@media (prefers-reduced-motion:reduce){.btrack,.pgrid.nudge{animation:none}.pgrid .pcard.rvp{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=25">
@@ -110,12 +201,13 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="GWB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M100 48C111 60 111 80 100 96C89 80 89 60 100 48Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 96C86 92 72 82 66 66C82 66 95 78 100 96ZM100 96C114 92 128 82 134 66C118 66 105 78 100 96Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">GWB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
 <h1 style="margin-top:12px">Glo Wline Beauty</h1>
 <p class="tag">Your Glow, Our Line ✨</p>
-<section>
-<h2>Why Glo Wline</h2>
-<ul class="perks">
-<li>100% authentic products from France</li>
-<li>Delivery across Tunisia</li>
+<section class="gwhy" aria-label="Why Glo Wline">
+<ul class="trust">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>100% authentic</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>From France</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Delivery in Tunisia</span></li>
 </ul>
+<div class="brands notr" aria-label="Our brands"><div class="btrack"><span>Givenchy</span><span>Yves Saint Laurent</span><span>Lancôme</span><span>Chanel</span><span>Dior</span><span>Kérastase</span><span>Rituals</span><span>Sol de Janeiro</span><span>Huda Beauty</span><span>Charlotte Tilbury</span><span>Narciso Rodriguez</span><span>Carolina Herrera</span><span>Giorgio Armani</span><span>Elie Saab</span><span>NYX</span><span>Nuxe</span></div></div>
 </section>
 <section id="products">
 <h2>Our products</h2>
@@ -203,26 +295,31 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 <article class="pcard"><img src="beauty/nizoral-shampoo.jpg" alt="Nizoral Shampoo" width="640" height="640" loading="lazy"><div><h3>Nizoral Shampoo</h3><p>Anti-dandruff shampoo with ketoconazole (20 mg/g) for dandruff and seborrheic dermatitis. 100 ml.</p></div></article>
 </div>
 </div>
-<script>(function(){var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll(".pgroup").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c)});document.getElementById("products").scrollIntoView({behavior:"smooth"})})})();</script>
+<script>(function(){var bar=document.querySelector(".pfilter");bar.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.getAttribute("data-cat");bar.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});document.querySelectorAll(".pgroup").forEach(function(g){g.hidden=!(c==="all"||g.getAttribute("data-cat")===c);g.classList.toggle("open",c!=="all");var a=g.querySelector(".pall");if(a)a.textContent=c!=="all"?"Swipe":"See all"});document.getElementById("products").scrollIntoView({behavior:"smooth"})})})();</script>
 </section>
 <section id="order">
-<h2>Order</h2>
-<p>Tap a product to see it bigger and add it to your cart. When you are ready, open your cart and tap <strong>Checkout in nefzawAPay</strong> to order and pay. For any question, write to us in Messages. We deliver across Tunisia.</p>
+<h2>How to order</h2>
+<ol class="steps">
+<li><b>1</b><span>Choose a product</span></li>
+<li><b>2</b><span>Add it to your cart</span></li>
+<li><b>3</b><span>Pay in nefzawAPay</span></li>
+</ol>
 <button type="button" class="btn opencart" id="opencart">Open my cart</button>
-<a class="btn" href="contact.html?d=gwb">Contact us in Messages</a>
+<p class="askq"><span>A question?</span> <a href="contact.html?d=gwb">Contact us in Messages</a></p>
 </section>
-<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <button type="button" class="cartfab" id="cartfab">🛍 Cart <b id="cartn">0</b></button>
 <dialog id="pview" class="dlg" aria-labelledby="pvname">
 <button type="button" class="dlgx" data-close aria-label="Close">×</button>
-<img id="pvimg" alt="" width="640" height="640">
+<div class="pvstage" id="pvstage"><button type="button" class="pvnav p notr" id="pvprev" aria-label="Previous product">‹</button><img id="pvimg" alt="" width="640" height="640"><button type="button" class="pvnav n notr" id="pvnext" aria-label="Next product">›</button><span class="pvcount notr" id="pvcount"></span></div>
 <div class="dlgb">
+<p class="pvcat" id="pvcat"></p>
 <h3 id="pvname"></h3>
+<div class="pvchips" id="pvchips"><span class="sz notr" id="pvsize" hidden></span><span>✓ <i style="font-style:normal">100% authentic</i></span><span>🚚 <i style="font-style:normal">Delivery in Tunisia</i></span></div>
 <p id="pvdesc"></p>
 <p id="pvprice" class="gp"></p>
-<button type="button" id="pvadd" class="addbtn">Add to cart</button>
+<div class="pvbuy"><div class="pvqty notr"><button type="button" id="pvminus" aria-label="Less">−</button><output id="pvq">1</output><button type="button" id="pvplus" aria-label="More">+</button></div><button type="button" id="pvadd" class="addbtn">Add to cart</button></div>
 <p id="pvmsg" class="dmsg" role="status"></p>
 </div>
 </dialog>
@@ -241,7 +338,7 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 </div>
 </dialog>
 <script>(function(){
-var KEY="gwb-cart",info={},cart={},cur=null;
+var KEY="gwb-cart",IG="https://ig.me/m/glo_wlinebeauty",info={},cart={},cur=null;
 var PRICE={"givenchy-irresistible-set":152,"givenchy-l-interdit-set":155,"narciso-rodriguez-all-of-me-set":90,"narciso-rodriguez-for-her-set":117,"ysl-libre-eau-de-parfum":105,"elie-saab-le-parfum-set":100,"ysl-black-opium-over-red":184,"lancome-idole-nectar":171,"chanel-chance-eau-splendide":164,"lancome-la-nuit-tresor":172,"carolina-herrera-good-girl-legere":155,"nyx-buttermelt-highlighter":22,"huda-beauty-fauxfilter-concealer":41,"huda-beauty-fauxfilter-color-corrector-peach":41,"ysl-lash-clash-libre-set":54,"lancome-lash-idole-set":48,"nyx-fat-oil-lip-drip-kit":39,"lancome-flutter-extension-mascara":44,"kiko-milano-3d-hydra-lipgloss-trio":43,"ysl-make-me-blush":56,"giorgio-armani-luminous-silk-cheek-tint":58,"ysl-loveshine-plumping-lip-oil-gloss":50,"victoria-s-secret-flavor-faves-lip-gloss-set":40,"dior-forever-skin-perfect-foundation-stick":67,"charlotte-tilbury-airbrush-flawless-setting-spray":49,"too-faced-born-this-way-super-coverage-concealer":45,"nuxe-rose-a-l-infini-set":40,"dr-althea-345-relief-cream":37,"anua-niacinamide-10-txa-4-serum":36,"arencia-vitamin-c-booster-shot":21,"skin1004-centella-hyalu-cica-sun-serum":40,"abib-pdrn-retinal-eye-patch":34,"mary-may-tranexamic-acid-glutathione-eye-cream":26,"sol-de-janeiro-brazilian-crush-jet-set":44,"sol-de-janeiro-bom-dia-bright-jet-set":44,"sol-de-janeiro-delicia-drench-jet-set":44,"rituals-the-ritual-of-yozakura-set":26,"rituals-the-ritual-of-karma-gift-set":70,"rituals-the-ritual-of-sakura-set":32,"rituals-the-ritual-of-ayurveda-me-time-set":34,"aplb-glutathione-niacinamide-body-lotion":25,"rituals-foam-sensation-bestsellers-trio":46,"rituals-foam-sensation-sakura-trio":46,"rituals-foam-sensation-karma-trio":46,"rituals-foam-sensation-jing-trio":46,"mixa-creams":48,"kerastase-magic-night-duo":120,"kerastase-elixir-ultime-night-serum-duo":125,"revlon-one-step-style-booster":60,"kerastase-nutritive-8h-magic-night-serum":74,"fino-premium-touch-hair-mask":25,"pure-silk-sleep-bonnet":40,"kerastase-gloss-absolu-anti-frizz-glaze-milk":65,"kerastase-resistance-ciment-thermique":55,"kerastase-specifique-bain-divalent":43,"the-ordinary-multi-peptide-serum-for-hair-density":39,"k18-peptide-prep-detox-shampoo":55,"nizoral-shampoo":29},PI=null,API="https://benjemaa-pay-main.kratosfiras.workers.dev";
 function rate(){return window.piRate||{}}
 function piOf(id,q){q=q||1;if(PI&&PI["gwb-"+id]!=null)return Math.round(PI["gwb-"+id]*q*100)/100;var r=rate();return r.usd?Math.round(PRICE[id]*q/r.usd*100)/100:null}
@@ -260,7 +357,16 @@ document.querySelectorAll(".pcard").forEach(function(c){
  var img=c.querySelector("img"),id=img.getAttribute("src").replace(/^.*\/|\.jpg$/g,"");
  info[id]={n:c.querySelector("h3").textContent,d:c.querySelector("p").textContent,s:img.getAttribute("src")};
  c.dataset.id=id;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",info[id].n+", view and add to cart");
+ var q=document.createElement("button");q.type="button";q.className="qadd notr";q.textContent="+";q.setAttribute("aria-label","Add "+info[id].n+" to cart");c.appendChild(q);
 });
+document.querySelectorAll(".pgroup").forEach(function(g){var t=g.querySelector(".pcat");if(!t)return;var h=document.createElement("div");h.className="pghead";t.parentNode.insertBefore(h,t);h.appendChild(t);var a=document.createElement("button");a.type="button";a.className="pall";a.textContent="See all";a.onclick=function(){var o=g.classList.toggle("open");a.textContent=o?"Swipe":"See all";if(!o)g.querySelector(".pgrid").scrollLeft=0};h.appendChild(a)});
+document.querySelectorAll(".pgroup").forEach(function(g){var t=g.querySelector(".pcat"),n=g.querySelectorAll(".pcard").length;if(t){var i=document.createElement("i");i.className="notr";i.textContent=n;t.appendChild(i)}});
+(function(){var tr=document.querySelector(".btrack");if(tr)tr.innerHTML+=tr.innerHTML;
+ if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);setTimeout(function(){c.classList.add("rvin");c.classList.remove("rvp");setTimeout(function(){c.classList.remove("rvin")},600)},(k++)*80)})},{threshold:.15});
+ document.querySelectorAll(".pgrid .pcard").forEach(function(c){c.classList.add("rvp");io.observe(c)});
+ var g=document.querySelector(".pgrid");try{if(g&&!sessionStorage.getItem("gwb-nudge")){var no=new IntersectionObserver(function(es){if(es[0].isIntersecting){no.disconnect();sessionStorage.setItem("gwb-nudge","1");setTimeout(function(){g.classList.add("nudge")},500)}},{threshold:.6});no.observe(g)}}catch(e){}
+})();
 Object.keys(cart).forEach(function(k){if(!info[k]||!(cart[k]>0))delete cart[k]});
 save();
 var pv=$("pview"),cd=$("cart");
@@ -273,17 +379,32 @@ function render(){
  Object.keys(cart).forEach(function(k){
   var li=document.createElement("li");
   li.innerHTML='<span class="n"></span><span class="x"></span><button type="button" class="rm">×</button>';
-  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n+(PRICE[k]!=null?" · "+(PRICE[k]*cart[k])+" OMC":"");li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
+  li.dataset.id=k;li.querySelector(".n").textContent=info[k].n+(PRICE[k]!=null?" · "+(Math.round(PRICE[k]*cart[k]*100)/100)+" OMC":"");li.querySelector(".x").textContent=cart[k]>1?"× "+cart[k]:"";
   li.querySelector(".rm").setAttribute("aria-label","Remove "+info[k].n);
   ul.appendChild(li);
  });
  $("cartempty").hidden=n>0;$("cartorder").hidden=n===0;prices();$("cartpi").hidden=n===0;$("cartclear").hidden=n===0;if(n===0)$("carttext").hidden=true;
 }
-function show(id){cur=id;var p=info[id];$("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=p.d;$("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";$("pvprice").textContent=PRICE[id]!=null?priceTxt(PRICE[id],piOf(id)):"";pv.showModal();pv.scrollTop=0}
+var qty=1,SZ=/[.,]?\s*\(?(\d+(?:[.,]\d+)?\s?(?:x\s?\d+\s?)?(?:ml|g|patches))\)?\.?\s*$/i;
+function setQ(n){qty=Math.max(1,Math.min(9,n));$("pvq").textContent=qty}
+function sibs(id){var c=document.querySelector('.pcard[data-id="'+id+'"]'),g=c&&c.closest(".pgroup");return g?[].map.call(g.querySelectorAll(".pcard"),function(x){return x.dataset.id}):[id]}
+function show(id,dir){cur=id;var p=info[id],d=p.d.trim(),m=d.match(SZ),sz="";
+ if(m&&d.length-m[0].length>12){sz=m[1];d=d.slice(0,d.length-m[0].length).replace(/[\s,]+$/,"")+"."}else{var m2=d.match(/\b(\d+(?:[.,]\d+)?\s?(?:ml|g))\b/i);if(m2)sz=m2[1]}
+ $("pvimg").src=p.s;$("pvimg").alt=p.n;$("pvname").textContent=p.n;$("pvdesc").textContent=d;$("pvsize").textContent=sz;$("pvsize").hidden=!sz;
+ var c=document.querySelector('.pcard[data-id="'+id+'"]'),g=c&&c.closest(".pgroup"),t=g&&g.querySelector(".pcat");$("pvcat").textContent=t?t.firstChild.textContent:"";
+ var L=sibs(id),i=L.indexOf(id);$("pvcount").textContent=(i+1)+" / "+L.length;$("pvprev").hidden=i<=0;$("pvnext").hidden=i>=L.length-1;
+ $("pvmsg").innerHTML="";$("pvadd").textContent="Add to cart";setQ(1);$("pvprice").textContent=PRICE[id]!=null?priceTxt(PRICE[id],piOf(id)):"";
+ pv.classList.remove("pvin","pvl","pvr");void pv.offsetWidth;pv.classList.add(dir?(dir>0?"pvl":"pvr"):"pvin");
+ if(!pv.open){pv.showModal();pv.scrollTop=0}}
+function step(k){var L=sibs(cur),i=L.indexOf(cur)+k;if(i>=0&&i<L.length)show(L[i],k)}
+$("pvprev").onclick=function(){step(-1)};$("pvnext").onclick=function(){step(1)};
+$("pvminus").onclick=function(){setQ(qty-1)};$("pvplus").onclick=function(){setQ(qty+1)};
+(function(){var st=$("pvstage"),x0=null,y0=0;st.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)},{passive:true})})();
+pv.addEventListener("keydown",function(e){if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 var prod=$("products");
-prod.addEventListener("click",function(e){var c=e.target.closest(".pcard");if(c)show(c.dataset.id)});
-prod.addEventListener("keydown",function(e){var c=e.target.closest(".pcard");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(c.dataset.id)}});
-$("pvadd").onclick=function(){cart[cur]=(cart[cur]||0)+1;save();$("pvadd").textContent="Add one more";$("pvmsg").innerHTML='Added to your cart ✓ <button type="button" class="linkbtn" id="pvgo">View cart ('+count()+')</button>'};
+prod.addEventListener("click",function(e){var c=e.target.closest(".pcard");if(!c)return;var q=e.target.closest(".qadd");if(q){var k=c.dataset.id;cart[k]=(cart[k]||0)+1;save();q.classList.add("ok");q.textContent="✓";setTimeout(function(){q.classList.remove("ok");q.textContent="+"},900);var f=$("cartfab");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");return}show(c.dataset.id)});
+prod.addEventListener("keydown",function(e){if(e.target.closest(".qadd"))return;var c=e.target.closest(".pcard");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(c.dataset.id)}});
+$("pvadd").onclick=function(){cart[cur]=(cart[cur]||0)+qty;save();setQ(1);var f=$("cartfab");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");$("pvadd").textContent="Add one more";$("pvmsg").innerHTML='Added to your cart ✓ <button type="button" class="linkbtn" id="pvgo">View cart ('+count()+')</button>'};
 pv.addEventListener("click",function(e){if(e.target.id==="pvgo"){pv.close();openCart()}});
 function openCart(){$("cartmsg").textContent="";$("carttext").hidden=true;render();cd.showModal()}
 $("cartfab").onclick=openCart;$("opencart").onclick=openCart;
@@ -296,13 +417,12 @@ $("cartorder").onclick=function(){
  askMsg(t,"gwb",$("cartmsg"),$("cartorder"));
 };
 function askMsg(t,d,el,btn){var B=window.bjg,tr=function(s){return B&&B.t?B.t(s):s};if(!B||!B.api){el.textContent=tr("Please try again in a moment.");return}btn.disabled=true;el.textContent=tr("Sending…");(B.token()?Promise.resolve():B.guest()).then(function(){return B.api("/msg",{method:"POST",body:{text:String(t).slice(0,400),d:d}})}).then(function(){el.innerHTML="";el.append(tr("Your list was sent in Messages. We answer you there.")+" ");var a=document.createElement("a");a.href="contact.html?d="+d;a.textContent=tr("Open Messages");el.append(a)}).catch(function(e){el.textContent=tr("Not sent. Please try again.")+(e&&e.error?" ("+tr(e.error)+")":"")}).then(function(){btn.disabled=false})}
-
 document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});
 [pv,cd].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 render();
 })();</script>
 <script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=36" defer></script>
+<script src="bjg.js?v=37" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>
