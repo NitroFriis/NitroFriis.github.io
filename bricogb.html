@@ -153,13 +153,14 @@ main>section>h2::after{content:"";position:absolute!important;left:50%!important
 @media (prefers-reduced-motion:reduce){.bic{animation:none}.rvp{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=25">
+<link rel="stylesheet" href="look.css?v=45">
+<link rel="stylesheet" href="themes.css?v=5">
 </head>
-<body>
+<body data-hero="hero/bgb-1.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
-<svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="BGB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><circle cx="100" cy="72" r="16" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="72" r="5" fill="#e0b44a"/><path d="M118 72h7M112.7 84.7l5 5M100 90v7M87.3 84.7l-5 5M82 72h-7M87.3 59.3l-5-5M100 54v-7M112.7 59.3l5-5" fill="none" stroke="#e0b44a" stroke-width="7"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">BGB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="dwl notr pdw" viewBox="0 0 400 400" role="img" aria-label="bricogb logo"><circle cx="200" cy="200" r="196" fill="#f26b1d"/><circle cx="200" cy="200" r="180" fill="none" stroke="#ffffff" stroke-width="5"/><g transform="translate(164 60) scale(3)" fill="none" stroke="#1f2023" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.5-.5-.5-2.5z"/></g><text x="200" y="180" text-anchor="middle" font-family="Oswald" font-weight="800" font-size="64" fill="#ffffff">Brico</text><text x="200" y="238.88" text-anchor="middle" font-family="Oswald" font-weight="800" font-size="52.48" fill="#ffffff">GB</text><line x1="105" y1="264.88" x2="295" y2="264.88" stroke="#ffffff" stroke-width="2" opacity=".6"/><text x="200" y="294.88" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="17" letter-spacing="2" fill="#ffffff">WORKERS · CLIENTS</text><text x="200" y="322.88" text-anchor="middle" font-size="16" fill="#1f2023">✦</text></svg>
 <h1 style="margin-top:12px">BricoGB</h1>
 <p class="tag">The portal between service workers and clients</p>
 <div class="bchoose">
@@ -343,8 +344,8 @@ document.querySelectorAll(".sgrid button").forEach(function(b){b.addEventListene
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);setTimeout(function(){c.classList.add("rvin");c.classList.remove("rvp");setTimeout(function(){c.classList.remove("rvin")},650)},(k++)*60)})},{threshold:.15});
 document.querySelectorAll(".bchoose>section,.sgrid button,.bhow .step,.trust li").forEach(function(c){c.classList.add("rvp");io.observe(c)})})();</script>
-<script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=37" defer></script>
+<script src="look.js?v=32" defer></script>
+<script src="bjg.js?v=38" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

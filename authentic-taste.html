@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Authentic Taste · BEN JEMAA GROUPE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&family=Playfair+Display:wght@600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -115,13 +115,14 @@ main>section>h2::after{content:"";position:absolute!important;left:50%!important
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=25">
+<link rel="stylesheet" href="look.css?v=45">
+<link rel="stylesheet" href="themes.css?v=5">
 </head>
-<body data-hero="hero/3.jpg,hero/7.jpg">
+<body class="th th-l th-tat" data-hero="hero/7.jpg,hero/3.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
-<svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="TAT logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M100 100V64" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 64q-18-10-34 2M100 64q-12-18-30-16M100 64q18-10 34 2M100 64q12-18 30-16M100 64q0-14 0-22" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e0b44a"><circle cx="93" cy="72" r="3"/><circle cx="107" cy="72" r="3"/><circle cx="100" cy="76" r="3"/></g><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">TAT</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="dwl notr pdw" viewBox="0 0 400 400" role="img" aria-label="authentic-taste logo"><circle cx="200" cy="200" r="196" fill="#f5e8c8"/><circle cx="200" cy="200" r="180" fill="none" stroke="#4d5d22" stroke-width="5"/><g transform="translate(164 60) scale(3)" fill="none" stroke="#8a5a2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11M12 11C10 8 6 8 4 10M12 11C14 8 18 8 20 10M12 11C11 8 8 6 5 6M12 11C13 8 16 6 19 6M9.5 14.5h.01M14.5 14.5h.01M12 15.5h.01"/></g><text x="200" y="180" text-anchor="middle" font-family="Cormorant Garamond" font-weight="800" font-size="54" fill="#4d5d22">Authentic</text><text x="200" y="229.68" text-anchor="middle" font-family="Cormorant Garamond" font-weight="800" font-size="44.28" fill="#4d5d22">Taste</text><line x1="105" y1="255.68" x2="295" y2="255.68" stroke="#4d5d22" stroke-width="2" opacity=".6"/><text x="200" y="285.68" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="17" letter-spacing="2" fill="#4d5d22">DATES · OLIVE OIL</text><text x="200" y="313.68" text-anchor="middle" font-size="16" fill="#8a5a2b">✦</text></svg>
 <h1 style="margin-top:12px">The Authentic Taste</h1>
 <p class="tag">From the south of Tunisia</p>
 <section class="twhy" aria-label="Origin">
@@ -252,8 +253,8 @@ window.addEventListener("pirate",render);
 render();
 })();
 </script>
-<script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=37" defer></script>
+<script src="look.js?v=32" defer></script>
+<script src="bjg.js?v=38" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

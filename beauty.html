@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glo Wline Beauty · BEN JEMAA GROUPE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&family=Playfair+Display:wght@600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -192,13 +192,14 @@ main>section>h2::after{content:"";position:absolute!important;left:50%!important
 @media (prefers-reduced-motion:reduce){.btrack,.pgrid.nudge{animation:none}.pgrid .pcard.rvp{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=25">
+<link rel="stylesheet" href="look.css?v=45">
+<link rel="stylesheet" href="themes.css?v=5">
 </head>
-<body data-hero="hero/6.jpg,hero/10.jpg">
+<body class="th th-l th-gwb" data-hero="hero/6.jpg,hero/10.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
-<svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="GWB logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M100 48C111 60 111 80 100 96C89 80 89 60 100 48Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 96C86 92 72 82 66 66C82 66 95 78 100 96ZM100 96C114 92 128 82 134 66C118 66 105 78 100 96Z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="138" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">GWB</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="dwl notr pdw" viewBox="0 0 400 400" role="img" aria-label="beauty logo"><circle cx="200" cy="200" r="196" fill="#fdeef2"/><circle cx="200" cy="200" r="180" fill="none" stroke="#8c3b55" stroke-width="5"/><g transform="translate(164 60) scale(3)" fill="none" stroke="#c98a9b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C8 20 4 17 4 13c3 0 6 2 8 7zM12 20c4 0 8-3 8-7-3 0-6 2-8 7zM12 20c-2-3-2-9 0-13 2 4 2 10 0 13z"/></g><text x="200" y="180" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="60" fill="#8c3b55">Glo</text><text x="200" y="235.2" text-anchor="middle" font-family="Playfair Display" font-weight="800" font-size="49.2" fill="#8c3b55">Wline</text><line x1="105" y1="261.2" x2="295" y2="261.2" stroke="#8c3b55" stroke-width="2" opacity=".6"/><text x="200" y="291.2" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="17" letter-spacing="2" fill="#8c3b55">BEAUTY · PERFUME · CARE</text><text x="200" y="319.2" text-anchor="middle" font-size="16" fill="#c98a9b">✦</text></svg>
 <h1 style="margin-top:12px">Glo Wline Beauty</h1>
 <p class="tag">Your Glow, Our Line ✨</p>
 <section class="gwhy" aria-label="Why Glo Wline">
@@ -421,8 +422,8 @@ document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function
 [pv,cd].forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 render();
 })();</script>
-<script src="look.js?v=29" defer></script>
-<script src="bjg.js?v=37" defer></script>
+<script src="look.js?v=32" defer></script>
+<script src="bjg.js?v=38" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>

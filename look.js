@@ -59,7 +59,7 @@ window.addEventListener("load", function(){ window.bjgDock(); setTimeout(window.
   var pin = document.createElement("div");
   pin.className = "pin";
   var take = [], el = h1.previousElementSibling;
-  while (el && el.matches(".dlogo,.plogo,.pbadge")) { take.unshift(el); el = el.previousElementSibling; }
+  while (el && el.matches(".dlogo,.plogo,.pbadge,.dwl")) { take.unshift(el); el = el.previousElementSibling; }
   take.push(h1);
   el = h1.nextElementSibling;
   if (el && el.matches("p.tag,p.lead")) take.push(el);
