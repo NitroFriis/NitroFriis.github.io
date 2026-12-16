@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rania Coffee Shop · BEN JEMAA GROUPE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Bubli &amp; Co. · BEN JEMAA GROUPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Source+Sans+3:wght@400;600&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0c2218;--card:#12301f;--ink:#f3ecd0;--mute:#a9bfa8;--gold:#e0b44a;--line:#24503a;--btn:#e0b44a;--btnt:#0c2218;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -51,23 +51,120 @@ header img{border-radius:50%;box-shadow:0 0 0 2px rgba(224,180,74,.55),0 0 18px 
 /* glow2 */:root{--mute:#ffffff}#msg,.card p,.dmsg,.mute,.pcard p,.pcat,.project>p,.soon,.tag,footer,.cartl .rm{text-shadow:0 0 1px rgba(255,255,255,.65),0 0 8px rgba(255,255,255,.42),0 0 18px rgba(200,255,225,.18)}.dlogo>:not(circle):not(text){filter:url(#ledglow)}.dlogo>text{filter:url(#ledsoft)}
 /* nfplink */.nfplink{display:block;text-align:center;margin:10px 0 0;padding:12px;border-radius:10px;background:var(--gold);color:var(--btnt)!important;font-weight:600;text-decoration:none;text-shadow:none}.nfplink[hidden]{display:none}.nfplink:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .nfpnote{text-align:center;font-size:.88rem;margin:24px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}.nfpnote a{color:var(--gold);font-weight:600}
+/* vitrine 2026-12-12: coming soon card with a steaming cup */
+.rsoon{text-align:center;margin-top:26px;padding:30px 20px 26px;border:1px solid rgba(224,180,74,.45);border-radius:24px;background:radial-gradient(circle at 50% 0%,rgba(224,180,74,.18),rgba(18,48,31,.92) 60%);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px rgba(224,180,74,.12)}
+.rsoon h2{display:inline-block;position:relative;padding-bottom:8px;margin:10px 0 10px}
+.rsoon h2::after{content:"";position:absolute!important;left:50%!important;right:auto!important;bottom:0!important;width:56px!important;height:2px;margin-left:-28px!important;transform:none!important;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rsoon p{margin:0 0 18px;color:#f3ecd0}
+.rcup{position:relative;width:96px;height:120px;margin:0 auto}
+.rcup svg{position:absolute;bottom:0;left:0;width:96px;height:84px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(224,180,74,.55))}
+.rcup i{position:absolute;bottom:62px;width:6px;height:30px;border-radius:6px;background:linear-gradient(to top,rgba(246,223,152,.75),transparent);filter:blur(1.5px);opacity:0;animation:steam 2.8s ease-in infinite}
+.rcup i:nth-child(1){left:30px}.rcup i:nth-child(2){left:44px;animation-delay:.9s}.rcup i:nth-child(3){left:58px;animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-26px) translateX(4px) scaleY(1.2)}}
+.rpill{display:table;margin:14px auto 0;padding:4px 14px;border-radius:999px;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);color:#0c2218;font:800 .72rem "BJ Text","Source Sans 3",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:none}
+.rsoon .rbtn{display:block;width:100%;box-sizing:border-box;padding:14px;border-radius:12px;text-align:center;text-decoration:none;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);color:#0c2218!important;font:700 1rem "BJ Text","Source Sans 3",system-ui,sans-serif;text-shadow:none;box-shadow:0 6px 18px rgba(224,180,74,.3)}
+@media (prefers-reduced-motion:reduce){.rcup i{animation:none;opacity:.6}}
+.bubhero{margin:0 auto 10px!important;width:min(88vw,480px);border-radius:22px;overflow:hidden;background:#f2e1cb;border:1px solid rgba(224,180,74,.55);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(224,180,74,.18)}.bubhero img{display:block;width:100%;height:auto;border-radius:0!important;box-shadow:none!important}
+h1.bubh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bubtag{text-align:center;color:var(--gold)!important;font-weight:700;letter-spacing:.06em}
+/* Bubli menu 2026-12-15: chips filter, rails per category, drink sheet */
+.bubchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 4px;padding:4px 20px 8px;justify-content:flex-start}
+.bubchips::-webkit-scrollbar{display:none}
+.bubchips button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(224,180,74,.55);background:rgba(18,48,31,.9);color:var(--ink);font:700 .88rem "Source Sans 3",system-ui,sans-serif;text-shadow:none;cursor:pointer}
+.bubchips button i{font-style:normal;font-size:.72rem;padding:1px 7px;border-radius:999px;background:rgba(224,180,74,.2);color:#f3d27a}
+.bubchips button[aria-pressed=true]{background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);color:#0c2218;border-color:#f3d27a}
+.bubchips button[aria-pressed=true] i{background:#0c2218;color:#f3d27a}
+#menu{padding:8px 0 0;border-top:0}
+.bgrp{margin:18px 0 8px}.bgrp[hidden]{display:none}
+.bghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.bghead h2{margin:0;font-size:1.55rem;display:flex;align-items:center;gap:8px}
+.bghead h2 i{font:800 .75rem "Source Sans 3",sans-serif;font-style:normal;padding:2px 8px;border-radius:999px;background:rgba(224,180,74,.18);color:#f3d27a;text-shadow:none}
+.bgall{flex:none;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,180,74,.5);background:transparent;color:var(--gold);font:700 .8rem "Source Sans 3",sans-serif;cursor:pointer}
+.btrack{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none}
+.btrack::-webkit-scrollbar{display:none}
+.bgrp.open .btrack{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible;margin:0;padding:4px 0 10px}
+.bcard{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 0 12px;border-radius:20px;border:1px solid rgba(224,180,74,.35);background:linear-gradient(180deg,#14382a,#0f2a1d);color:var(--ink);cursor:pointer;overflow:hidden;font:inherit;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s}
+.bcard:active{transform:scale(.97)}
+.bcard .bph{display:block;width:100%;aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#fff8ec,#f2e1cb 70%,#e6d0b2);margin-bottom:8px;overflow:hidden}
+.bcard .bph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .5s}
+.bcard:hover .bph img{transform:scale(1.05)}
+.bcard b{font:700 1.05rem/1.15 "Cormorant Garamond",Georgia,serif;color:#f3d27a;padding:0 8px}
+.bcard small{font-size:.74rem;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.bcard em{font-style:normal;margin-top:6px;padding:3px 12px;border-radius:999px;border:1px dashed rgba(224,180,74,.6);font-size:.76rem;font-weight:700;color:#f3d27a}
+.bcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.border{text-align:center}.border ol{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px;counter-reset:s}
+.border li{counter-increment:s;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(18,48,31,.7)}
+.border li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218;font-weight:800}
+.rbtn{display:block;width:100%;box-sizing:border-box;padding:14px;border-radius:12px;text-align:center;text-decoration:none;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);color:#0c2218!important;font:700 1rem "Source Sans 3",system-ui,sans-serif;text-shadow:none}
+#bview{padding:0;border:0;background:transparent;width:min(94vw,460px);max-height:92vh;margin:auto}
+#bview::backdrop{background:rgba(5,15,10,.78);backdrop-filter:blur(6px)}
+.bvbox{position:relative;border-radius:24px;overflow:hidden;background:#0f2a1d;border:1px solid rgba(224,180,74,.5);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.bvx{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(12,34,24,.85);color:#f3d27a;font-size:1.4rem;line-height:1;border:1px solid rgba(224,180,74,.5)}
+.bvstage{position:relative;display:flex;justify-content:center;background:radial-gradient(circle at 50% 42%,#fffaf2,#f2e1cb 65%,#e3cba9);padding:18px 0 10px;touch-action:pan-y}
+.bvstage img{height:min(44vh,330px);width:auto;max-width:70%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 12px 18px rgba(70,40,10,.3))}
+.bvnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;border-radius:50%;background:rgba(94,31,34,.85);color:#f2e1cb;font-size:1.5rem;line-height:1}
+.bvnav.p{left:10px}.bvnav.n{right:10px}
+.bvcount{position:absolute;bottom:8px;right:12px;font-size:.75rem;font-weight:700;color:#5e1f22}
+.bvbody{padding:16px 20px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
+.bvk{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--gold)}
+.bvbody h2{margin:0;font-size:1.8rem}
+.bvbody p{margin:0}
+.bvtags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.bvtags span{padding:3px 10px;border-radius:999px;border:1px solid rgba(224,180,74,.45);font-size:.78rem;font-weight:700}
+.bvprice{padding:6px 18px;border-radius:999px;background:linear-gradient(110deg,#c8952f,#f3d27a 50%,#c8952f);color:#0c2218;font-weight:800;text-shadow:none}
+.bvnote{font-size:.85rem;opacity:.8}
+#bview[open] .bvbox{animation:bvup .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes bvup{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.bvin img{animation:bvz .45s cubic-bezier(.2,.9,.25,1)}@keyframes bvz{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){#bview[open] .bvbox,.bvin img{animation:none}}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=45">
+<link rel="stylesheet" href="themes.css?v=6">
 </head>
-<body>
+<body class="th th-bub" data-hero="bub/bub-hero-iced.jpg,bub/bub-hero-matcha.jpg,bub/bub-hero-boba.jpg,bub/bub-hero-hot.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <main>
 <a class="back" href="index.html" aria-label="Back to BEN JEMAA GROUPE home"><img src="bjg-logo-sm-glow.jpg" alt="BEN JEMAA GROUPE" width="56" height="56"></a>
-<svg class="dlogo" viewBox="0 0 200 200" role="img" aria-label="RCS logo"><circle cx="100" cy="100" r="97" fill="#12301f" stroke="#e0b44a" stroke-opacity=".45" stroke-width="3"/><circle cx="100" cy="100" r="86" fill="none" stroke="#e0b44a" stroke-opacity=".25" stroke-width="1"/><path d="M90 60c-6-6 6-10 0-16M100 60c-6-6 6-10 0-16M110 60c-6-6 6-10 0-16" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M78 68h44v8c0 14-10 22-22 22s-22-8-22-22z" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 72c11 0 11 15-2 15" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 102h60" fill="none" stroke="#e0b44a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="33" letter-spacing="1" fill="#e0b44a">RCS</text><path d="M74 154h52" stroke="#e0b44a" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>
-<h1 style="margin-top:12px">Rania Coffee Shop</h1>
-<section><p>Our coffee shop.</p><p class="soon">More details coming soon.</p></section>
-<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
+<div class="bubhero pbadge"><img src="bubli-logo.jpg" alt="Bubli &amp; Co. Coffee, Boba, Matcha, More. Good sips. Good vibes." width="1080" height="333"></div>
+<h1 class="bubh">Bubli &amp; Co.</h1>
+<p class="tag bubtag">Good Sips. Good Vibes. ❤️</p>
+<p class="bubdesc"><span>Bubli &amp; Co. is your cozy spot for coffee, Bubble Tea, Matcha and creative drinks. Discover your favorite flavors and enjoy every sip!</span></p>
+<div class="bubchips" role="toolbar" aria-label="Menu categories"><button type="button" data-c="all" aria-pressed="true">✨ <span>All</span> <i class="notr">19</i></button><button type="button" data-c="ic" aria-pressed="false">🧊 <span>Iced Coffee</span> <i class="notr">7</i></button><button type="button" data-c="mt" aria-pressed="false">🍵 <span>Matcha & Special Lattes</span> <i class="notr">4</i></button><button type="button" data-c="bt" aria-pressed="false">🧋 <span>Bubble Tea</span> <i class="notr">4</i></button><button type="button" data-c="hd" aria-pressed="false">☕ <span>Hot Drinks</span> <i class="notr">4</i></button></div>
+<section id="menu" aria-label="Menu">
+<div class="bgrp" data-c="ic"><div class="bghead"><h2>Iced Coffee <i class="notr">7</i></h2><button type="button" class="bgall">See all</button></div><div class="btrack"><button type="button" class="bcard" data-id="rcs-ic-caramel"><span class="bph"><img src="bub/bub-ic-caramel.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Caramel Latte</b><small>Iced</small><em>3.75 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-americano"><span class="bph"><img src="bub/bub-ic-americano.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Americano</b><small>Iced</small><em>3 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-mocha"><span class="bph"><img src="bub/bub-ic-mocha.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Mocha</b><small>Iced</small><em>4 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-tiramisu"><span class="bph"><img src="bub/bub-ic-tiramisu.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Tiramisu</b><small>Iced</small><em>4.5 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-spanish"><span class="bph"><img src="bub/bub-ic-spanish.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Spanish Latte</b><small>Iced</small><em>4 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-biscoff"><span class="bph"><img src="bub/bub-ic-biscoff.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Biscoff Latte</b><small>With boba</small><em>5 OMC</em></button><button type="button" class="bcard" data-id="rcs-ic-raspberry"><span class="bph"><img src="bub/bub-ic-raspberry.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Raspberry Iced Latte</b><small>Iced</small><em>3.75 OMC</em></button></div></div>
+<div class="bgrp" data-c="mt"><div class="bghead"><h2>Matcha & Special Lattes <i class="notr">4</i></h2><button type="button" class="bgall">See all</button></div><div class="btrack"><button type="button" class="bcard" data-id="rcs-mt-ube"><span class="bph"><img src="bub/bub-mt-ube.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Caramel Ube</b><small>Iced</small><em>4.5 OMC</em></button><button type="button" class="bcard" data-id="rcs-mt-caramel"><span class="bph"><img src="bub/bub-mt-caramel.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Caramel Matcha</b><small>Matcha</small><em>4.5 OMC</em></button><button type="button" class="bcard" data-id="rcs-mt-strawberry"><span class="bph"><img src="bub/bub-mt-strawberry.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Strawberry Matcha</b><small>Matcha</small><em>5 OMC</em></button><button type="button" class="bcard" data-id="rcs-mt-butterfly"><span class="bph"><img src="bub/bub-mt-butterfly.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Iced Butterfly Pea Latte</b><small>Iced</small><em>4 OMC</em></button></div></div>
+<div class="bgrp" data-c="bt"><div class="bghead"><h2>Bubble Tea <i class="notr">4</i></h2><button type="button" class="bgall">See all</button></div><div class="btrack"><button type="button" class="bcard" data-id="rcs-bt-peach"><span class="bph"><img src="bub/bub-bt-peach.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Peach Bubble Tea</b><small>With boba</small><em>4 OMC</em></button><button type="button" class="bcard" data-id="rcs-bt-berry"><span class="bph"><img src="bub/bub-bt-berry.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Berry Bubble Tea</b><small>With boba</small><em>4 OMC</em></button><button type="button" class="bcard" data-id="rcs-bt-lemon"><span class="bph"><img src="bub/bub-bt-lemon.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Lemon Bubble Tea</b><small>With boba</small><em>4 OMC</em></button><button type="button" class="bcard" data-id="rcs-bt-pineapple"><span class="bph"><img src="bub/bub-bt-pineapple.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Pineapple Bubble Tea</b><small>With boba</small><em>4 OMC</em></button></div></div>
+<div class="bgrp" data-c="hd"><div class="bghead"><h2>Hot Drinks <i class="notr">4</i></h2><button type="button" class="bgall">See all</button></div><div class="btrack"><button type="button" class="bcard" data-id="rcs-hd-caramel"><span class="bph"><img src="bub/bub-hd-caramel.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Caramel Latte</b><small>Hot</small><em>3.75 OMC</em></button><button type="button" class="bcard" data-id="rcs-hd-espresso"><span class="bph"><img src="bub/bub-hd-espresso.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Espresso</b><small>Hot</small><em>2.5 OMC</em></button><button type="button" class="bcard" data-id="rcs-hd-cappuccino"><span class="bph"><img src="bub/bub-hd-cappuccino.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Cappuccino</b><small>Hot</small><em>3.25 OMC</em></button><button type="button" class="bcard" data-id="rcs-hd-chocolate"><span class="bph"><img src="bub/bub-hd-chocolate.jpg" alt="" loading="lazy" width="360" height="600"></span><b>Hot Chocolate</b><small>Hot</small><em>3.5 OMC</em></button></div></div>
+</section>
+<section class="border" aria-labelledby="bot"><h2 id="bot">How to order</h2><ol><li><span>Choose your drink in the menu.</span></li><li><span>Order in Messages, we prepare your drink.</span></li></ol><a class="btn rbtn" href="contact.html?d=rania">Order in Messages</a></section>
+<dialog id="bview" class="dlg" aria-labelledby="bvname"><div class="bvbox"><button type="button" class="bvx" aria-label="Close">×</button>
+<div class="bvstage" id="bvstage"><button type="button" class="bvnav p notr" id="bvprev" aria-label="Previous drink">‹</button><img id="bvimg" alt="" width="360" height="600"><button type="button" class="bvnav n notr" id="bvnext" aria-label="Next drink">›</button><span class="bvcount notr" id="bvcount"></span></div>
+<div class="bvbody"><small class="bvk" id="bvcat"></small><h2 id="bvname"></h2><p id="bvdesc"></p><div class="bvtags"><span id="bvtag"></span><span>Bubli &amp; Co.</span></div><span class="bvprice notr" id="bvprice"></span><p class="bvnote">Order in Messages, we prepare your drink.</p><a class="btn rbtn" href="contact.html?d=rania">Contact us in Messages</a></div></div></dialog>
+<script>window.BUBP={"rcs-bt-berry":4,"rcs-bt-lemon":4,"rcs-bt-peach":4,"rcs-bt-pineapple":4,"rcs-hd-cappuccino":3.25,"rcs-hd-caramel":3.75,"rcs-hd-chocolate":3.5,"rcs-hd-espresso":2.5,"rcs-ic-americano":3,"rcs-ic-biscoff":5,"rcs-ic-caramel":3.75,"rcs-ic-mocha":4,"rcs-ic-raspberry":3.75,"rcs-ic-spanish":4,"rcs-ic-tiramisu":4.5,"rcs-mt-butterfly":4,"rcs-mt-caramel":4.5,"rcs-mt-strawberry":5,"rcs-mt-ube":4.5};</script>
+<script>window.BUBM=[["rcs-ic-caramel","ic","Iced Caramel Latte","Espresso, cold milk and caramel sauce over ice.","Iced"],["rcs-ic-americano","ic","Iced Americano","Espresso and cold water over ice. Strong and fresh.","Iced"],["rcs-ic-mocha","ic","Iced Mocha","Espresso, chocolate and milk, topped with cream and chocolate.","Iced"],["rcs-ic-tiramisu","ic","Iced Tiramisu","Espresso, creamy milk and a cocoa top, like the Italian dessert.","Iced"],["rcs-ic-spanish","ic","Iced Spanish Latte","Espresso with sweet condensed milk over ice.","Iced"],["rcs-ic-biscoff","ic","Iced Biscoff Latte","Espresso, milk and Biscoff cookie crumbs, with boba pearls.","With boba"],["rcs-ic-raspberry","ic","Raspberry Iced Latte","Cold milk with raspberry sauce. Fresh and fruity.","Iced"],["rcs-mt-ube","mt","Iced Caramel Ube","Purple ube milk with caramel over ice.","Iced"],["rcs-mt-caramel","mt","Iced Caramel Matcha","Green matcha, cold milk and caramel.","Matcha"],["rcs-mt-strawberry","mt","Iced Strawberry Matcha","Matcha and milk over fresh strawberry sauce.","Matcha"],["rcs-mt-butterfly","mt","Iced Butterfly Pea Latte","Blue butterfly pea flower tea with cold milk.","Iced"],["rcs-bt-peach","bt","Peach Bubble Tea","Peach iced tea with chewy tapioca pearls.","With boba"],["rcs-bt-berry","bt","Berry Bubble Tea","Red berry iced tea with chewy tapioca pearls.","With boba"],["rcs-bt-lemon","bt","Lemon Bubble Tea","Lemon iced tea with chewy tapioca pearls.","With boba"],["rcs-bt-pineapple","bt","Pineapple Bubble Tea","Pineapple iced tea with chewy tapioca pearls.","With boba"],["rcs-hd-caramel","hd","Caramel Latte","Espresso, steamed milk and caramel.","Hot"],["rcs-hd-espresso","hd","Espresso","A short and strong Italian coffee.","Hot"],["rcs-hd-cappuccino","hd","Cappuccino","Espresso, steamed milk and thick foam with cocoa.","Hot"],["rcs-hd-chocolate","hd","Hot Chocolate","Rich hot chocolate with cream and chocolate shavings.","Hot"],];window.BUBC={"ic":"Iced Coffee","mt":"Matcha & Special Lattes","bt":"Bubble Tea","hd":"Hot Drinks"};</script>
+<script>(function(){var M=window.BUBM,C=window.BUBC,cur=-1,list=[];function $(i){return document.getElementById(i)}
+function T(s){return window.bjg&&bjg.t?bjg.t(s):s}
+var bar=document.querySelector(".bubchips");bar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c");bar.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ document.querySelectorAll(".bgrp").forEach(function(g){var on=c==="all"||g.getAttribute("data-c")===c;g.hidden=!on;g.classList.toggle("open",c!=="all"&&on);var a=g.querySelector(".bgall");a.textContent=T(g.classList.contains("open")?"Swipe":"See all")})});
+document.querySelectorAll(".bgall").forEach(function(a){a.addEventListener("click",function(){var g=a.closest(".bgrp");g.classList.toggle("open");a.textContent=T(g.classList.contains("open")?"Swipe":"See all")})});
+function show(i){cur=i;var p=list[i];$("bvimg").src="bub/bub-"+p[0].slice(4)+".jpg";$("bvimg").alt=p[2];$("bvname").textContent=p[2];$("bvdesc").textContent=T(p[3]);$("bvtag").textContent=T(p[4]);$("bvcat").textContent=T(C[p[1]]);$("bvcount").textContent=(i+1)+" / "+list.length;$("bvprice").textContent=(window.BUBP[p[0]]||"")+" OMC";if(window.bubQty)bubQty(p[0]);
+ var s=$("bvstage");s.classList.remove("bvin");void s.offsetWidth;s.classList.add("bvin")}
+function open(id){var p=M.filter(function(x){return x[0]===id})[0];if(!p)return;list=M.filter(function(x){return x[1]===p[1]});show(list.indexOf(p));var d=$("bview");if(!d.open)d.showModal()}
+function step(k){if(!list.length)return;show((cur+k+list.length)%list.length)}
+document.addEventListener("click",function(e){var c=e.target.closest(".bcard");if(c)open(c.getAttribute("data-id"))});
+$("bvprev").onclick=function(){step(-1)};$("bvnext").onclick=function(){step(1)};
+document.querySelector(".bvx").onclick=function(){$("bview").close()};$("bview").addEventListener("click",function(e){if(e.target===this)this.close()});
+document.addEventListener("keydown",function(e){if(!$("bview").open)return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+var x0=null;$("bvstage").addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});$("bvstage").addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)step(dx<0?1:-1)});
+var q=location.hash.slice(1);if(/^rcs-/.test(q))setTimeout(function(){open(q)},400);
+try{if(!sessionStorage.getItem("bub-nudge")){sessionStorage.setItem("bub-nudge","1");var t=document.querySelector(".btrack");if(t&&t.scrollBy)setTimeout(function(){t.scrollBy({left:90,behavior:"smooth"});setTimeout(function(){t.scrollBy({left:-90,behavior:"smooth"})},700)},1200)}}catch(e){}
+})();</script>
 <footer>BEN JEMAA GROUPE</footer>
+<p class="nfpnote">All Pi payments of BEN JEMAA GROUPE go through <a href="nefzawapay.html">nefzawAPay</a>.</p>
 </main>
 <script src="look.js?v=32" defer></script>
-<script src="bjg.js?v=38" defer></script>
-<script src="pi-rate.js?v=8" defer></script>
+<script src="bjg.js?v=39" defer></script>
 <script src="pi-price.js?v=1" defer></script>
+<script src="pi-rate.js?v=8" defer></script>
 </body>
 </html>

@@ -97,7 +97,7 @@ nav.tiles a.hot{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16
 
 <section class="sec" id="s-msg"><h2>Messages <span class="c" id="c-msg">0</span></h2>
 <p class="sub">Conversations from the Contact us page and the booking forms, one per client and per division. You answer in the name of that division (for example MiG Gaming Club for gaming, The Authentic Taste for dates and olive oil). The client gets your answer in the app, with a notification.</p>
-<div class="row" id="tbar" style="margin:6px 0 4px"><select id="tdiv" aria-label="Division"><option value="">All divisions</option><option value="bjg">BEN JEMAA GROUPE</option><option value="design">Ben Jemaa Design</option><option value="tat">The Authentic Taste</option><option value="explore">Explore with Friis</option><option value="gwb">Glo Wline Beauty</option><option value="rania">Rania Coffee Shop</option><option value="mig">MiG Gaming Club</option><option value="nfp">nefzawAPay</option><option value="bgb">BricoGB</option><option value="aes">Advanced Elevators Services</option><option value="nfa">NFAcademy</option></select></div>
+<div class="row" id="tbar" style="margin:6px 0 4px"><select id="tdiv" aria-label="Division"><option value="">All divisions</option><option value="bjg">BEN JEMAA GROUPE</option><option value="design">Ben Jemaa Design</option><option value="tat">The Authentic Taste</option><option value="explore">Explore with Friis</option><option value="gwb">Glo Wline Beauty</option><option value="rania">Bubli &amp; Co.</option><option value="mig">MiG Gaming Club</option><option value="nfp">nefzawAPay</option><option value="bgb">BricoGB</option><option value="aes">Advanced Elevators Services</option><option value="nfa">NFAcademy</option></select></div>
 <div id="threads"></div>
 <div id="conv" hidden>
 <div class="row" style="margin:8px 0"><button class="ghost" id="cback" type="button">← All conversations</button><b id="cname" style="color:var(--gold);flex:1;min-width:0"></b><button class="danger" id="cdel" type="button">Delete</button></div>
@@ -317,7 +317,7 @@ $("feed").addEventListener("click",function(e){var c=e.target.closest(".fe");if(
 $("fall").onclick=function(){seen("")};
 $("fclr").onclick=function(){if(!confirm("Delete all notifications you have already seen?"))return;post("/admin/events-clear",{}).then(function(j){fmsg(j.deleted+" deleted.");loadFeed()}).catch(function(x){fmsg("Error: "+(x&&x.error||""))})};
 /* messages with clients (Contact us) */
-var DIVN={bjg:"BEN JEMAA GROUPE",design:"Ben Jemaa Design",tat:"The Authentic Taste",explore:"Explore with Friis",gwb:"Glo Wline Beauty",rania:"Rania Coffee Shop",mig:"MiG Gaming Club",nfp:"nefzawAPay",nfa:"NFAcademy",bgb:"BricoGB",aes:"Advanced Elevators Services"},CD="bjg";
+var DIVN={bjg:"BEN JEMAA GROUPE",design:"Ben Jemaa Design",tat:"The Authentic Taste",explore:"Explore with Friis",gwb:"Glo Wline Beauty",rania:"Bubli & Co.",mig:"MiG Gaming Club",nfp:"nefzawAPay",nfa:"NFAcademy",bgb:"BricoGB",aes:"Advanced Elevators Services"},CD="bjg";
 function unread(){return THREADS.reduce(function(s,t){return s+(t.au||0)},0)}
 function loadThreads(){return get("/admin/threads").then(function(j){THREADS=(j.threads||[]).map(function(t){t.d=t.d||"bjg";return t});drawThreads();drawFeed()}).catch(function(){})}
 function drawThreads(){$("c-msg").textContent=unread();var f=$("tdiv").value;

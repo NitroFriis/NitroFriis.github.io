@@ -254,3 +254,8 @@ body.th-brc main .rc{border-left-color:#f26b1d!important;background:#fff!importa
 body.th-brc main .rc h3,body.th-brc main .bcond summary,body.th-brc main b,body.th-brc main strong{color:#d9530c!important}
 body.th-brc main .bcond{border-color:var(--th-line)!important;background:#fff!important}
 body.th-l .phero h1,body.th-l .phero .tag{filter:none!important}
+body.th-bub .bvcart{color:#5e1f22!important;text-decoration:none}
+body.th-bub .bvask a{color:#7a4a3a!important}
+body.th-bub .bvq{border-color:rgba(94,31,34,.3)!important;background:#fff}
+body.th-bub .bvq button{color:#5e1f22!important}
+body.th-bub .bvq output{color:#5e1f22}

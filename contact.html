@@ -83,7 +83,7 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=32" defer></script>
-<script src="bjg.js?v=38" defer></script>
+<script src="bjg.js?v=39" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 <script>
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded",function(){
  function when(t){var d=new Date(t);return isNaN(d)?"":d.toLocaleString([], {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
  function msg(s){$("cmsg").textContent=s?T(s):""}
  /* one conversation per division: the division answers about its own products and activity */
- var DV=[["bjg","BEN JEMAA GROUPE"],["design","Ben Jemaa Design"],["tat","The Authentic Taste"],["explore","Explore with Friis"],["gwb","Glo Wline Beauty"],["rania","Rania Coffee Shop"],["mig","MiG Gaming Club"],["nfp","nefzawAPay"],["bgb","BricoGB"],["aes","Advanced Elevators Services"],["nfa","NFAcademy"]],DN={},UNR={};
+ var DV=[["bjg","BEN JEMAA GROUPE"],["design","Ben Jemaa Design"],["tat","The Authentic Taste"],["explore","Explore with Friis"],["gwb","Glo Wline Beauty"],["rania","Bubli & Co."],["mig","MiG Gaming Club"],["nfp","nefzawAPay"],["bgb","BricoGB"],["aes","Advanced Elevators Services"],["nfa","NFAcademy"]],DN={},UNR={};
  DV.forEach(function(x){DN[x[0]]=x[1]});
  var cur=(new URLSearchParams(location.search).get("d")||"").toLowerCase();if(!DN[cur])cur="bjg";
  function chips(){$("divs").innerHTML=DV.map(function(x){return '<button type="button" role="tab" data-d="'+x[0]+'" aria-selected="'+(x[0]===cur)+'"'+(x[0]===cur?' class="on"':'')+'>'+esc(x[1])+(UNR[x[0]]?'<i>'+UNR[x[0]]+'</i>':'')+'</button>'}).join("");
