@@ -1,0 +1,46 @@
+/* BEN JEMAA GROUPE · Mon compte v2 (2026-12-16): same spirit as Home v2 and Wallet v2 */
+body.ac{background:radial-gradient(700px 420px at 85% 12%,rgba(224,180,74,.13),transparent 70%),radial-gradient(600px 400px at 8% 50%,rgba(46,139,87,.22),transparent 70%),linear-gradient(180deg,#0f2a1d 0%,#123524 45%,#0e271b 100%)!important;background-attachment:fixed!important}
+body.ac .phero{min-height:190px!important;padding-bottom:14px!important}
+body.ac .phero h1{font:700 2.1rem/1.1 "Playfair Display",Georgia,serif!important;letter-spacing:.01em!important;background:linear-gradient(180deg,#fff3c9 0%,#f3d27a 45%,#c8952f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+body.ac .phero .tag{font:italic 500 1rem "Playfair Display",Georgia,serif!important;color:#f6efd9!important}
+/* profile card */
+body.ac #a-in .ahi{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 12px;padding:18px 18px 16px 82px;min-height:84px;border-radius:22px;border:1px solid rgba(243,210,122,.5);background:radial-gradient(circle at 90% -20%,rgba(243,210,122,.4),transparent 50%),linear-gradient(155deg,#1d4d36,#123524 60%,#0c2519);box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,240,190,.3);font:500 .9rem "Source Sans 3",sans-serif;color:#d9d0b4}
+body.ac #a-in .ahi::before{content:"";position:absolute;left:16px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:url(bjg-logo-sm-glow.jpg) center/cover;box-shadow:0 0 0 2px #f3d27a,0 0 18px rgba(224,180,74,.55)}
+body.ac #a-in .ahi>span:first-child{flex-basis:100%;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#cdbb86}
+body.ac #a-in .ahi #a-user{font:italic 700 1.45rem "Playfair Display",Georgia,serif;color:#fff3d0}
+body.ac #a-in .ahi #a-logout{margin-left:auto;font-size:.8rem;opacity:.8}
+/* OMC numbers */
+body.ac .tot{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+body.ac .tot>span{border-radius:18px!important;padding:14px 12px!important;border:1px solid rgba(224,180,74,.35)!important;background:linear-gradient(160deg,rgba(243,210,122,.12),rgba(18,48,31,.85))!important;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+body.ac .tot>span.pi{border-color:rgba(243,210,122,.75)!important;background:radial-gradient(circle at 85% 0,rgba(243,210,122,.35),transparent 60%),linear-gradient(160deg,#245a3f,#123524)!important}
+body.ac .tot small{font:600 .68rem "Source Sans 3",sans-serif!important;letter-spacing:.14em!important;color:#cdbb86!important}
+body.ac .tot b{font:700 1.6rem/1.15 "Playfair Display",Georgia,serif!important;color:#fff3d0!important;letter-spacing:0!important}
+/* level */
+body.ac .alv{border-radius:20px!important;border:1px solid rgba(224,180,74,.3)!important;background:linear-gradient(160deg,rgba(243,210,122,.08),rgba(18,48,31,.8))!important;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+body.ac .alv>div>b{font:italic 700 1.2rem "Playfair Display",Georgia,serif!important;color:#f3d27a!important}
+body.ac .lvbar{height:9px!important;border-radius:9px!important;background:rgba(0,0,0,.35)!important}
+body.ac .lvbar>i{border-radius:9px!important;background:linear-gradient(90deg,#c8952f,#f3d27a,#fff3c9)!important;box-shadow:0 0 12px rgba(243,210,122,.6)}
+/* passes as photo cards */
+body.ac .bjstrip{position:relative;overflow:hidden;min-height:96px;border-radius:22px!important;border:1px solid rgba(243,210,122,.6)!important;background:linear-gradient(100deg,rgba(12,34,24,.92) 30%,rgba(12,34,24,.35)),url(hero/1.jpg) center/cover!important;box-shadow:0 16px 30px rgba(0,0,0,.4)!important;color:#fff7e0!important}
+body.ac .bjstrip.mgstrip{background:linear-gradient(100deg,rgba(10,8,30,.92) 30%,rgba(10,8,30,.3)),url(gaming/mig-re4.jpg) center/cover!important;border-color:rgba(160,120,255,.6)!important}
+body.ac .bjstrip b{font:italic 700 1.3rem "Playfair Display",Georgia,serif!important;color:#fff3d0!important}
+body.ac .bjstrip small{color:#e8dfc2!important}
+body.ac .bjstrip .bjd{border-radius:16px!important;background:rgba(0,0,0,.45)!important;backdrop-filter:blur(6px);border:1px solid rgba(243,210,122,.45)!important}
+body.ac .bjstrip .bjd b{font:700 1.5rem "Playfair Display",Georgia,serif!important;-webkit-text-fill-color:#f3d27a!important}
+/* badges rail */
+body.ac .amed{border-radius:20px!important;border:1px solid rgba(224,180,74,.25)!important;background:linear-gradient(160deg,rgba(243,210,122,.06),rgba(18,48,31,.8))!important}
+body.ac .amed h3{font:italic 700 1.25rem "Playfair Display",Georgia,serif!important;color:#fff3d0!important}
+body.ac .mrow{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:12px!important;scroll-snap-type:x mandatory;padding:6px 2px 10px;scrollbar-width:none}
+body.ac .mrow::-webkit-scrollbar{display:none}
+body.ac .mrow .md{flex:0 0 78px;scroll-snap-align:start}
+/* tiles */
+body.ac .atiles{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+body.ac .atile{border-radius:18px!important;padding:14px 6px 12px!important;border:1px solid rgba(224,180,74,.28)!important;background:linear-gradient(170deg,rgba(243,210,122,.09),rgba(18,48,31,.85))!important;box-shadow:0 8px 18px rgba(0,0,0,.28);font:600 .8rem "Source Sans 3",sans-serif!important;color:#f6efd9!important;transition:transform .15s}
+body.ac .atile:active{transform:scale(.96)}
+body.ac .atile .aic{width:44px!important;height:44px!important;border:0!important;background:linear-gradient(140deg,#f3d27a,#c8952f)!important;box-shadow:0 6px 14px rgba(224,180,74,.35)}
+body.ac .atile .aic svg{stroke:#0c2218!important}
+body.ac .a2w{border-radius:20px!important;border:1px solid rgba(243,210,122,.5)!important;background:radial-gradient(circle at 92% 0,rgba(243,210,122,.3),transparent 55%),linear-gradient(155deg,#1d4d36,#123524)!important}
+body.ac .a2w b{font:italic 700 1.15rem "Playfair Display",Georgia,serif!important;color:#f3d27a!important}
+body.ac main h2:not(.sr){font:italic 700 1.4rem "Playfair Display",Georgia,serif!important;color:#fff3d0!important}
+body.ac .setrow{border-radius:16px!important;border:1px solid rgba(224,180,74,.25)!important;background:linear-gradient(160deg,rgba(243,210,122,.06),rgba(18,48,31,.8))!important}
+@media (prefers-reduced-motion:reduce){body.ac{background-attachment:scroll!important}.atile{transition:none}}
