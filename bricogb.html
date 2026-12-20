@@ -345,7 +345,7 @@ if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: red
 var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);setTimeout(function(){c.classList.add("rvin");c.classList.remove("rvp");setTimeout(function(){c.classList.remove("rvin")},650)},(k++)*60)})},{threshold:.15});
 document.querySelectorAll(".bchoose>section,.sgrid button,.bhow .step,.trust li").forEach(function(c){c.classList.add("rvp");io.observe(c)})})();</script>
 <script src="look.js?v=32" defer></script>
-<script src="bjg.js?v=39" defer></script>
+<script src="bjg.js?v=40" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>
