@@ -118,8 +118,9 @@ main>section.swl{animation:swl .32s ease}main>section.swr{animation:swr .32s eas
 .gship.miss{border-style:dashed;flex-wrap:wrap}.gship.miss .gsadd{flex-basis:100%;text-align:center;padding:10px;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#c99a2e);color:#0c2218;text-decoration:none}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<link rel="stylesheet" href="look.css?v=45">
+<link rel="stylesheet" href="look.css?v=46">
 <link rel="stylesheet" href="themes.css?v=6">
+<link rel="stylesheet" href="story.css?v=2">
 </head>
 <body data-hero="hero/nfp-oasis.jpg,hero/14.jpg,hero/11.jpg,hero/15.jpg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ledglow" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="near"/><feColorMatrix in="SourceGraphic" type="matrix" values="1.25 0 0 0 .08 0 1.25 0 0 .08 0 0 1.1 0 .02 0 0 0 1 0" result="lit"/><feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="near"/><feMergeNode in="lit"/></feMerge></filter><filter id="ledsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/><feComponentTransfer in="b" result="bd"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="bd"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
@@ -355,10 +356,17 @@ gRender();loadShops();
 document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){var d=document.getElementById(b.getAttribute("data-open"));if(d.showModal)d.showModal();else d.setAttribute("open","")})});
 document.querySelectorAll(".fdlg").forEach(function(d){d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 </script>
+<section class="dst" data-div="nefzawapay" aria-label="About this division">
+<button type="button" class="dso" aria-label="Meet Omar"></button>
+<p class="dsq">Your pocket in Nefzaoua</p><i class="dsr" aria-hidden="true"></i>
+<p class="dsd">See your cart, count in Pi and find the shops that accept Pi.</p>
+<ul><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M20 11h-4a2.5 2.5 0 0 0 0 5h4"/></svg></i>Your cart</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><path d="M13 6.5a6 6 0 1 1 0 11M9 9v6"/></svg></i>Pi calculator</li><li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg></i>Shops nearby</li></ul>
+</section>
 <footer>BEN JEMAA GROUPE</footer>
 </main>
 <script src="look.js?v=32" defer></script>
-<script src="bjg.js?v=40" defer></script>
+<script src="story.js?v=1" defer></script>
+<script src="bjg.js?v=41" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 <script src="promo.js?v=2" defer></script>

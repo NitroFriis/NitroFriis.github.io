@@ -1,0 +1,34 @@
+/* 2026-12-24: "story" card of each division (short description under the hero) + Omar's welcome (story.js). Colours come from the page theme (themes.css) */
+main section.dst{--s-ink:var(--th-ink,#f6efd9);--s-ti:var(--th-title,#f3d27a);--s-ac:var(--th-acc,#e0b44a);--s-li:var(--th-line,rgba(243,210,122,.5));
+ position:relative;overflow:hidden;margin:18px 0 0;padding:26px 18px 20px;text-align:center;border:1px solid var(--s-li)!important;border-radius:26px;
+ background:var(--th-card,linear-gradient(155deg,#1d4d36,#123524 60%,#0c2519));box-shadow:var(--th-shadow,0 14px 30px rgba(0,0,0,.4));animation:dstin .7s .15s cubic-bezier(.2,.8,.3,1) both}
+main section.dst::before{content:"";position:absolute;left:50%;top:-90px;width:300px;height:180px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,var(--s-ac),transparent);opacity:.28;pointer-events:none}
+main section.dst .dsq{position:relative;margin:0 auto;max-width:15em;font:italic 700 1.6rem/1.22 "Playfair Display",Georgia,serif;color:var(--s-ti)!important;text-wrap:balance}
+main section.dst .dsr{display:block;width:0;height:2px;margin:12px auto;border-radius:2px;background:linear-gradient(90deg,transparent,var(--s-ac),transparent);animation:dstline .8s .6s ease-out forwards}
+main section.dst .dsd{position:relative;margin:0 auto;max-width:34em;font-size:1rem;line-height:1.55;color:var(--s-ink)!important;text-wrap:pretty}
+main section.dst ul{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+main section.dst li{display:grid;justify-items:center;align-content:start;gap:7px;margin:0;padding:0;border:0;background:none;font-size:.86rem;font-weight:600;line-height:1.2;color:var(--s-ink)!important;animation:dstpop .5s cubic-bezier(.2,1.5,.4,1) both}
+main section.dst li::before{content:none!important}
+main section.dst li:nth-child(1){animation-delay:.7s}main section.dst li:nth-child(2){animation-delay:.84s}main section.dst li:nth-child(3){animation-delay:.98s}
+main section.dst li i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1.5px solid var(--s-ac);background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.22),transparent 65%)}
+main section.dst li svg{width:28px;height:28px;fill:none;stroke:var(--s-ti);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main section.dst .dso{position:absolute;top:10px;inset-inline-end:10px;z-index:1;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:url(omar-coin.png) center/38px no-repeat!important;box-shadow:none!important;cursor:pointer;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+main section.dst .dso:focus-visible,#odv button:focus-visible{outline:3px solid var(--s-ac,#f3d27a);outline-offset:2px}
+main section.dst .dso~.dsq{padding-inline:44px;max-width:19em;font-size:clamp(1.25rem,6.2vw,1.6rem)}
+body.th-bub main section.dst .dsq{font-family:"Fredoka","Source Sans 3",sans-serif;font-style:normal}
+body.th-mig main section.dst .dso~.dsq{font-family:"Orbitron","Source Sans 3",sans-serif;font-style:normal;font-size:1.25rem}
+html[dir=rtl] main section.dst .dso~.dsq{font-family:"Segoe UI",Tahoma,sans-serif;font-style:normal;font-size:1.45rem;line-height:1.4}
+@keyframes dstin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes dstline{to{width:96px}}
+@keyframes dstpop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+/* Omar says one sentence, once per division */
+#odv{position:fixed;left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:210;display:flex;align-items:flex-end;gap:10px;max-width:440px;margin:0 auto;opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s;pointer-events:none}
+#odv.on{opacity:1;transform:none;pointer-events:auto}
+#odv .ov{flex:0 0 66px;height:66px;border-radius:50%;background:url(omar-coin.png) center/cover;box-shadow:0 0 0 2px #f3d27a,0 12px 22px rgba(0,0,0,.5);animation:odvin .9s cubic-bezier(.3,.7,.3,1) both}
+#odv .ot{position:relative;flex:1;padding:12px 44px 12px 14px;border-radius:18px 18px 18px 4px;border:1px solid rgba(243,210,122,.55);background:linear-gradient(155deg,#1d4d36,#123524 60%,#0c2519);box-shadow:0 16px 34px rgba(0,0,0,.5);color:#f6efd9;font:500 .95rem/1.42 "Source Sans 3",sans-serif;text-align:start}
+#odv .ot b{display:block;font:italic 700 1.05rem "Playfair Display",Georgia,serif;color:#f3d27a}
+#odv .ox{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:#f3d27a;font-size:1.3rem;line-height:1;cursor:pointer}
+[dir=rtl] #odv .ot{padding:12px 14px 12px 44px;border-radius:18px 18px 4px 18px}[dir=rtl] #odv .ox{right:auto;left:0}
+@keyframes odvin{from{transform:perspective(400px) rotateY(540deg) scale(.4)}to{transform:perspective(400px) rotateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){main section.dst,main section.dst li,#odv .ov{animation:none}main section.dst .dsr{animation:none;width:96px}#odv{transition:none}}
+body main section.dst button.dso.dso.dso.dso{background:url(omar-coin.png) center/38px no-repeat!important;box-shadow:none!important}
