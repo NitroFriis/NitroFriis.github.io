@@ -159,7 +159,7 @@ html.bjgin .msin{display:none}
 </style>
 <script>try{if(localStorage.getItem("bjg-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="look.css?v=46">
-<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="home.css?v=3">
 <script>try{if(localStorage.getItem("bjg-tok"))document.documentElement.classList.add("bjgin")}catch(e){}addEventListener("bjglogin",function(){try{document.documentElement.classList.toggle("bjgin",!!localStorage.getItem("bjg-tok"))}catch(e){}});</script>
 </head>
 <body class="hm">
@@ -188,6 +188,16 @@ s.onclick=out;setTimeout(out,2300)})();</script>
 <a class="msin" href="account.html"><span><b>Sign in with Pi</b><small>Your orders and BJ Points</small></span><em>Sign in</em></a>
 <div id="bjgpromo" class="bjgpromo notr" hidden></div>
 <section id="omc"><div class="omcban piban"><img src="pi-mark.svg" alt="" width="58" height="58"><span><b>No Pi account yet?</b><small>Join Pi Network with the invitation code <strong class="notr">friis</strong></small></span></div></section>
+</section>
+<section id="shopnow" aria-labelledby="shopnow-t">
+<span class="hmk">Buy with Pi</span>
+<h2 id="shopnow-t">Start with these</h2>
+<p class="hmsub">Real products and services from our family. You pay in Pi.</p>
+<a class="snr" href="authentic-taste.html"><i style="background-image:url(hero/7.jpg)" aria-hidden="true"></i><span><b>Deglet El Cheikh</b><small>Dates from the south of Tunisia</small><em><span>From</span> <strong class="pip" data-omc="6">…</strong> · <span class="notr">2 kg</span></em></span><u aria-hidden="true">›</u></a>
+<a class="snr" href="beauty.html"><i style="background-image:url(hero/6.jpg)" aria-hidden="true"></i><span><b>Glo Wline Beauty</b><small>Perfumes, make-up and skin care</small><em><span>From</span> <strong class="pip" data-omc="21">…</strong></em></span><u aria-hidden="true">›</u></a>
+<a class="snr" href="design.html"><i style="background-image:url(hero/2.jpg)" aria-hidden="true"></i><span><b>Ben Jemaa Design</b><small>Your complete project file, 2D and 3D</small><em><strong class="pip" data-omc="21">…</strong> <span>per m²</span></em></span><u aria-hidden="true">›</u></a>
+<ol class="sns"><li><b>1</b><span>Choose</span></li><li><b>2</b><span>Add to cart</span></li><li><b>3</b><span>Pay with Pi</span></li></ol>
+<div class="sni"><span><b>Invite a friend</b><small>50 points for you and 50 for your friend, after the friend's first order.</small></span><button type="button" id="sninv">Share my link</button></div>
 </section>
 <section id="divisions">
 <div class="hmwel"><span class="k">Welcome</span><h2>Welcome to Ben Jemaa Groupe</h2><p>Shops, services, travel and fun, all in one app. Take your time, look around, and feel at home.</p></div>
@@ -241,7 +251,8 @@ setInterval(function(){if(!document.hidden)show((k+1)%S.length);},5500);
 })();
 </script><script>window.BJG_ONB=[{img:"bjg-logo-glow.jpg",t:"Welcome to BEN JEMAA GROUPE",p:"One Pi app for all our shops and services in Nefzaoua."},{img:"pi-mark.svg",t:"Pay with Pi",p:"Prices are shown in Pi at the live Pi price."},{img:"omar-coin.png",t:"Win every day",p:"Spin the daily wheel, write reviews and collect points."}];</script>
 <script src="look.js?v=32" defer></script>
-<script src="bjg.js?v=41" defer></script>
+<script>document.getElementById("sninv").addEventListener("click",function(){var B=window.bjg;if(B&&B.user&&B.user())B.share("Join me on BEN JEMAA GROUPE","index.html");else location.href="account.html"});</script>
+<script src="bjg.js?v=42" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 <script src="names.js?v=2" defer></script>
