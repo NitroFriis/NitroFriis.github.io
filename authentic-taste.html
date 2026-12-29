@@ -110,7 +110,7 @@ main>section>h2::after{content:"";position:absolute!important;left:50%!important
 .steps li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 28px);width:calc(100% - 46px);border-top:1px dashed rgba(224,180,74,.5)}
 #order .opencart{width:100%;border-radius:12px}
 .askq{margin:14px 0 0;color:#f3ecd0;font-size:.95rem}
-.askq a{color:var(--gold);font-weight:600}
+.askq a{color:var(--gold);font-weight:600}main .askq a[href]{color:#fff!important}[dir=rtl] .steps li:not(:last-child)::after{left:auto;right:calc(50% + 28px)}
 @media (prefers-reduced-motion:reduce){#products .pp,#cartfab.bump{animation:none}#products .prod.rvp{opacity:1;transform:none}}
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
@@ -169,8 +169,9 @@ main>section>h2::after{content:"";position:absolute!important;left:50%!important
 <li><b>2</b><span>Add it to your cart</span></li>
 <li><b>3</b><span>Pay in nefzawAPay</span></li>
 </ol>
+<div class="dlv" style="display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px 16px;border:1px solid rgba(74,90,28,.45);border-radius:16px;text-align:start"><svg style="flex:0 0 28px;width:28px;height:28px;fill:none;stroke:#4a5a1c;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b style="display:block;color:#4a5a1c">We deliver all over Tunisia</b><small style="font-size:.95rem">Ask us for the delivery cost and time before you order.</small></span></div>
 <button type="button" class="opencart">Open my cart</button>
-<p class="askq"><span>A question?</span> <a href="contact.html?d=tat">Contact us in Messages</a></p>
+<p class="askq"><span>A question?</span> <a style="color:#fff!important;-webkit-text-fill-color:#fff" href="contact.html?d=tat">Contact us in Messages</a></p>
 </section>
 <button type="button" class="cartfab" id="cartfab" aria-haspopup="dialog">🛍 Cart <b id="cartn">0</b></button>
 <dialog id="cart" class="dlg" aria-labelledby="cartt">
@@ -262,7 +263,7 @@ render();
 </script>
 <script src="look.js?v=32" defer></script>
 <script src="story.js?v=1" defer></script>
-<script src="bjg.js?v=43" defer></script>
+<script src="bjg.js?v=44" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
 <script src="pi-price.js?v=1" defer></script>
 </body>
