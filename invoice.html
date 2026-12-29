@@ -68,9 +68,11 @@ table{table-layout:fixed}th:nth-child(1){width:38%}th:nth-child(2){width:12%}th:
 <script>
 (function(){
 var USD=null,$=function(i){return document.getElementById(i)};
-function money(n){return (Number(n)||0).toFixed(2)+" OMC"}
+var RT=0; /* Pi for one price unit, from the amount really paid */
+function money(n){return RT?((Number(n)||0)*RT).toFixed(2)+" Pi":"–"}
 function draw(o,prices){
- var items=o.items||[],sub=0,rows="";
+ var items=o.items||[],sub=0,rows="",b0=0;
+ items.forEach(function(it){b0+=((prices&&prices[it[0]])||0)*(Number(it[1])||0)});b0=(Number(o.usd)||b0)-(Number(o.off)||0);RT=b0>0&&Number(o.amountPi)>0?Number(o.amountPi)/b0:0;
  items.forEach(function(it){var id=it[0],q=Number(it[1])||0,p=prices&&prices[id]!=null?prices[id]:null;if(p!=null)sub+=p*q;
   rows+='<tr><td>'+esc(BJG_NAME(id))+'<small>'+esc(BJG_DIV(id))+'</small></td><td class="n">'+q+(id==="design-m2"?" m²":"")+'</td><td class="n">'+(p!=null?money(p):"")+'</td><td class="n">'+(p!=null?money(p*q):"")+'</td></tr>'});
  $("lines").innerHTML=rows;
@@ -99,6 +101,6 @@ function load(){if(!window.bjg)return setTimeout(load,100);
 load();
 })();
 </script>
-<script src="bjg.js?v=44" defer></script>
+<script src="bjg.js?v=45" defer></script>
 </body>
 </html>

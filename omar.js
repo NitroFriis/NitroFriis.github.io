@@ -8,17 +8,17 @@
       ["header.hero","Hello! I'm Omar. Let me show you Ben Jemaa Groupe: many crafts, one app."],
       ["#myspace","This is your space: your orders and your BJ Points, always at hand."],
       ["#divisions","Here are our divisions: drinks at Bubli & Co., dates and oil from The Authentic Taste, interiors by BJ Design, Glo Wline beauty, trips with Explore with Friis, MiG gaming and nefzawAPay. Tap a card to enter."],
-      ["#partners","And tomorrow? More shops and services, Omar Coin growing with you, and the app listed on Pi Network. Build it with us!"]]},
+      ["#partners","And tomorrow? More shops and services, and the app listed on Pi Network. Build it with us!"]]},
     fr:{next:"Suivant",back:"Retour",skip:"Passer",done:"Compris",who:"Omar",steps:[
       ["header.hero","Bonjour ! Moi c'est Omar. Je vous fais visiter Ben Jemaa Groupe : plusieurs métiers, une seule app."],
       ["#myspace","Voici votre espace : vos commandes et vos BJ Points, toujours sous la main."],
       ["#divisions","Voici nos divisions : boissons chez Bubli & Co., dattes et huile avec The Authentic Taste, intérieurs par BJ Design, beauté Glo Wline, voyages avec Explore with Friis, gaming MiG et nefzawAPay. Touchez une carte pour entrer."],
-      ["#partners","Et demain ? Plus de boutiques et de services, l'Omar Coin qui grandit avec vous, et l'app listée sur Pi Network. Construisons-la ensemble !"]]},
+      ["#partners","Et demain ? Plus de boutiques et de services, et l'app listée sur Pi Network. Construisons-la ensemble !"]]},
     ar:{next:"التالي",back:"رجوع",skip:"تخطّي",done:"فهمت",who:"عمر",steps:[
       ["header.hero","مرحبا! أنا عمر. خلّيني نعرّفك ببن جمعة قروب: حرف كثيرة في تطبيق واحد."],
       ["#myspace","هذا فضاؤك: طلباتك ونقاط BJ، دائما بين يديك."],
       ["#divisions","هذه أقسامنا: مشروبات Bubli & Co.، تمور وزيت The Authentic Taste، ديكور BJ Design، جمال Glo Wline، رحلات Explore with Friis، ألعاب MiG و nefzawAPay. اضغط على بطاقة للدخول."],
-      ["#partners","وغدا؟ محلات وخدمات أكثر، عملة عمر تكبر معك، والتطبيق في Pi Network. نبنيوه مع بعض!"]]}
+      ["#partners","وغدا؟ محلات وخدمات أكثر، والتطبيق في Pi Network. نبنيوه مع بعض!"]]}
   };
   function L(){var l=(localStorage.getItem("bjg-lang")||document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
   var css="#omg{position:fixed;left:12px;right:12px;bottom:calc(128px + env(safe-area-inset-bottom,0px));z-index:2147480000;display:flex;align-items:flex-end;gap:10px;max-width:460px;margin:0 auto;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s;pointer-events:none}"+

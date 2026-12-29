@@ -421,7 +421,7 @@ $("cartclear").onclick=function(){cart={};save();$("cartmsg").textContent="Your 
 $("cartorder").onclick=function(){
  var t="Hello Glo Wline Beauty, I have a question about these products:\n";
  Object.keys(cart).forEach(function(k){t+="- "+(cart[k]>1?cart[k]+" x ":"")+info[k].n+"\n"});
- var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+="Total: "+(Math.round(tu*100)/100)+" OMC\n";
+ var tu=0;Object.keys(cart).forEach(function(k){tu+=(PRICE[k]||0)*cart[k]});t+=(window.piRate&&piRate.usd>0?"\nTotal: ≈ "+(Math.round(tu/piRate.usd*10)/10)+" Pi":"");
  askMsg(t,"gwb",$("cartmsg"),$("cartorder"));
 };
 function askMsg(t,d,el,btn){var B=window.bjg,tr=function(s){return B&&B.t?B.t(s):s};if(!B||!B.api){el.textContent=tr("Please try again in a moment.");return}btn.disabled=true;el.textContent=tr("Sending…");(B.token()?Promise.resolve():B.guest()).then(function(){return B.api("/msg",{method:"POST",body:{text:String(t).slice(0,400),d:d}})}).then(function(){el.innerHTML="";el.append(tr("Your list was sent in Messages. We answer you there.")+" ");var a=document.createElement("a");a.href="contact.html?d="+d;a.textContent=tr("Open Messages");el.append(a)}).catch(function(e){el.textContent=tr("Not sent. Please try again.")+(e&&e.error?" ("+tr(e.error)+")":"")}).then(function(){btn.disabled=false})}
@@ -431,8 +431,8 @@ render();
 })();</script>
 <script src="look.js?v=32" defer></script>
 <script src="story.js?v=1" defer></script>
-<script src="bjg.js?v=44" defer></script>
+<script src="bjg.js?v=45" defer></script>
 <script src="pi-rate.js?v=8" defer></script>
-<script src="pi-price.js?v=1" defer></script>
+<script src="pi-price.js?v=2" defer></script>
 </body>
 </html>

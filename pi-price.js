@@ -5,10 +5,11 @@
   var RE = /(\d[\d   ]*(?:[.,]\d+)?)\s?OMC\b/g;
   var SKIP = "script,style,textarea,input,select,option,.pirate,.picard,.omcban,#omc,.nopi";
   function fmt(pi) { return pi >= 100 ? String(Math.round(pi)) : pi >= 10 ? pi.toFixed(1) : pi.toFixed(2); }
-  function txt(v) { return "≈ " + fmt(v / window.piRate.usd) + " Pi"; }
+  var late = false; /* no Pi price after 2.5 s: show "… Pi", never the internal unit */
+  function txt(v) { return !ready() ? "… Pi" : "≈ " + fmt(v / window.piRate.usd) + " Pi"; }
   function ready() { return window.piRate && window.piRate.usd > 0; }
   function walk(root) {
-    if (!ready() || !root) return;
+    if (!(ready() || late) || !root) return;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
     while ((n = w.nextNode())) {
       if (n.nodeValue.indexOf("OMC") < 0) continue;
@@ -37,6 +38,7 @@
   var tm; function soon() { clearTimeout(tm); tm = setTimeout(function () { walk(document.body); }, 120); }
   function start() {
     update();
+    setTimeout(function () { late = true; if (!ready()) walk(document.body); }, 2500);
     window.addEventListener("pirate", update);
     new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
