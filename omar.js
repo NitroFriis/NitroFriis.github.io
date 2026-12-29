@@ -53,7 +53,7 @@
   var box,txt,dots,nx,pv,cur=-1,steps=[],io,t;
   function build(){
     var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
-    var b=document.createElement("button");b.id="omgb";b.type="button";b.setAttribute("aria-label","Omar");b.onclick=start;document.body.appendChild(b);
+    var b=document.createElement("button");b.id="omgb";b.type="button";b.setAttribute("aria-label","Omar");b.onclick=function(){if(window.bjgOmar)window.bjgOmar.open(start);else start();};document.body.appendChild(b);
     return b;
   }
   function show(i,scroll){
